@@ -123,7 +123,7 @@ function openDetail(id){
   const found=S.found.has(id);const [pc,pl]=PREC[it.prec]||PREC.area;
   const flags=(it.flags||[]).map(f=>`<span class="tag">${esc({enterable:'Enterable',demolished:'Demolished in the game',unconfirmed:'Name unconfirmed'}[f]||f)}</span>`).join('');
   const precNote=it.cat==='landmarks'?'Position from the GTADB community map.':it.prec==='spot'?'Pinned on the named spot '+esc(it.anchor||it.area)+' from the GTADB community map.':
-    it.areaUnknown?'Sources don\'t name an area yet, so this marker is a placeholder.':'Placed in '+esc(it.area)+(it.areaNote?' ('+esc(it.areaNote.toLowerCase())+')':'')+'. The exact spot in the game may differ.';
+    it.areaUnknown?'Sources don\'t name an area yet, so this marker is a placeholder.':'Approximate. Guides only name '+esc(it.area)+(it.areaNote?' ('+esc(it.areaNote.toLowerCase())+')':'')+(it.snap?', so the pin sits on a nearby building there to make it easy to find. It is not the confirmed spot.':'. The exact spot in the game may differ.');
   d.innerHTML=`<header style="--c:${c.color}"><span class="ic">${ico(c.glyph,20)}</span><div><h3 id="dt">${esc(it.name)}</h3><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div>
      <button class="exp" id="dclose" aria-label="Close details">${ico('close',18)}</button>
      <div class="tags"><span class="tag ${pc}">${pl}</span>${flags}</div></header>

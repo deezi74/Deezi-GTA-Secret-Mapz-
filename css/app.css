@@ -92,6 +92,7 @@ a{color:var(--cyan)}
 .pin-b{width:30px;height:30px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:color-mix(in srgb,var(--c) 30%,#140a22);border:2.5px solid var(--c);display:grid;place-items:center;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent),0 3px 6px rgba(0,0,0,.4)}
 .pin-b svg{rotate:45deg;color:#fff}
 .pin.found .pin-b{opacity:.42;filter:grayscale(.7)}
+.pin.approx .pin-b{border-style:dashed;background:color-mix(in srgb,var(--c) 14%,#140a22);box-shadow:0 0 6px color-mix(in srgb,var(--c) 45%,transparent),0 3px 6px rgba(0,0,0,.4)}
 .dot i{display:block;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #0d0717;box-shadow:0 0 8px var(--c)}
 .dot.found i{opacity:.35}
 .cluster{background:none}

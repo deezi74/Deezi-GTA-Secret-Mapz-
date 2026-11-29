@@ -232,6 +232,8 @@ CATS = [
  {"id":"secrets","label":"Secrets and easter eggs","color":"#c26bff","glyph":"eye","subs":[{"id":"secret","label":"Secrets and hidden quests"},{"id":"egg","label":"Easter eggs"}]},
  {"id":"places","label":"Places","color":"#9fb0c9","glyph":"home","subs":[{"id":"safehouse","label":"Safehouses"},{"id":"landmark","label":"Landmarks"},{"id":"shop","label":"Shops and hangouts"}]},
 ]
+import snap
+print('snapped approximate pins:', snap.run(list(items.values()), ANCH))
 counts = {}
 for c in CATS:
     lst = [i for i in items.values() if i["cat"]==c["id"]]
@@ -243,7 +245,7 @@ for c in CATS:
 json.dump(G, open(os.path.join(DATA,"geo.json"),"w"), ensure_ascii=False, separators=(",",":"))
 json.dump({"updated":"2026-11-29","categories":CATS,"sources":{k:{"title":t,"url":u} for k,(t,u) in SRC.items()},
            "collectibleSets":sets,"baseWeapons":CI.BASE_WEAPONS,
-           "disclaimer":"Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark; the rest sit in the town or district guides name."},
+           "disclaimer":"Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark. Approximate pins sit on a nearby building or place in the town or district guides name, not on the confirmed spot."},
           open(os.path.join(DATA,"index.json"),"w"), ensure_ascii=False, indent=1)
 print(json.dumps(counts), "total", len(items))
 print("unplaced areas:", sorted(set(unplaced)))

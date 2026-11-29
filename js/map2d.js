@@ -17,7 +17,7 @@
     map.fitBounds(bounds, {padding:[8,8]});
     const catBy = {}; cats.forEach(c=>catBy[c.id]=c);
     const icons = {};
-    const iconFor = it => {const k=it.cat+(it.cat==='landmarks'?'':'');if(!icons[k]){const c=catBy[it.cat];icons[k]=it.cat==='landmarks'?dotIcon(c.color):pinIcon(c.color,c.glyph)}return icons[k]};
+    const iconFor = it => {const ap=it.cat!=='landmarks'&&it.prec!=='spot';const k=it.cat+(ap?':a':'');if(!icons[k]){const c=catBy[it.cat];icons[k]=it.cat==='landmarks'?dotIcon(c.color):pinIcon(c.color,c.glyph,ap?'approx':'')}return icons[k]};
     const markers = {};
     for (const it of items){
       const m = L.marker(ll(it.x,it.y), {icon:iconFor(it), title:it.name, keyboard:false, riseOnHover:true});
