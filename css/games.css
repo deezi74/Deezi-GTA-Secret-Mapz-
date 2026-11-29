@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 /* Game switcher (all pages) and the vector maps of the other games. */
 .gamebtn{display:inline-flex;align-items:center;gap:7px;flex:none;height:38px;padding:0 10px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;box-shadow:var(--glow)}
 .gamebtn .gk{font:600 11px/1 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border-radius:7px;background:var(--grad);color:#fff}
