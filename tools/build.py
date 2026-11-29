@@ -232,7 +232,9 @@ CATS = [
  {"id":"secrets","label":"Secrets and easter eggs","color":"#c26bff","glyph":"eye","subs":[{"id":"secret","label":"Secrets and hidden quests"},{"id":"egg","label":"Easter eggs"}]},
  {"id":"places","label":"Places","color":"#9fb0c9","glyph":"home","subs":[{"id":"safehouse","label":"Safehouses"},{"id":"landmark","label":"Landmarks"},{"id":"shop","label":"Shops and hangouts"}]},
 ]
-import snap
+import fixes, snap, match_landmarks
+print('type matches near town:', len(match_landmarks.run_generic(list(items.values()), ANCH)))
+print('hand fixes:', fixes.run(list(items.values())))
 print('snapped approximate pins:', snap.run(list(items.values()), ANCH))
 counts = {}
 for c in CATS:

@@ -21,6 +21,8 @@ PREFER = {  # (category, sub) or category -> GTADB landmark sub-types, best firs
     ("vehicles", "boat"): ["transport", "leisure"], ("vehicles", "air"): ["transport"],
     "vehicles": ["transport", "homes", "shops", "other"], "activities": ["leisure", "nightlife", "public", "other"],
 }
+WATER = ("underwater", "offshore", "out to sea", "seabed", "shipwreck", "dive site", "sunken", "in the water")
+BRANDS = ["lombank", "fleeca", "ammu", "pawn", "payday", "druthers", "hospital", "gunsmith", "jewel", "pay 'n' spray", "marina", "motel"]
 ANY = ["landmark", "shops", "nightlife", "public", "leisure", "transport", "homes", "industry", "hotels", "other"]
 Z, PPM, ATL = 6, 2, 8  # zoom, px per metre at that zoom, tiles per atlas side
 
@@ -73,7 +75,9 @@ def run(items, anchors):
     LX = np.array([l[0] for l in L]); LY = np.array([l[1] for l in L])
     used = {}; onb = {}; roofs = Roofs(); stats = {"landmark": 0, "building": 0, "kept": 0}
     for it in sorted(items, key=lambda i: i["id"]):
-        if it.get("prec") == "spot" or it.get("areaUnknown"): continue
+        if it.get("prec") == "spot" or it.get("areaUnknown") or it.get("snap"): continue  # exact, unknown, or already on a matching place
+        wet = " ".join(str(it.get(k) or "") for k in ("name", "area", "spot", "desc", "sub")).lower()
+        if any(w in wet for w in WATER): stats["kept"] += 1; continue  # underwater and offshore finds stay in the water
         a = anchors.get(it.get("anchor") or "")
         cx, cy = (a[0], a[1]) if a else (it["x"], it["y"])
         reach = 900 if (a and a[2] == "area") else 450  # metres from the town centre
@@ -85,7 +89,13 @@ def run(items, anchors):
             if i not in onb: onb[i] = roofs.nearest(L[i][0], L[i][1], 25) is not None
             return onb[i]
         near = [i for i in np.argsort(d_item)[:300] if d_ctr[i] <= reach * reach and used.get(i, 0) < 2]
+        nm = it["name"].lower()
+        brands = [b for b in BRANDS if b in nm]
+        if brands:  # a Lombank robbery goes on a Lombank, a pawn shop on a pawn shop, if one is in reach
+            ok = [i for i in near if any(b in L[i][3].lower() for b in brands)]
+            if ok: pick = ok[0]
         for subs, need_roof in ((prefer, True), (ANY, True), (prefer, False), (ANY, False)):
+            if pick is not None: break
             ok = [i for i in near if L[i][2] in subs and (not need_roof or on_building(i))]
             if ok: pick = ok[0]; break
         if pick is not None:

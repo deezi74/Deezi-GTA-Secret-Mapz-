@@ -27,9 +27,20 @@ def load():
     A = json.load(open(os.path.join(ROOT, "research", "gtadb_anchors.json")))
     anchors = {}
     for k, (x, y, n) in A["centroids"].items(): anchors[k.lower()] = (x, y, "area", n)
+    # Named GTADB landmarks become exact spots only when the name is one place and not a generic word.
+    # Natural features (lakes, keys, marshes, canyons) are big, so they count as small areas, not spots.
+    from match_landmarks import GENERIC
+    lm = json.load(open(os.path.join(ROOT, "data", "landmarks.json"))); F = lm["fields"]; c = {k: F.index(k) for k in F}
+    count = {}
+    for r in lm["rows"]: count[r[c["name"]].lower()] = count.get(r[c["name"]].lower(), 0) + 1
+    BIG = ("lake", "key", "keys", "island", "islands", "bay", "marsh", "canyon", "river", "reservoir", "swamp", "sandbars",
+           "mount", "national park", "county", "creek", "sound", "point", "beach", "hole", "bight", "inlet", "springs")
     for k, (x, y) in A["named"].items():
-        if k.startswith('"') or k in anchors: continue
-        anchors[k] = (x, y, "spot", 1)
+        if k.startswith('"') or k in anchors or k.endswith("?") or count.get(k, 0) != 1 or k in GENERIC: continue
+        sub = next((r[c["sub"]] for r in lm["rows"] if r[c["name"]].lower() == k), "")
+        words = k.split()
+        big = sub == "nature" or any(k.endswith(" " + w) or k.startswith(w + " ") for w in BIG)
+        anchors[k] = (x, y, "area", 30) if big else (x, y, "spot", 1)
     for k, (x, y) in MANUAL.items(): anchors.setdefault(k, (x, y, "estimate", 1))
     labels = [{"name": n, "x": x, "y": y, "kind": "region"} for n, x, y in REGIONS]
     regionset = {n.lower() for n, _, _ in REGIONS}
