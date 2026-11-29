@@ -1,0 +1,653 @@
+{
+ "updated": "2026-11-29",
+ "categories": [
+  {
+   "id": "missions",
+   "label": "Story missions",
+   "color": "#ff2e88",
+   "glyph": "star",
+   "subs": [
+    {
+     "id": "ch1",
+     "label": "Ch 1: Just Like Paradise",
+     "count": 22
+    },
+    {
+     "id": "ch2",
+     "label": "Ch 2: Paradise Lost",
+     "count": 11
+    },
+    {
+     "id": "ch3",
+     "label": "Ch 3: Tits Ass Drug Money",
+     "count": 26
+    },
+    {
+     "id": "ch4",
+     "label": "Ch 4: Vice City, Baby",
+     "count": 25
+    },
+    {
+     "id": "ch5",
+     "label": "Ch 5: Top of the World, Ma",
+     "count": 7
+    }
+   ],
+   "count": 91
+  },
+  {
+   "id": "side",
+   "label": "Side missions",
+   "color": "#ff8a3d",
+   "glyph": "quest",
+   "subs": [
+    {
+     "id": "sf",
+     "label": "Strangers & Freaks",
+     "count": 30
+    },
+    {
+     "id": "unconfirmed",
+     "label": "Counts unclear",
+     "count": 10
+    },
+    {
+     "id": "other",
+     "label": "Other strands",
+     "count": 26
+    }
+   ],
+   "count": 66
+  },
+  {
+   "id": "activities",
+   "label": "Activities",
+   "color": "#ffd23f",
+   "glyph": "flag",
+   "subs": [
+    {
+     "id": "activity",
+     "label": "Activities and hobbies",
+     "count": 14
+    }
+   ],
+   "count": 14
+  },
+  {
+   "id": "collectibles",
+   "label": "Collectibles",
+   "color": "#22d3ee",
+   "glyph": "card",
+   "subs": [
+    {
+     "id": "cards",
+     "label": "Trading cards",
+     "count": 102
+    },
+    {
+     "id": "magazines",
+     "label": "Magazines, books, comics",
+     "count": 10
+    },
+    {
+     "id": "flamingos",
+     "label": "Cocaine flamingos",
+     "count": 7
+    },
+    {
+     "id": "wainks",
+     "label": "WAiNK scans",
+     "count": 37
+    },
+    {
+     "id": "meteorites",
+     "label": "Meteorite chunks",
+     "count": 21
+    },
+    {
+     "id": "underwater",
+     "label": "Underwater discoveries",
+     "count": 5
+    },
+    {
+     "id": "hoops",
+     "label": "Basketball hoops",
+     "count": 16
+    },
+    {
+     "id": "stunts",
+     "label": "Stunt jumps",
+     "count": 9
+    },
+    {
+     "id": "animals",
+     "label": "Animals studied",
+     "count": 3
+    },
+    {
+     "id": "styles",
+     "label": "Styles and tattoos",
+     "count": 9
+    },
+    {
+     "id": "meditation",
+     "label": "Meditation spots",
+     "count": 4
+    },
+    {
+     "id": "cash",
+     "label": "Cash stashes",
+     "count": 0
+    },
+    {
+     "id": "decks",
+     "label": "Target decks",
+     "count": 0
+    },
+    {
+     "id": "other",
+     "label": "Other",
+     "count": 0
+    }
+   ],
+   "count": 223
+  },
+  {
+   "id": "vehicles",
+   "label": "Special vehicles",
+   "color": "#4d7cff",
+   "glyph": "car",
+   "subs": [
+    {
+     "id": "car",
+     "label": "Cars",
+     "count": 83
+    },
+    {
+     "id": "bike",
+     "label": "Bikes and ATVs",
+     "count": 20
+    },
+    {
+     "id": "boat",
+     "label": "Boats",
+     "count": 7
+    },
+    {
+     "id": "air",
+     "label": "Planes and helicopters",
+     "count": 5
+    },
+    {
+     "id": "special",
+     "label": "Military",
+     "count": 1
+    }
+   ],
+   "count": 116
+  },
+  {
+   "id": "weapons",
+   "label": "Weapons",
+   "color": "#ff4d4d",
+   "glyph": "gun",
+   "subs": [
+    {
+     "id": "unique-free",
+     "label": "Unique (free pickup)",
+     "count": 63
+    },
+    {
+     "id": "unique-buy",
+     "label": "Unique (buy)",
+     "count": 21
+    },
+    {
+     "id": "unique-mission",
+     "label": "Unique (mission, missable)",
+     "count": 6
+    },
+    {
+     "id": "store",
+     "label": "Gun stores",
+     "count": 17
+    }
+   ],
+   "count": 107
+  },
+  {
+   "id": "robberies",
+   "label": "Robberies and heists",
+   "color": "#b6f23b",
+   "glyph": "cash",
+   "subs": [
+    {
+     "id": "gangop",
+     "label": "Gang illegal operations",
+     "count": 28
+    },
+    {
+     "id": "bank",
+     "label": "Small banks",
+     "count": 3
+    },
+    {
+     "id": "vault",
+     "label": "Large vaults",
+     "count": 2
+    },
+    {
+     "id": "jewelry",
+     "label": "Jewelry stores",
+     "count": 1
+    },
+    {
+     "id": "payday",
+     "label": "Payday loan stores",
+     "count": 1
+    },
+    {
+     "id": "pawn",
+     "label": "Pawn shops",
+     "count": 3
+    },
+    {
+     "id": "fence",
+     "label": "Fences",
+     "count": 6
+    }
+   ],
+   "count": 44
+  },
+  {
+   "id": "secrets",
+   "label": "Secrets and easter eggs",
+   "color": "#c26bff",
+   "glyph": "eye",
+   "subs": [
+    {
+     "id": "secret",
+     "label": "Secrets and hidden quests",
+     "count": 15
+    },
+    {
+     "id": "egg",
+     "label": "Easter eggs",
+     "count": 13
+    }
+   ],
+   "count": 28
+  },
+  {
+   "id": "places",
+   "label": "Places",
+   "color": "#9fb0c9",
+   "glyph": "home",
+   "subs": [
+    {
+     "id": "safehouse",
+     "label": "Safehouses",
+     "count": 3
+    },
+    {
+     "id": "landmark",
+     "label": "Landmarks",
+     "count": 25
+    },
+    {
+     "id": "shop",
+     "label": "Shops and hangouts",
+     "count": 5
+    }
+   ],
+   "count": 33
+  }
+ ],
+ "sources": {
+  "pcg-missions": {
+   "title": "PC Gamer: GTA 6 mission list",
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"
+  },
+  "thegamer-missions": {
+   "title": "TheGamer: complete story mission list",
+   "url": "https://www.thegamer.com/grand-theft-auto-all-story-missions-list-guide/"
+  },
+  "powerpyx-sf": {
+   "title": "PowerPyx: all Strangers & Freaks",
+   "url": "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+  },
+  "outputlag-side": {
+   "title": "Output Lag: side missions and Strangers & Freaks",
+   "url": "https://outputlag.com/guides/gta-6-side-missions-strangers-freaks/"
+  },
+  "screenrant-weapons": {
+   "title": "ScreenRant: unique weapons",
+   "url": "https://screenrant.com/gta-6-unique-weapons-locations/"
+  },
+  "keengamer-weapons": {
+   "title": "KeenGamer: all weapons",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-weapons-list-and-how-to-get-them/"
+  },
+  "gamehaus-weapons": {
+   "title": "The Game Haus: unique weapons",
+   "url": "https://thegamehaus.com/gta-6/all-gta-6-unique-weapons-locations-how-to-find-them/2026/11/23/"
+  },
+  "metaforge-vehicles": {
+   "title": "MetaForge: standout vehicles",
+   "url": "https://metaforge.app/gta-6/gta-6-standout-vehicles-locations"
+  },
+  "gtaculture-cars": {
+   "title": "GTA Culture: rare cars",
+   "url": "https://gtaculture.com/guides/gta-6-rare-cars-locations"
+  },
+  "biglead-collect": {
+   "title": "The Big Lead: collectibles guide",
+   "url": "https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"
+  },
+  "gta6cm-collect": {
+   "title": "GTA6 Collectibles Map: every set",
+   "url": "https://gta6collectiblesmap.com/collectibles"
+  },
+  "gameleap-collect": {
+   "title": "GameLeap: collectibles and 100%",
+   "url": "https://www.gameleap.com/articles/gta-6-all-collectibles-and-what-you-need-for-100-completion"
+  },
+  "metaforge-heists": {
+   "title": "MetaForge: robberies and heists",
+   "url": "https://metaforge.app/gta-6/gta-6-robberies-heists-guide"
+  },
+  "leonidaverse-heists": {
+   "title": "Leonida Verse: heists",
+   "url": "https://leonidaverse.com/en/codex/gta-6-heists"
+  },
+  "gtabase-endings": {
+   "title": "GTABase: all endings explained",
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-endings-explained"
+  },
+  "metaforge-endings": {
+   "title": "MetaForge: every ending",
+   "url": "https://metaforge.app/gta-6/gta-6-endings-how-to-get-every-ending"
+  },
+  "beebom-endings": {
+   "title": "Beebom: endings",
+   "url": "https://beebom.com/gta-6-endings/"
+  },
+  "pcg-profile": {
+   "title": "PC Gamer: criminal profile",
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-criminal-profile-honor-system-explained/"
+  },
+  "gamerant-profile": {
+   "title": "Game Rant: criminal profile",
+   "url": "https://gamerant.com/gta-6-criminal-profile-system-explained/"
+  },
+  "thegta6map-eggs": {
+   "title": "thegta6map: easter eggs and secrets",
+   "url": "https://thegta6map.com/articles/gta-6-easter-eggs-secrets"
+  },
+  "mobalytics-map": {
+   "title": "Mobalytics: regions of Leonida",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-interactive-map"
+  },
+  "alcasthq-map": {
+   "title": "AlcastHQ: Leonida map",
+   "url": "https://alcasthq.com/gta-6-map/"
+  },
+  "gta6game-leonida": {
+   "title": "gta6-game.org: Leonida guide",
+   "url": "https://gta6-game.org/leonida/"
+  },
+  "gtadb": {
+   "title": "GTADB community map (CC BY 4.0)",
+   "url": "https://github.com/rolux/gtadb.org"
+  }
+ },
+ "collectibleSets": [
+  {
+   "key": "cards",
+   "name": "Collectible cards",
+   "count": 480,
+   "what": "trading cards in 18 sets (sets of 18 to 36 cards each)",
+   "reward": "Any 3 complete sets = Don't Touch My Deck trophy. 100% needs 15 of 18 sets.",
+   "howToFind": "Mostly inside houses, garages, trailers, bedrooms, toilets, back rooms and safes. Some sit on roofs or in restricted buildings. Cards can repeat across locations.",
+   "unlock": "not stated; some cards are lost after Chapter 2 (Starlet Motel, per one source)"
+  },
+  {
+   "key": "flamingos",
+   "name": "Cocaine Flamingos",
+   "count": 125,
+   "what": "pink lawn flamingos with a black and white beak; shoot the body to drop a cocaine package; fence it",
+   "reward": "Fenced cocaine counts toward the $100,000 of narcotics fenced for 100%",
+   "howToFind": "Garden ornaments in towns and islands. Ignore yellow-and-black-beak garden flamingos.",
+   "unlock": "not stated; 100 of 125 needed for 100%"
+  },
+  {
+   "key": "wainks",
+   "name": "WAiNK scans",
+   "count": 112,
+   "what": "landmarks, sculptures, murals, curiosities and vehicles scanned with the WAiNK phone app",
+   "reward": "Progress toward 100% (100 needed)",
+   "howToFind": "Scan on foot when the prompt says a scannable spot is close; some need a viewpoint or a specific angle. One source says more than 100.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "underwater",
+   "name": "Underwater Discoveries",
+   "count": 33,
+   "what": "sunken wrecks and seabed finds from 7 shipwreck-dive sets; treasure is dug up with a metal detector and returned to Kenton Rees",
+   "reward": "All 33 needed for 100%, plus 5 of the 7 Kenton sets",
+   "howToFind": "Dive to the purple chest-marked wrecks; the wreck list is in the item lines below.",
+   "unlock": "Kenton Rees calls after Chapter 1 mission Island Dreams (green KR icon in Key Lento); goes quiet after Chapter 1; returns between Chapters 2 and 3"
+  },
+  {
+   "key": "magazines",
+   "name": "Magazines, books and comics",
+   "count": 34,
+   "what": "27 magazines plus 7 book swaps; scanned or picked up in fixed spots",
+   "reward": "30 of 34 needed for 100%",
+   "howToFind": "Trailers, toilets, apartments, treehouses, tables. Some sit in story buildings that lock later, but spare copies respawn elsewhere.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "meditation",
+   "name": "Meditation spots",
+   "count": 18,
+   "what": "10 meditation locations; 8 count twice (once for Jason, once for Lucia); the Mount Kalaga summit comes last",
+   "reward": "15 for 100%; all 18 for Positive Mental Attitude trophy",
+   "howToFind": "Follow Lucia to a meditation spot and accept. First spot is Jason's house balcony in Chapter 1.",
+   "unlock": "First spot available the morning after Chapter 1 mission Down to Earth; gone after Chapter 1 ends"
+  },
+  {
+   "key": "styles",
+   "name": "Styles (tattoos, makeup, hairstyles, watches)",
+   "count": 79,
+   "what": "13 Jason magazine tattoos, 15 Lucia magazine tattoos, 17 general magazine tattoos, 34 luxury watches; also hairstyles and makeup styles",
+   "reward": "70 of 79 for 100%",
+   "howToFind": "Scan magazines with WAiNK in houses and buildings; watches are golden-icon pickups, mostly around Gang Operations.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "hoops",
+   "name": "Basketball hoops",
+   "count": 100,
+   "what": "basketball hoops in gardens, courts and backyards",
+   "reward": "90 of 100 for 100%",
+   "howToFind": "Gardens, courts and backyards on Key Lento, Vice Dale, Leaf Links, Waning Sands and other areas (see item lines).",
+   "unlock": "not stated"
+  },
+  {
+   "key": "stunts",
+   "name": "Stunts",
+   "count": 397,
+   "what": "stunt jumps: ramps, bridge flights, freeway and river jumps",
+   "reward": "300 of 397 for 100%",
+   "howToFind": "Ramps and jumps listed by area in item lines below.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "decks",
+   "name": "Bret's Target Decks",
+   "count": 15,
+   "what": "Bret's target decks (shooting-range type activity)",
+   "reward": "All 15 needed for 100%",
+   "howToFind": "Not described in these sources.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "animals",
+   "name": "Animals studied",
+   "count": 255,
+   "what": "animals logged with binoculars (every dog and cat breed counts separately; fish count when swimming nearby)",
+   "reward": "100 of 255 for 100%",
+   "howToFind": "Pets in towns; wildlife in swamps and northern countryside. Zoom with binoculars and hold to study.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "vscans",
+   "name": "Vehicles scanned",
+   "count": 277,
+   "what": "277 base vehicle models scanned with WAiNK (boats and aircraft included)",
+   "reward": "200 of 277 for 100%; 100 different scans for Whip It Good trophy",
+   "howToFind": "Scan traffic on busy roads. Ocean Beach (Vice City) has supercars, Port Gellhorn vans and trucks, Key Lento everyday cars.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "sf",
+   "name": "Strangers and Freaks",
+   "count": null,
+   "what": "stranger and freak encounters",
+   "reward": "Part of 100 optional tasks for 100%",
+   "howToFind": "Not described in these sources.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "standout",
+   "name": "Standout vehicles",
+   "count": 280,
+   "what": "fixed parked standout cars and bikes",
+   "reward": "Not counted for 100%",
+   "howToFind": "Fixed spots; listed in item lines below.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "stdweapons",
+   "name": "Standard weapons",
+   "count": 66,
+   "what": "53 guns, 9 melee weapons, 4 explosives",
+   "reward": "Holding 50 once is enough (per one source)",
+   "howToFind": "Sold at Ammu-Nations; Expanded-marked shops sell the full range. Unique weapons are separate.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "watches",
+   "name": "Luxury watches",
+   "count": 34,
+   "what": "golden-icon watch pickups",
+   "reward": "At least 25 for 100% (one source)",
+   "howToFind": "Mostly lying around Gang Operations.",
+   "unlock": "not stated"
+  },
+  {
+   "key": "cash",
+   "name": "Hidden money stashes",
+   "count": 9,
+   "what": "hidden cash stashes, most in Chapter 1",
+   "reward": "Money (not a completion set)",
+   "howToFind": "Not located in these sources.",
+   "unlock": "bank before Chapter 1 ends"
+  },
+  {
+   "key": "meteorites",
+   "name": "Meteorite chunks",
+   "count": null,
+   "what": "glowing meteorite pieces; glow at night",
+   "reward": "Not stated; not one of the tracked sets",
+   "howToFind": "Search at night. Several are under piers, in wrecks, on islands, and in underwater tunnels (see item lines).",
+   "unlock": "not stated"
+  }
+ ],
+ "baseWeapons": {
+  "Pistols": [
+   "Scorpio Nipper .38",
+   "Girardi ES9",
+   "Klose K17",
+   "Duke 1922",
+   "Girardi ES18*",
+   "Klose K17 MCD*",
+   "Schlamm DRX",
+   "Fairview Kalinga .50*",
+   "Wortham WCR1",
+   "Hawk & Little .38",
+   "Duke Mustang .357",
+   "Scorpio Akulus*",
+   "Hawk & Little Morgan (Ultimate Edition)"
+  ],
+  "SMGs": [
+   "Wortham W-10",
+   "Zhang Wu Type 9",
+   "BZI Vatra",
+   "Deever Tech DSG",
+   "Schlamm DW-9",
+   "Vom Feuer VF5",
+   "Vom Feuer VF5C*",
+   "ADB PD-90*"
+  ],
+  "Shotguns": [
+   "Fortune & Son Moreland 850",
+   "Fortune & Son Gorse 425",
+   "Shrewsbury Drifter",
+   "Shrewsbury Hobo",
+   "Mason & Keen Longshot",
+   "Mason & Keen Shortstraw",
+   "Girardi AZ1200",
+   "Girardi Verro",
+   "Girardi Super400",
+   "Kozlov KVGA-12*",
+   "Goodwin Comshot 12*"
+  ],
+  "Rifles": [
+   "Kozlov KZ-59",
+   "Duke 556",
+   "Kozlov Hind",
+   "Hillinger Heathen*",
+   "ADB FRA",
+   "Vom Feuer VF-G1*",
+   "Hawk & Little Mediator",
+   "Wortham W-14",
+   "Hillinger M306",
+   "Hillinger M306 TMR (shooting range golds)",
+   "Wortham W-22 (Bret's hunting)"
+  ],
+  "Snipers": [
+   "Fortune & Son Laird 350",
+   "Shrewsbury SM-69",
+   "Shrewsbury SMS-01 (Bret's 9th hunt)",
+   "Fairview FF-SR*",
+   "Fairview FF-50*"
+  ],
+  "Heavy": [
+   "ADB M350*",
+   "Goodwin LMG 6*",
+   "Hillinger Boomer*",
+   "Deever Tech GLR40*",
+   "Hauners H-AT*"
+  ],
+  "Melee": [
+   "Baseball Bat",
+   "Brass Knuckles ($95)",
+   "Hammer",
+   "Golf Club",
+   "Knife",
+   "Heavy-Duty Blade",
+   "Wrench",
+   "Pool Cue",
+   "Switchblade ($290)"
+  ],
+  "Throwables": [
+   "Flash Grenade",
+   "Frag Grenade ($140)",
+   "Molotov",
+   "Sticky Bomb ($185)"
+  ]
+ },
+ "disclaimer": "Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark; the rest sit in the town or district guides name."
+}

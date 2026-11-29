@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mapstyle="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deezi GTA Secret Mapz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Fan-made interactive GTA 6 map of Leonida with missions, side quests, collectibles, special vehicles, weapons, heists, secrets, landmarks and ending guides.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/map2d.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="tbtn only-phone" id="menubtn" aria-label="Sections"></button>
+    <a class="logo" href="#map" aria-label="Deezi GTA Secret Mapz home"><span class="mark" id="logomark"></span><b>Deezi GTA <em>Secret Mapz</em></b></a>
+    <nav class="navlinks" id="nav" aria-label="Sections">
+      <a href="#map">Map</a><a href="#missions">Missions</a><a href="#side">Side quests</a><a href="#collectibles">Collectibles</a><a href="#vehicles">Vehicles</a><a href="#weapons">Weapons</a><a href="#robberies">Heists</a><a href="#secrets">Secrets</a><a href="#landmarks">Landmarks</a><a href="#guides">Guides</a>
+    </nav>
+    <div class="search" role="search">
+      <span id="qicon"></span>
+      <input id="q" type="search" placeholder="Search 3,500 places, missions, cars…" autocomplete="off" aria-label="Search the map" aria-controls="results">
+      <ul class="results" id="results" role="listbox"></ul>
+    </div>
+    <button class="tbtn" id="theme" aria-label="Switch to light mode"></button>
+  </header>
+  <div class="chips" id="chips" aria-label="Show or hide marker types"></div>
+  <div class="body">
+    <section class="view" id="v-map">
+      <div id="map2d"></div><div id="map3d" hidden></div>
+      <aside class="drawer" id="drawer" aria-label="Map filters"></aside>
+      <div class="fab tr">
+        <div class="seg" id="mode" role="group" aria-label="Map view"><button data-mode="2d" aria-pressed="true">2D</button><button data-mode="3d" aria-pressed="false">3D</button></div>
+        <div class="seg" id="mstyle" role="group" aria-label="Map colors"><button data-s="natural">Natural</button><button data-s="neon">Neon</button><button data-s="night">Night</button></div>
+      </div>
+      <div class="fab bl">
+        <div class="card progress" id="progress" aria-live="polite"></div>
+      </div>
+      <div class="fab br">
+        <button class="pill hot" id="filterbtn" aria-expanded="false" aria-controls="drawer">Filters</button>
+        <button class="pill wide" id="centerbtn">Whole map</button>
+      </div>
+      <div class="attrib">Map <a href="https://gtadb.org" target="_blank" rel="noopener">GTADB community map</a> (CC BY 4.0) · fan-made, not Rockstar</div>
+      <div class="loading" id="loading">Loading Leonida…</div>
+    </section>
+    <section class="view" id="v-page" hidden></section>
+    <aside class="detail card" id="detail" hidden aria-labelledby="dt"></aside>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

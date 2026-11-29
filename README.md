@@ -1,2 +1,159 @@
-# Deezi-GTA-Secret-Mapz-
-GTA, RDR Secret Mapz. Hits, secrets, location and more. 
+# Deezi GTA Secret Mapz
+
+GTA, RDR Secret Mapz. Hits, secrets, location and more.
+
+A fan-made interactive map and guide for GTA 6 (Leonida). Static site, no backend, runs on GitHub Pages.
+
+- **2D map** (Leaflet) on the GTADB community map of Leonida, sharp enough at full zoom to see every building, with region, city and district names
+- **3D view** (three.js): the whole map as ground, with buildings raised from the map's roof shapes around wherever you look
+- **Neon game colors**: Natural, Neon and Night map styles, plus a dark and a light theme for the whole site
+- **Neon icon pins** that cluster when zoomed out, a chip row to switch each category on or off, and a filter drawer for every sub-type
+- **2,775 landmarks and buildings** from GTADB (shops, bars, hotels, homes, docks, famous landmarks, with their real-world inspiration)
+- **Search** across about 3,500 entries, plus "Exact spots only" and "Hide found" switches
+- **Click any marker** for a detail panel: area, map grid square, how to get it, unlock, reward, value, choices, sources
+- **Mark as found** checklist saved in your browser, with "hide found" on the map
+- **List pages** for missions, side quests, vehicles, weapons, collectibles, heists, secrets
+- **Guides**: all endings and how to get the best or worst one, every choice that matters, the criminal profile system, quiet robberies and heists, and the best way to play each story mission
+
+> Unofficial. Not affiliated with Rockstar Games or Take-Two. GTA 6 released on November 19, 2026, and the community is still documenting it. Descriptions are written in our own words and every entry credits its source.
+>
+> **Map and landmark data: [GTADB](https://github.com/rolux/gtadb.org), "gtadb.org and all contributors", licensed CC BY 4.0.** Keep that credit if you reuse the tiles or `data/landmarks.json`. Pins tagged **Exact spot** sit on a named GTADB landmark; the rest sit in the town or district that guides name and are tagged **Approximate area**. Building heights in 3D are illustrative (no public height data exists) and the ground is flat.
+
+## What's in the data (Nov 29, 2026)
+
+| Category | Entries | Notes |
+|---|---|---|
+| Story missions | 91 | All 5 chapters. Start areas are estimated for most missions. |
+| Side missions | 66 | Strangers & Freaks and other strands. Some unlocks still undocumented. |
+| Activities | 14 | |
+| Collectibles | 223 pinned spots | Set totals for 100% are complete; individual spots cover only part of each set (480 cards, 125 flamingos, 397 stunts in total). |
+| Special vehicles | 116 | Standout cars, bikes, boats, aircraft, military. About 280 exist. |
+| Weapons | 107 | 90 unique variants + 17 gun stores; full base weapon list on the Weapons page. |
+| Robberies and heists | 44 | 28 gang operations, banks, vaults, stores, fences. |
+| Secrets and easter eggs | 28 | Many are still unverified by more than one source. |
+| Places | 33 | Safehouses, landmarks, shops. |
+
+## Project layout
+
+```
+gta6-map/
+├── index.html              # the app shell (GitHub Pages entry point)
+├── css/app.css             # all styles (neon dark and light themes, map styles, phone layout)
+├── js/
+│   ├── app.js              # data loading, chips, filters, search, routing, lists, guides, detail panel
+│   ├── icons.js            # original SVG category icons
+│   ├── tiles.js            # game-coordinate CRS and the tile layer that reads tile atlases
+│   ├── map2d.js            # Leaflet 2D map: pins, clusters, labels
+│   └── map3d.js            # three.js 3D view (loaded only when you press 3D)
+├── tiles/                  # GTADB day map, zoom 0 to 6, packed into 1024 to 2048 px atlas JPEGs
+│   ├── manifest.json  overview.jpg  0/ … 6/
+├── data/
+│   ├── index.json          # categories, sub-categories, counts, sources, collectible sets
+│   ├── geo.json            # map bounds and region, city and district labels
+│   ├── landmarks.json      # 2,775 GTADB landmarks (CC BY 4.0)
+│   ├── guides.json         # endings, choices, criminal profile, stealth guides
+│   └── missions.json side.json activities.json collectibles.json vehicles.json
+│       weapons.json robberies.json secrets.json places.json   # one file per category
+├── tools/                  # Python content files and the builder that writes data/
+│   ├── build.py  geo.py  content_missions.py  content_side.py  content_items.py  content_guides.py
+│   ├── gtadb_import.py     # GTADB checkout -> data/landmarks.json + marker anchors
+│   ├── tiles_build.py      # GTADB checkout -> tiles/ atlases
+│   └── make_preview.py
+├── research/               # raw notes gathered from guide sites (kept for reference)
+├── scripts/
+│   ├── serve.sh            # local server, Linux / Chromebook / macOS / Termux (auto-detects python or npx)
+│   ├── serve.ps1           # local server, Windows
+│   └── validate.py         # checks every data file (run by CI)
+└── .github/workflows/pages.yml   # validates data and deploys to GitHub Pages on push to main
+```
+
+## Run it locally
+
+The site loads JSON with `fetch`, so open it through a local server, not by double-clicking `index.html`.
+
+**Android (Termux)**
+```sh
+pkg update && pkg install python git
+git clone https://github.com/<you>/deezi-gta-secret-mapz && cd deezi-gta-secret-mapz
+sh scripts/serve.sh 8080
+# open http://localhost:8080 in Chrome on the phone
+```
+
+**Linux (Ubuntu / Xubuntu)**
+```sh
+sudo apt install python3 git
+git clone https://github.com/<you>/deezi-gta-secret-mapz && cd deezi-gta-secret-mapz
+sh scripts/serve.sh
+```
+
+**Windows (PowerShell)**
+```powershell
+winget install Python.Python.3.12 Git.Git
+git clone https://github.com/<you>/deezi-gta-secret-mapz; cd deezi-gta-secret-mapz
+powershell -ExecutionPolicy Bypass -File scripts\serve.ps1
+```
+
+**Chromebook (Linux container / Crostini)**
+```sh
+sudo apt install python3 git
+git clone https://github.com/<you>/deezi-gta-secret-mapz && cd deezi-gta-secret-mapz
+sh scripts/serve.sh 8080
+# ChromeOS forwards the port: open http://localhost:8080 in Chrome
+```
+
+`serve.sh` checks for `python3`, then `python`, then `npx http-server`, then `busybox httpd`, and tells you what to install if none is there. ARM64 (phones, most Chromebooks) and x86_64 behave the same: there is nothing to compile.
+
+## Deploy to GitHub Pages
+
+1. Create a repository (for example `deezi-gta-secret-mapz`) and push this folder to its `main` branch.
+2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/pages.yml`, which validates the data and publishes the site to `https://<you>.github.io/deezi-gta-secret-mapz/`.
+
+Without Actions you can also pick **Deploy from a branch → main → / (root)**; `.nojekyll` is already included.
+
+## Refresh the map tiles and landmarks from GTADB
+
+GTADB asks people not to fetch live data from gtadb.org, so pull the repository instead (it is large; a sparse checkout keeps it small). Needs Python 3 with Pillow (`pip install pillow`).
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/rolux/gtadb.org gtadb && cd gtadb
+git sparse-checkout set maps/tiles/6/day map/data/6 && cd ..
+python3 tools/gtadb_import.py gtadb    # writes data/landmarks.json and research/gtadb_anchors.json
+python3 tools/tiles_build.py gtadb     # writes tiles/
+python3 tools/build.py && python3 scripts/validate.py
+```
+
+On Windows use the same commands in PowerShell with `python` instead of `python3`. On Termux install Pillow with `pkg install python-pillow`.
+
+## Add or fix entries
+
+Edit the JSON in `data/` directly, one object per line:
+
+```json
+{"id":"vehicles-my-new-car","cat":"vehicles","sub":"car","name":"My New Car","area":"Little Cuba",
+ "x":-1040,"y":180,"prec":"area","desc":"Where it's parked","how":"Key Cloner","src":["metaforge-vehicles"]}
+```
+
+- Coordinates are game metres from GTADB: `x` grows east, `y` grows north. Vice City downtown is near `-660, -147`. Every entry's detail panel shows its position, so you can copy one from the site.
+- Set `"prec":"spot"` only when the position is a real surveyed spot; use `"area"` otherwise.
+- Named anchors (GTADB landmark names and district centres) are in `research/gtadb_anchors.json` and `tools/geo.py`.
+- Add new sources to `data/index.json` → `sources`.
+- Run `python3 scripts/validate.py` before you push.
+
+Or edit the Python content files in `tools/` and rebuild everything (this also re-places markers around their town anchors):
+
+```sh
+python3 tools/build.py && python3 scripts/validate.py
+```
+
+## Ideas for later
+
+- Replace approximate positions with surveyed coordinates as guides publish exact spots.
+- Real building heights and terrain elevation for the 3D view, if GTADB or another open source publishes them.
+- A weekly GitHub Action that checks the source pages for new counts and opens an issue.
+- Share links to a single marker (`#map` plus a marker id).
+- Export and import your "found" checklist as a file so it moves between phone and PC.
+
+## Sources
+
+Every entry links its sources in the detail panel; the full list is in `data/index.json`. Map tiles and landmarks: GTADB (CC BY 4.0). Main guide sources: PC Gamer, TheGamer, PowerPyx, Output Lag, ScreenRant, KeenGamer, The Game Haus, MetaForge, GTA Culture, The Big Lead, GTA6 Collectibles Map, GameLeap, Leonida Verse, GTABase, Beebom, Game Rant, thegta6map, Mobalytics, AlcastHQ, gta6-game.org.

@@ -1,0 +1,18 @@
+MIT License (code only)
+
+Copyright (c) 2026 Deezi GTA Secret Mapz contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the code in this
+repository (HTML, CSS, JavaScript and Python files), to deal in the code without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies, subject to this notice being included in all copies.
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Grand Theft Auto, GTA, Leonida, Vice City and related names are trademarks of Take-Two Interactive
+and Rockstar Games. This is an unofficial fan project with no affiliation. The data files describe
+the game in the contributors' own words and credit the guide sites they were gathered from.
+The MIT license above covers the code only. The map tiles in tiles/ and the landmark data in
+data/landmarks.json come from GTADB (https://github.com/rolux/gtadb.org), "gtadb.org and all
+contributors", and are licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Keep that credit when you reuse them. Icons, styles and text are this project's own.
