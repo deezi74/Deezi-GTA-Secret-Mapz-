@@ -8,7 +8,7 @@ PLACES = {
  "Lester's garment factory": (716, -962), "Vangelico, Portola Drive": (-630, -236), "Blaine County Savings, Paleto Bay": (-110, 6460),
  "FIB Building": (130, -750), "Union Depository": (10, -660), "Maze Bank Tower": (-75, -820), "Premium Deluxe Motorsport": (-56, -1096),
  "Los Santos Customs, Burton": (-365, -131), "Vanilla Unicorn": (128, -1300), "Epsilon Center": (-695, 40), "Port of Los Santos": (900, -3050),
- "Forum Drive": (-80, -1580), "Grove Street": (100, -1940), "Madrazo's ranch": (1390, 1150), "Lifeinvader": (-1080, -250),
+ "Forum Drive": (-80, -1580), "Grove Street": (100, -1940), "Madrazo's ranch": (1390, 1150), "Lifeinvader": (-1046, -236),
  "Richards Majestic studios": (-1100, -480), "Del Perro Pier": (-1700, -1120), "Vespucci Beach": (-1400, -1450), "Altruist Camp": (-1100, 4900),
  "Paleto Cove": (-1600, 5250), "Kortz Center": (-2250, 250), "Vinewood sign": (700, 1200), "Mount Chiliad summit": (500, 5600),
  "Sandy Shores Airfield": (1700, 3250), "McKenzie Field": (2120, 4780), "Davis fire station": (200, -1640), "Paleto sawmill": (-560, 5300),

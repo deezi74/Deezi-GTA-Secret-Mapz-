@@ -189,4 +189,6 @@ The button next to the logo opens a panel of every GTA and Red Dead game. GTA 6 
 cd tools/games && python3 worlds.py && python3 gtav.py && python3 gtao.py && python3 rdr2.py && python3 rdo.py && python3 older.py
 ```
 
+**Red Dead data:** the RDR 2, Red Dead Online and RDR maps use real roads, trails, railroads and town spots, and Red Dead Online shows every known Collector item spot, treasure dig site, legendary animal area, Madam Nazar location and fast travel post. That data comes from the [RDR2 Collectors Map](https://github.com/jeanropke/RDR2CollectorsMap) by jeanropke and contributors, released into the public domain (Unlicense); a copy of the data files is in `tools/games/data/rdr2cm`. No map tiles or images were taken from it.
+
 Known gaps: collectibles are set tables plus hand-in spots, not one pin per item; GTA IV has no mission givers yet; San Andreas lacks the Return to Los Santos missions; Vice City lists the main story only; GTA 1 and London are an overview.

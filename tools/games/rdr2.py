@@ -8,6 +8,8 @@ PLACES = {
  "Elysian Pool": (6900, 4600), "Sisika Penitentiary": (8100, 1300), "Camp, Colter": (1400, 6900), "Guarma": (9500, 700), "Wapiti Reservation": (5800, 6700),
  "Valentine station": (4650, 4520), "Saint Denis theatre": (8450, 2950), "Mount Shann": (3300, 5800), "Roanoke Valley": (7600, 6300),
 }
+from frontier_real import fix_places
+PLACES = fix_places(PLACES)   # onto real game positions
 SRC = {
  "gtabase-ms": {"title": "GTABase: RDR2 story missions", "url": "https://www.gtabase.com/red-dead-redemption-2/story-missions"},
  "ppx-walk": {"title": "PowerPyx: RDR2 walkthrough", "url": "https://www.powerpyx.com/red-dead-redemption-2-full-walkthrough-all-story-missions/"},
@@ -152,7 +154,7 @@ GUIDES = [
      "Take the pelt to the trapper to unlock unique outfits.", "The panther needs Master Hunter rank 9; three animals only appear in the epilogue."]}]},
 ]
 CFG = {"id": "rdr2", "title": "RDR 2", "world": "frontier99", "place": "the frontier, 1899", "updated": "2026-11-29",
-       "mapCredit": "Original map drawing of the RDR 2 frontier, shapes and spots approximate",
+       "mapCredit": "Map: our drawing on real roads and towns from the RDR2 Collectors Map (jeanropke and contributors, public domain)",
        "disclaimer": "Fan-made and unofficial. The map is our own drawing, so pins mark the area, not the exact spot. Descriptions are in our own words.",
        "categories": CATS, "sources": SRC, "guides": GUIDES,
        "approach": {"cat": "missions", "tab": "Best way per mission", "title": "Best way to play each mission", "src": ["gtabase-ms"],

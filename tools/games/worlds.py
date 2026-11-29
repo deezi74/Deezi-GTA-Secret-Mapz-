@@ -65,7 +65,7 @@ SA13_MARKS = {
  "Maze Bank Tower": (-75,-820,70,70,0,120), "FIB Building": (130,-750,62,62,0,95), "Union Depository": (10,-660,95,70,0,30),
  "Mission Row police station": (440,-982,70,55,0,12), "Pillbox Hill Medical Center": (300,-585,80,60,0,22), "Legion Square": (180,-950,8,8,0,1),
  "Maze Bank Arena": (-250,-2000,260,200,0,14), "Premium Deluxe Motorsport": (-56,-1096,50,38,0,5), "Vanilla Unicorn": (128,-1300,40,36,0,5),
- "Los Santos Customs": (-365,-131,42,36,0,5), "Lifeinvader": (-1080,-250,60,48,0,12), "Richards Majestic studios": (-1100,-480,210,150,20,8),
+ "Los Santos Customs": (-365,-131,42,36,0,5), "Lifeinvader": (-1046,-236,60,48,0,12), "Richards Majestic studios": (-1100,-480,210,150,20,8),
  "Del Perro Pier": (-1700,-1120,330,42,40,2), "Kortz Center": (-2250,250,150,110,0,10), "Galileo Observatory": (-420,1150,85,50,0,10),
  "Vinewood sign": (700,1200,170,14,0,6), "Vinewood Bowl": (690,580,100,80,0,4), "Diamond Casino": (925,45,120,90,0,30),
  "Michael's house": (-813,179,50,40,0,8), "Franklin's house": (7,537,40,30,0,7), "Franklin's aunt's house": (-14,-1438,22,16,0,4),
@@ -285,7 +285,8 @@ def frontier(kind="rdr2"):
         w["name"] = "The frontier (1911)"; w["bounds"] = {"minX": -300, "maxX": 10000, "minY": -900, "maxY": 7700}
         w["land"] = [catmull([(-2500,10000),(8000,10000),(8300,7900),(8650,7000),(8900,6300),(8650,5800),(8950,5200),(9150,4600),(9000,4000),(8900,3400),(9050,2800),(8900,2200),(8500,1500),(7700,1150),(6900,1000),(6100,850),(5300,950),(5000,-300),(4600,-2500),(-2500,-2500)], n=4, wob=22, seed=51)]
         w["offlimits"] = [rect(5600,1100,9300,7500)]
-    return w
+    from frontier_real import realize
+    return realize(w, kind)
 
 WORLDS = {"sa13": lambda: sa13(False), "sa13o": lambda: sa13(True), "frontier99": lambda: frontier("rdr2"), "frontier11": lambda: frontier("rdr1")}
 
@@ -297,7 +298,7 @@ def place_marks(world_id):
     out = {}
     places = []
     if world_id == "frontier99":
-        import rdr2, rdo
+        import rdr2, rdo   # their PLACES are already on real positions
         places = [rdr2.PLACES, rdo.PLACES]
     lab = WORLD_LABELS.get(world_id, [])
     places.append({l["name"]: (l["x"], l["y"]) for l in lab if l.get("kind") not in ("region", "water", "city", "poi")})
@@ -318,7 +319,7 @@ def write_all(out_dir, only=None):
         if only and k not in only: continue
         STREETS.clear()
         w = f()
-        w["roads"] = list(STREETS) + w["roads"]
+        if not w.pop("_nostreets", False): w["roads"] = list(STREETS) + w["roads"]
         rivers = [r for r in w["roads"] + w.get("rivers", []) if r["k"] == "river"]
         green = w["water"] + (w["parks"] if k not in ("sa13", "sa13o", "frontier99", "frontier11") else [])
         bad = lambda p: any(inside(p, q) for q in green) or near_road(p, 4, rivers)

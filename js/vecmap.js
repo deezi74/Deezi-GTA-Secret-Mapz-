@@ -3,13 +3,13 @@
 (function(){
   const PAL={
     natural:{ocean:'#2b7ea3',land:'#d8cfa9',coast:'#f3ecd2',park:'#8db27a',desert:'#e6cf98',farm:'#c3cf86',snow:'#f4f6f8',hill:'#6f6247',water:'#3b8fb8',
-      hwy:'#f39a3a',main:'#fffdf5',rail:'#5b5b66',river:'#3b8fb8',runway:'#6b6b73',street:'#f6f1e1',landmark:'#d99a6c',block:'#b8b1a1',blockEdge:'#8f8878',urban:'#cbc3ab',tarmac:'#a9a7a0',glow:0},
+      hwy:'#f39a3a',main:'#fffdf5',rail:'#5b5b66',river:'#3b8fb8',runway:'#6b6b73',road:'#efe2c0',street:'#f6f1e1',landmark:'#d99a6c',block:'#b8b1a1',blockEdge:'#8f8878',urban:'#cbc3ab',tarmac:'#a9a7a0',glow:0},
     neon:{ocean:'#061527',land:'#121a2c',coast:'#22d3ee',park:'#0f2f2b',desert:'#2b2416',farm:'#1c2a18',snow:'#2a3550',hill:'#5b6bd6',water:'#0a2a47',
-      hwy:'#ff2e88',main:'#3fb9d6',rail:'#8b5cf6',river:'#1b6aa0',runway:'#4b5575',street:'#2b3866',landmark:'#7a2e8f',block:'#232c4a',blockEdge:'#4d7cff',urban:'#1a2140',tarmac:'#202538',glow:1},
+      hwy:'#ff2e88',main:'#3fb9d6',rail:'#8b5cf6',river:'#1b6aa0',runway:'#4b5575',road:'#c9a227',street:'#2b3866',landmark:'#7a2e8f',block:'#232c4a',blockEdge:'#4d7cff',urban:'#1a2140',tarmac:'#202538',glow:1},
     night:{ocean:'#02070f',land:'#0b0f18',coast:'#1d3b5c',park:'#0c1712',desert:'#17130c',farm:'#10160c',snow:'#1a2030',hill:'#3a3220',water:'#06182a',
-      hwy:'#ffb347',main:'#c98f3c',rail:'#3a3a48',river:'#0b2a45',runway:'#2a2a33',street:'#2c2a33',landmark:'#5a4320',block:'#161b28',blockEdge:'#ffd23f',urban:'#121624',tarmac:'#151821',glow:1},
+      hwy:'#ffb347',main:'#c98f3c',rail:'#3a3a48',river:'#0b2a45',runway:'#2a2a33',road:'#9a7b45',street:'#2c2a33',landmark:'#5a4320',block:'#161b28',blockEdge:'#ffd23f',urban:'#121624',tarmac:'#151821',glow:1},
   };
-  const ROADW={hwy:26,main:14,rail:8,river:42,runway:46,street:7};
+  const ROADW={hwy:26,main:14,rail:8,river:42,runway:46,street:7,road:8};
   const pal=()=>{const r=document.documentElement;const s=r.dataset.mapstyle||'neon';let p=PAL[s]||PAL.neon;
     if(s==='natural'&&r.dataset.theme==='dark')p=Object.assign({},p,{ocean:'#1f5f7d'});return p};
   function path(ctx,pts){ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath()}
@@ -20,6 +20,7 @@
     P=P||pal();
     const lw=k=>Math.max(k*px*.9,(k/14)*px*1.2, k>40?k:0);
     poly(ctx,w.land,P.land);
+    ctx.save();ctx.beginPath();w.land.forEach(p=>path(ctx,p));ctx.clip('nonzero');
     poly(ctx,w.urban,P.urban);poly(ctx,w.tarmac,P.tarmac);
     ['desert','farms','parks'].forEach(k=>poly(ctx,w[k],P[{desert:'desert',farms:'farm',parks:'park'}[k]]));
     // hills: soft shade plus contour rings
@@ -32,17 +33,18 @@
         for(let a=0;a<=40;a++){const t=a/40*6.283;const wob=1+.08*Math.sin(t*3+i+x*.001)+.05*Math.cos(t*5+y*.001);const X=x+Math.cos(t)*rr*wob,Y=y+Math.sin(t)*rr*wob;a?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}
       if(h>.8){ctx.fillStyle=hexA(P.snow,.55);ctx.beginPath();ctx.arc(x,y,r*.12,0,7);ctx.fill()}
     }
+    ctx.restore();
     poly(ctx,w.water,P.water);
     // coastline
     ctx.lineJoin='round';ctx.lineCap='round';
     ctx.strokeStyle=P.coast;ctx.lineWidth=Math.max(px*(P.glow?1.6:1.2),2);ctx.globalAlpha=P.glow?.9:.7;
     ctx.beginPath();w.land.forEach(p=>path(ctx,p));ctx.stroke();ctx.beginPath();w.water.forEach(p=>path(ctx,p));ctx.stroke();ctx.globalAlpha=1;
     // rivers and roads
-    const order=px<9?['river','runway','street','rail','main','hwy']:['river','runway','rail','main','hwy'];
+    const order=px<9?['river','runway','street','road','rail','main','hwy']:['river','runway','road','rail','main','hwy'];
     const all=(w.rivers||[]).concat(w.roads);
     for(const k of order)for(const r of all){if(r.k!==k)continue;const p=r.p;
       ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);
-      const base=ROADW[k];const width=Math.max(base,px*(k==='hwy'?2.6:k==='main'?1.6:k==='river'?2.2:k==='street'?.9:1.2));
+      const base=ROADW[k];const width=Math.max(base,px*(k==='hwy'?2.6:k==='main'?1.6:k==='river'?2.2:k==='street'?.9:k==='road'?1.1:1.2));
       if(P.glow&&(k==='hwy'||k==='main')){ctx.strokeStyle=hexA(P[k],.25);ctx.lineWidth=width*3;ctx.stroke()}
       ctx.strokeStyle=P[k];ctx.lineWidth=width;if(k==='rail')ctx.setLineDash([width*2.5,width*1.5]);ctx.stroke();ctx.setLineDash([])}
     if(w.offlimits){poly(ctx,w.offlimits,'rgba(0,0,0,.32)')}

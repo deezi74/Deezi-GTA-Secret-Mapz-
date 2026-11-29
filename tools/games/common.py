@@ -27,7 +27,8 @@ class Game:
         base = f"{self.gid}-{cat}-{slug(name)}"; i = base; n = 2
         while i in self.ids: i = f"{base}-{n}"; n += 1
         self.ids.add(i)
-        x, y = self.pos(place, exact)
+        xy = kw.pop("xy", None)
+        x, y = xy if xy else self.pos(place, exact)
         it = {"id": i, "cat": cat, "sub": sub, "name": name, "area": kw.pop("area", place), "anchor": place,
               "x": x, "y": y, "prec": "spot" if exact else "area"}
         for k, v in kw.items():
