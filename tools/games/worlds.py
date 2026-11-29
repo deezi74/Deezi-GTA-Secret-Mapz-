@@ -75,6 +75,69 @@ def road(kind, pts, n=5): return {"k": kind, "p": catmull(pts, n=n, closed=False
 def lbl(name, x, y, kind="district"): return {"name": name, "x": x, "y": y, "kind": kind}
 
 # ----------------------------------------------------------------- San Andreas (GTA V, 2013)
+
+# GTA V landmarks on their in-game spots: name -> (x, y, width, depth, angle, height[, show label])
+SA13_MARKS = {
+ "Maze Bank Tower": (-75,-820,70,70,0,120), "FIB Building": (130,-750,62,62,0,95), "Union Depository": (10,-660,95,70,0,30),
+ "Mission Row police station": (440,-982,70,55,0,12), "Pillbox Hill Medical Center": (300,-585,80,60,0,22), "Legion Square": (180,-950,8,8,0,1),
+ "Maze Bank Arena": (-250,-2000,260,200,0,14), "Premium Deluxe Motorsport": (-56,-1096,50,38,0,5), "Vanilla Unicorn": (128,-1300,40,36,0,5),
+ "Los Santos Customs": (-365,-131,42,36,0,5), "Lifeinvader": (-1080,-250,60,48,0,12), "Richards Majestic studios": (-1100,-480,210,150,20,8),
+ "Del Perro Pier": (-1700,-1120,330,42,40,2), "Kortz Center": (-2250,250,150,110,0,10), "Galileo Observatory": (-420,1150,85,50,0,10),
+ "Vinewood sign": (700,1200,170,14,0,6), "Vinewood Bowl": (690,580,100,80,0,4), "Diamond Casino": (925,45,120,90,0,30),
+ "Michael's house": (-813,179,50,40,0,8), "Franklin's house": (7,537,40,30,0,7), "Franklin's aunt's house": (-14,-1438,22,16,0,4),
+ "Trevor's trailer": (1974,3815,22,9,30,3), "Lester's house": (1274,-1720,22,16,0,4), "Lester's garment factory": (716,-962,80,60,0,8),
+ "Vangelico": (-630,-236,30,25,0,6), "Blaine County Savings": (-110,6460,32,26,45,6), "Epsilon Center": (-695,40,50,40,0,8),
+ "Tequi-la-la": (-560,280,26,20,0,5), "Bolingbroke Penitentiary": (1700,2600,180,140,0,10), "Humane Labs": (3550,3700,200,120,0,10),
+ "Sandy Shores Airfield hangar": (1700,3250,60,40,0,8), "LSIA terminal": (-1040,-2740,260,80,60,14), "Hen House": (-300,6260,30,24,0,4),
+ "Yellow Jack Inn": (1990,3050,30,22,0,4), "Palmer-Taylor Power Station": (2750,1500,130,70,0,12), "Paleto sawmill": (-560,5300,110,60,0,8),
+ "O'Neil farm": (2440,4970,40,30,0,5), "Ten Cent Theater": (395,-710,30,40,0,8), "Tivoli Cinema": (-1420,-210,34,40,0,8),
+ "Doppler Cinema": (330,180,34,40,0,8), "Davis fire station": (200,-1640,40,36,0,6), "Rogers Salvage & Scrap": (-500,-1700,120,80,0,4),
+ "Towing impound": (400,-1640,70,60,0,3), "Downtown Cab Co.": (900,-150,60,42,0,6), "Merryweather dock": (480,-3150,80,60,0,8),
+ "Land Act Dam": (1650,0,220,30,60,10), "Grand Senora satellite station": (2050,2950,60,60,0,8), "Lighthouse": (3430,5170,12,12,0,14),
+ "Chiliad summit tram station": (450,5580,30,24,0,5), "Fort Zancudo control tower": (-2350,3050,24,24,0,16), "Fort Zancudo hangars": (-2100,3200,180,60,15,10),
+ "Golf club house": (-1370,60,40,30,0,6), "Smoke on the Water": (-1170,-1570,22,18,0,4), "Floyd's apartment": (-1150,-1520,40,30,40,12),
+ "Ammu-Nation (Pillbox)": (20,-1110,26,20,0,4,0), "Ammu-Nation (Cypress Flats)": (810,-2155,26,20,0,4,0), "Ammu-Nation (Vinewood)": (250,-50,26,20,0,4,0),
+ "Ammu-Nation (Sandy Shores)": (1690,3760,26,20,0,4,0), "Ammu-Nation (Paleto Bay)": (-330,6080,26,20,0,4,0), "Ammu-Nation (Chumash)": (-3170,1085,26,20,0,4,0),
+ "Ammu-Nation (Route 68)": (-1115,2700,26,20,0,4,0), "Ammu-Nation (Little Seoul)": (-660,-935,26,20,0,4,0), "Ammu-Nation (La Mesa)": (840,-1030,26,20,0,4,0),
+ "Ammu-Nation (Palomino)": (2570,295,26,20,0,4,0), "Ammu-Nation (Hawick)": (-1310,-390,26,20,0,4,0),
+}
+SA13_POI = []
+
+def sa13_city(land, ls, hills, lsia, port, golf, majors):
+    from city import district, landmarks, clear
+    D = []  # zone, angle, block w, block h, min height, max height, seed, extra
+    D.append((rect(-500,-1250,380,-560), 0, 95, 95, 8, 26, 101, {"peaks": [(-75,-820,330,85),(130,-750,200,60)], "split": .3}))   # Pillbox Hill, Downtown
+    D.append((rect(380,-1250,1000,-560), 0, 110, 90, 5, 14, 102, {}))                                                             # Mission Row, Textile City, La Mesa
+    D.append((rect(-1000,-1250,-500,-560), 0, 85, 85, 5, 18, 103, {}))                                                           # Little Seoul
+    D.append((rect(-420,-2000,700,-1250), 0, 110, 80, 3, 6, 104, {"fill": .9, "split": .7}))                                      # Strawberry, Davis, Rancho, Chamberlain
+    D.append((rect(-1500,-1700,-1000,-850), 40, 90, 70, 3, 9, 105, {}))                                                          # Vespucci, Vespucci Canals
+    D.append((rect(-1900,-850,-1250,-400), 40, 95, 80, 5, 16, 106, {}))                                                         # Del Perro
+    D.append((rect(-1250,-560,-500,120), 10, 110, 95, 5, 16, 107, {"split": .5}))                                                # Rockford Hills, Burton, Morningwood
+    D.append((rect(-500,-560,700,330), 0, 100, 90, 5, 14, 108, {}))                                                              # Hawick, Alta, Downtown Vinewood, West Vinewood
+    D.append((rect(700,-700,1400,-250), -25, 90, 80, 3, 6, 109, {"split": .8}))                                                 # Mirror Park
+    D.append((rect(380,-2550,1500,-1500), 0, 170, 120, 4, 9, 110, {"split": .4, "fill": .8}))                                   # Cypress Flats, El Burro, La Mesa south
+    D.append((port, 0, 160, 110, 5, 10, 111, {"split": .5, "fill": .85}))                                                       # Port of Los Santos, Elysian Island
+    towns = [(rect(1500,3500,2100,3900), 30, 120, 100, 2, 5, 120, {"fill": .55}),     # Sandy Shores
+             (rect(1650,4650,2550,5100), 10, 160, 130, 2, 5, 121, {"fill": .35}),     # Grapeseed
+             (rect(-450,6000,250,6550), 45, 110, 95, 3, 7, 122, {"fill": .7}),        # Paleto Bay
+             (rect(300,2580,800,2780), 0, 110, 90, 2, 5, 123, {"fill": .5}),          # Harmony
+             (rect(-3200,880,-2950,1180), 30, 90, 80, 3, 6, 124, {"fill": .7}),       # Chumash
+             (rect(1550,2520,1850,2700), 0, 110, 90, 2, 5, 125, {"fill": .4}),
+             (rect(3450,3600,3700,3800), 0, 100, 80, 3, 6, 126, {"fill": .5})]
+    marks, poi = landmarks(SA13_MARKS)
+    SA13_POI[:] = poi
+    avoid = [(m[0], m[1], max(m[2], m[3]) * .7) for m in marks]
+    streets, bl = [], []
+    for zone, ang, sx, sy, h0, h1, seed, kw in D + towns:
+        z = [p for p in zone]
+        st, b = district(z, ang, sx, sy, h0, h1, seed, land=land, holes=[hills, lsia, golf] + ([port] if zone is not port else []), avoid=avoid, roads=majors, **kw)
+        # keep Los Santos districts inside the city outline
+        if seed < 120:
+            b = [q for q in b if inside((q[0], q[1]), ls) or inside((q[0], q[1]), port)]
+            st = [r for r in st if any(inside(pt, ls) or inside(pt, port) for pt in r["p"][::3])]
+        streets += st; bl += b
+    return clear(bl, marks) + marks, streets
+
 def sa13(online=False):
     coast = [(1350,-3350),(700,-3250),(150,-3150),(-400,-3350),(-1050,-3650),(-1700,-3500),(-2100,-3050),(-1950,-2550),
              (-1650,-2150),(-1450,-1750),(-1380,-1450),(-1600,-1200),(-1800,-1000),(-2050,-650),(-2350,-300),(-2700,150),
@@ -102,13 +165,8 @@ def sa13(online=False):
     mountains = [[500,5600,1150,1.0],[2950,5300,700,.65],[-1050,4150,520,.55],[2850,4100,850,.7],[2250,-350,850,.6],
                  [200,950,900,.38],[-1650,1850,750,.45],[-550,1900,750,.5],[-2700,850,500,.45],[2650,-1100,550,.4],
                  [2150,1800,450,.28],[-2300,4300,500,.45],[3300,1200,400,.35]]
-    blocksv = []
-    blocksv += blocks(ls, 64, 26, ang=0, fill=.9, hmin=5, hmax=16, peaks=[(-150,-850,380,120),(-1400,-650,280,28),(300,-1000,300,30)], seed=21, land=land, holes=[hills, lsia, port])
-    blocksv += blocks(rect(-1300,50,900,550), 70, 60, ang=8, fill=.55, hmin=3, hmax=8, seed=22, land=land)
-    blocksv += blocks(port, 150, 40, ang=0, fill=.8, hmin=6, hmax=12, seed=23, land=land)
-    for (x0,y0,x1,y1,sd) in [(1500,3500,2100,3900,24),(1650,4650,2550,5100,25),(-450,6000,250,6550,26),(300,2580,800,2780,27),
-                            (-3200,880,-2950,1180,28),(1550,2520,1850,2700,29),(-2650,2950,-1900,3350,30),(3450,3600,3700,3800,31)]:
-        z = rect(x0,y0,x1,y1); blocksv += blocks(z, 62, 46, ang=0, fill=.6, hmin=3, hmax=7, seed=sd, land=land)
+    golf = ellipse(-1270, 60, 260, 170, rot=15, seed=18)
+    parks.append(golf)
     roads = [
         road("hwy", [(-1900,-650),(-2250,-330),(-2800,250),(-3130,900),(-3050,1700),(-2700,2350),(-2550,3000),(-2300,3800),(-1700,4700),(-950,5550),(-380,6150),(150,6560),(900,6520),(1700,6450),(2500,6300),(3000,5900),(3150,5300),(2950,4500),(2650,3600),(2380,2800),(2550,2000),(2600,1200),(2450,500),(2100,0),(1450,-650),(1100,-1150),(1150,-2000),(950,-2700)]),
         road("hwy", [(-1900,-650),(-1200,-720),(-600,-700),(500,-820),(1250,-900)]),
@@ -126,6 +184,8 @@ def sa13(online=False):
         road("runway", [(-1850,-2900),(-1150,-2900)], n=1), road("runway", [(1250,3120),(1850,3280)], n=1),
         road("runway", [(-2750,3270),(-1950,3070)], n=1),
     ]
+    blocksv, streets = sa13_city(land, ls, hills, lsia, port, golf, roads + rivers)
+    roads = streets + roads
     labels = [lbl("Los Santos",-300,-1250,"region"),lbl("Blaine County",1100,4900,"region"),lbl("Los Santos County",-1900,1350,"region"),
         lbl("Pacific Ocean",-3600,-1500,"water"),lbl("Alamo Sea",950,4150,"water"),
         lbl("Downtown",-150,-850,"city"),lbl("Vinewood",300,180,"city"),lbl("Rockford Hills",-900,-40),lbl("Vespucci",-1150,-1300,"city"),
@@ -141,6 +201,7 @@ def sa13(online=False):
         lbl("Fort Zancudo",-2250,3150,"city"),lbl("Lago Zancudo",-1950,2650),lbl("Stab City",50,3650),lbl("Palomino Highlands",2650,-900),
         lbl("Tataviam Mountains",2250,-300),lbl("Land Act Dam",1650,0),lbl("Davis Quartz",2900,2800),lbl("Ron Alternates Wind Farm",2300,1800),
         lbl("Palmer-Taylor Power Station",2750,1500),lbl("Procopio Beach",1600,6600),lbl("Galileo Observatory",-420,1150)]
+    labels += SA13_POI
     towns = [rect(1500,3500,2100,3900),rect(1650,4650,2550,5100),rect(-450,6000,250,6550),rect(300,2580,800,2780),rect(-3200,880,-2950,1180)]
     urban = [catmull(ls, n=4, closed=True)] + towns
     tarmac = [lsia, rect(-2780,2980,-1880,3380), rect(1200,3080,1900,3330), port]

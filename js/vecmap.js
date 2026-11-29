@@ -3,13 +3,13 @@
 (function(){
   const PAL={
     natural:{ocean:'#2b7ea3',land:'#d8cfa9',coast:'#f3ecd2',park:'#8db27a',desert:'#e6cf98',farm:'#c3cf86',snow:'#f4f6f8',hill:'#6f6247',water:'#3b8fb8',
-      hwy:'#f39a3a',main:'#fffdf5',rail:'#5b5b66',river:'#3b8fb8',runway:'#6b6b73',block:'#b8b1a1',blockEdge:'#8f8878',urban:'#cbc3ab',tarmac:'#a9a7a0',glow:0},
+      hwy:'#f39a3a',main:'#fffdf5',rail:'#5b5b66',river:'#3b8fb8',runway:'#6b6b73',street:'#f6f1e1',landmark:'#d99a6c',block:'#b8b1a1',blockEdge:'#8f8878',urban:'#cbc3ab',tarmac:'#a9a7a0',glow:0},
     neon:{ocean:'#061527',land:'#121a2c',coast:'#22d3ee',park:'#0f2f2b',desert:'#2b2416',farm:'#1c2a18',snow:'#2a3550',hill:'#5b6bd6',water:'#0a2a47',
-      hwy:'#ff2e88',main:'#3fb9d6',rail:'#8b5cf6',river:'#1b6aa0',runway:'#4b5575',block:'#232c4a',blockEdge:'#4d7cff',urban:'#1a2140',tarmac:'#202538',glow:1},
+      hwy:'#ff2e88',main:'#3fb9d6',rail:'#8b5cf6',river:'#1b6aa0',runway:'#4b5575',street:'#2b3866',landmark:'#7a2e8f',block:'#232c4a',blockEdge:'#4d7cff',urban:'#1a2140',tarmac:'#202538',glow:1},
     night:{ocean:'#02070f',land:'#0b0f18',coast:'#1d3b5c',park:'#0c1712',desert:'#17130c',farm:'#10160c',snow:'#1a2030',hill:'#3a3220',water:'#06182a',
-      hwy:'#ffb347',main:'#c98f3c',rail:'#3a3a48',river:'#0b2a45',runway:'#2a2a33',block:'#161b28',blockEdge:'#ffd23f',urban:'#121624',tarmac:'#151821',glow:1},
+      hwy:'#ffb347',main:'#c98f3c',rail:'#3a3a48',river:'#0b2a45',runway:'#2a2a33',street:'#2c2a33',landmark:'#5a4320',block:'#161b28',blockEdge:'#ffd23f',urban:'#121624',tarmac:'#151821',glow:1},
   };
-  const ROADW={hwy:26,main:14,rail:8,river:42,runway:46};
+  const ROADW={hwy:26,main:14,rail:8,river:42,runway:46,street:7};
   const pal=()=>{const r=document.documentElement;const s=r.dataset.mapstyle||'neon';let p=PAL[s]||PAL.neon;
     if(s==='natural'&&r.dataset.theme==='dark')p=Object.assign({},p,{ocean:'#1f5f7d'});return p};
   function path(ctx,pts){ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath()}
@@ -38,18 +38,18 @@
     ctx.strokeStyle=P.coast;ctx.lineWidth=Math.max(px*(P.glow?1.6:1.2),2);ctx.globalAlpha=P.glow?.9:.7;
     ctx.beginPath();w.land.forEach(p=>path(ctx,p));ctx.stroke();ctx.beginPath();w.water.forEach(p=>path(ctx,p));ctx.stroke();ctx.globalAlpha=1;
     // rivers and roads
-    const order=['river','runway','rail','main','hwy'];
+    const order=px<9?['river','runway','street','rail','main','hwy']:['river','runway','rail','main','hwy'];
     const all=(w.rivers||[]).concat(w.roads);
     for(const k of order)for(const r of all){if(r.k!==k)continue;const p=r.p;
       ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)ctx.lineTo(p[i][0],p[i][1]);
-      const base=ROADW[k];const width=Math.max(base,px*(k==='hwy'?2.6:k==='main'?1.6:k==='river'?2.2:1.2));
+      const base=ROADW[k];const width=Math.max(base,px*(k==='hwy'?2.6:k==='main'?1.6:k==='river'?2.2:k==='street'?.9:1.2));
       if(P.glow&&(k==='hwy'||k==='main')){ctx.strokeStyle=hexA(P[k],.25);ctx.lineWidth=width*3;ctx.stroke()}
       ctx.strokeStyle=P[k];ctx.lineWidth=width;if(k==='rail')ctx.setLineDash([width*2.5,width*1.5]);ctx.stroke();ctx.setLineDash([])}
     if(w.offlimits){poly(ctx,w.offlimits,'rgba(0,0,0,.32)')}
     // blocks
     if(px<40){ctx.fillStyle=P.block;ctx.strokeStyle=P.blockEdge;ctx.lineWidth=Math.max(px*.7,1.5);
-      for(const b of w.blocks){const [x,y,bw,bh,ang]=b;if(x<box[0]-bw||x>box[2]+bw||y<box[1]-bh||y>box[3]+bh)continue;
-        ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang*Math.PI/180);ctx.fillRect(-bw/2,-bh/2,bw,bh);if(px<14)ctx.strokeRect(-bw/2,-bh/2,bw,bh);ctx.restore()}
+      for(const b of w.blocks){const [x,y,bw,bh,ang,,lm]=b;if(x<box[0]-bw||x>box[2]+bw||y<box[1]-bh||y>box[3]+bh)continue;
+        ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang*Math.PI/180);ctx.fillStyle=lm?P.landmark:P.block;ctx.fillRect(-bw/2,-bh/2,bw,bh);if(px<14||lm)ctx.strokeRect(-bw/2,-bh/2,bw,bh);ctx.restore()}
     } else {ctx.fillStyle=hexA(P.blockEdge,.18);for(const b of w.blocks){const [x,y,bw]=b;if(x<box[0]||x>box[2]||y<box[1]||y>box[3])continue;ctx.fillRect(x-bw/2,y-bw/2,bw,bw)}}
   }
   function crsFor(w){const B=w.bounds;const s=400/Math.max(B.maxX-B.minX,B.maxY-B.minY);
@@ -82,7 +82,7 @@
     map.addLayer(cluster);
     const lbl=L.layerGroup().addTo(map);
     for(const l of w.labels)L.marker(ll(l.x,l.y),{interactive:false,keyboard:false,icon:L.divIcon({className:'lbl '+(l.kind==='water'?'region water':l.kind),html:'<span>'+l.name+'</span>',iconSize:null})}).addTo(lbl);
-    const setZ=()=>{const z=map.getZoom();el.dataset.z=z<.5?'0':z<2?'1':z<3.5?'2':'3'};map.on('zoomend',setZ);setZ();
+    const setZ=()=>{const z=map.getZoom();el.dataset.z=z<.5?'0':z<2?'1':z<3.5?'2':z<5?'3':'4'};map.on('zoomend',setZ);setZ();
     let ring=null,current=new Set();
     function setVisible(ids){const want=new Set(ids),add=[],rem=[];for(const id of current)if(!want.has(id))rem.push(markers[id]);for(const id of want)if(!current.has(id))add.push(markers[id]);
       if(rem.length)cluster.removeLayers(rem);if(add.length)cluster.addLayers(add);current=want}

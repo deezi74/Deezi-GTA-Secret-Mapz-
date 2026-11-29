@@ -26,3 +26,7 @@
 .vmap .leaflet-tile-container canvas{image-rendering:auto}
 .gsub{display:block;font:500 12px/1 var(--font-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:-2px}
 @media (max-width:860px){.gamebtn b{font-size:17px}.gamebtn{height:34px}.gamebtn .gk{display:none}}
+.lbl.poi{display:none}
+[data-z="4"] .lbl.poi{display:block}
+[data-z="4"] .lbl.region,[data-z="4"] .lbl.city{display:none}
+.lbl.poi>span{font:600 12px/1.1 var(--font-body);letter-spacing:.02em;text-transform:none;color:#fff4c2;transform:translate(-50%,-160%)}
