@@ -1,0 +1,27 @@
+/* Game switcher (all pages) and the vector maps of the other games. */
+.gamebtn{display:inline-flex;align-items:center;gap:7px;flex:none;height:38px;padding:0 10px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;box-shadow:var(--glow)}
+.gamebtn .gk{font:600 11px/1 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border-radius:7px;background:var(--grad);color:#fff}
+.gamebtn b{font:700 20px/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.gamebtn:hover{border-color:var(--accent)}
+.gamepanel{position:fixed;z-index:2000;top:calc(var(--top) + 6px);left:max(10px,env(safe-area-inset-left,0px));width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - var(--top) - 20px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px 16px}
+.gamepanel[hidden]{display:none}
+.gphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.gphead b{font:700 24px/1 var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+.gamepanel h3{font:600 13px/1 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.gcard{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:inherit;text-decoration:none;min-height:96px}
+.gcard b{font:700 22px/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.03em}
+.gcard small{color:var(--muted);font-size:12px;line-height:1.3}
+.gcard .gy{font:600 11px var(--font-mono);color:var(--muted)}
+.gcard .gs{margin-top:auto;font:600 11px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--cyan)}
+.gcard[href]:hover{border-color:var(--accent);box-shadow:var(--glow)}
+.gcard.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.gcard.on .gs{color:var(--accent)}
+.gcard.soon{opacity:.55;cursor:default}
+.gcard.soon .gs{color:var(--muted)}
+.lbl.water>span{color:#9fe6ff!important;font-style:italic;font-weight:500!important;letter-spacing:.14em;text-shadow:0 0 4px #031220,0 0 10px #0b4a73!important}
+.vmap #map2d{background:var(--ocean,#061527)}
+.vmap .leaflet-tile-container canvas{image-rendering:auto}
+.gsub{display:block;font:500 12px/1 var(--font-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:-2px}
+@media (max-width:860px){.gamebtn b{font-size:17px}.gamebtn{height:34px}.gamebtn .gk{display:none}}

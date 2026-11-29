@@ -1,0 +1,176 @@
+{
+"updated": "2026-11-29",
+"games": [
+{
+"id": "gta6",
+"series": "gta",
+"title": "GTA 6",
+"full": "Grand Theft Auto VI",
+"year": 2026,
+"mode": "Story",
+"place": "Leonida",
+"href": "index.html",
+"status": "ready"
+},
+{
+"id": "gtav",
+"series": "gta",
+"title": "GTA V",
+"full": "Grand Theft Auto V",
+"year": 2013,
+"mode": "Story",
+"place": "Los Santos and Blaine County",
+"status": "ready"
+},
+{
+"id": "gtao",
+"series": "gta",
+"title": "GTA Online",
+"full": "Grand Theft Auto Online",
+"year": 2013,
+"mode": "Online",
+"place": "Los Santos, Blaine County and Cayo Perico",
+"status": "ready"
+},
+{
+"id": "rdr2",
+"series": "rdr",
+"title": "RDR 2",
+"full": "Red Dead Redemption 2",
+"year": 2018,
+"mode": "Story",
+"place": "New Hanover, Lemoyne, West Elizabeth, New Austin, Ambarino",
+"status": "ready"
+},
+{
+"id": "rdo",
+"series": "rdr",
+"title": "Red Dead Online",
+"full": "Red Dead Online",
+"year": 2018,
+"mode": "Online",
+"place": "The RDR 2 world",
+"status": "ready"
+},
+{
+"id": "gta4",
+"series": "gta",
+"title": "GTA IV",
+"full": "Grand Theft Auto IV, The Lost and Damned, The Ballad of Gay Tony",
+"year": 2008,
+"mode": "Story and multiplayer",
+"place": "Liberty City and Alderney",
+"status": "ready"
+},
+{
+"id": "gtasa",
+"series": "gta",
+"title": "San Andreas",
+"full": "Grand Theft Auto: San Andreas",
+"year": 2004,
+"mode": "Story",
+"place": "Los Santos, San Fierro, Las Venturas",
+"status": "ready"
+},
+{
+"id": "gtavc",
+"series": "gta",
+"title": "Vice City",
+"full": "Grand Theft Auto: Vice City",
+"year": 2002,
+"mode": "Story",
+"place": "Vice City",
+"status": "ready"
+},
+{
+"id": "gtavcs",
+"series": "gta",
+"title": "Vice City Stories",
+"full": "Grand Theft Auto: Vice City Stories",
+"year": 2006,
+"mode": "Story and multiplayer",
+"place": "Vice City (1984)",
+"status": "ready"
+},
+{
+"id": "gtalcs",
+"series": "gta",
+"title": "Liberty City Stories",
+"full": "Grand Theft Auto: Liberty City Stories",
+"year": 2005,
+"mode": "Story and multiplayer",
+"place": "Liberty City (1998)",
+"status": "ready"
+},
+{
+"id": "gta3",
+"series": "gta",
+"title": "GTA III",
+"full": "Grand Theft Auto III",
+"year": 2001,
+"mode": "Story",
+"place": "Liberty City",
+"status": "ready"
+},
+{
+"id": "gtactw",
+"series": "gta",
+"title": "Chinatown Wars",
+"full": "Grand Theft Auto: Chinatown Wars",
+"year": 2009,
+"mode": "Story and multiplayer",
+"place": "Liberty City",
+"status": "ready"
+},
+{
+"id": "gtaa",
+"series": "gta",
+"title": "GTA Advance",
+"full": "Grand Theft Auto Advance",
+"year": 2004,
+"mode": "Story",
+"place": "Liberty City",
+"status": "ready"
+},
+{
+"id": "gta2",
+"series": "gta",
+"title": "GTA 2",
+"full": "Grand Theft Auto 2",
+"year": 1999,
+"mode": "Story and multiplayer",
+"place": "Anywhere City",
+"status": "ready"
+},
+{
+"id": "gta1",
+"series": "gta",
+"title": "GTA 1 and London",
+"full": "Grand Theft Auto, London 1969, London 1961",
+"year": 1997,
+"mode": "Story and multiplayer",
+"place": "Liberty City, San Andreas, Vice City, London",
+"status": "ready"
+},
+{
+"id": "rdr",
+"series": "rdr",
+"title": "RDR",
+"full": "Red Dead Redemption and Undead Nightmare",
+"year": 2010,
+"mode": "Story and multiplayer",
+"place": "New Austin, Nuevo Paraiso, West Elizabeth",
+"status": "ready"
+},
+{
+"id": "rdrev",
+"series": "rdr",
+"title": "Red Dead Revolver",
+"full": "Red Dead Revolver",
+"year": 2004,
+"mode": "Story and showdown",
+"place": "Brimstone and the frontier",
+"status": "ready"
+}
+]
+}

@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Original stylized world drawings for the non-GTA-6 games.
+
+Every shape here is drawn by hand for Deezi GTA Secret Mapz: coastlines, lakes,
+rivers, hills, roads and city blocks are approximations made from memory of
+each game's layout, not traced from Rockstar's map art. Coordinates are in each
+game's own units (x east, y north). The browser draws them with js/vecmap.js.
+"""
+import json, math, os, random
+
+def catmull(pts, n=6, closed=True, wob=0.0, seed=1):
+    """Smooth a control polygon into a curve, with a little coastal wobble."""
+    rnd = random.Random(seed)
+    out = []
+    m = len(pts)
+    rng = range(m) if closed else range(m - 1)
+    for i in rng:
+        p0 = pts[(i - 1) % m] if closed or i > 0 else pts[0]
+        p1 = pts[i]; p2 = pts[(i + 1) % m]
+        p3 = pts[(i + 2) % m] if closed or i + 2 < m else pts[-1]
+        for k in range(n):
+            t = k / n; t2 = t * t; t3 = t2 * t
+            x = .5 * ((2*p1[0]) + (-p0[0]+p2[0])*t + (2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2 + (-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3)
+            y = .5 * ((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)
+            if wob and k:
+                x += rnd.uniform(-wob, wob); y += rnd.uniform(-wob, wob)
+            out.append([round(x), round(y)])
+    if not closed: out.append([round(pts[-1][0]), round(pts[-1][1])])
+    return out
+
+def ellipse(cx, cy, rx, ry, rot=0, n=40, wob=0.06, seed=3):
+    rnd = random.Random(seed); out = []; c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    for i in range(n):
+        a = 2 * math.pi * i / n; f = 1 + rnd.uniform(-wob, wob)
+        x, y = rx * f * math.cos(a), ry * f * math.sin(a)
+        out.append([round(cx + x*c - y*s), round(cy + x*s + y*c)])
+    return out
+
+def rect(x0, y0, x1, y1): return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
+
+def inside(pt, poly):
+    x, y = pt; ins = False; j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]; xj, yj = poly[j]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi + 1e-9) + xi: ins = not ins
+        j = i
+    return ins
+
+def blocks(zone, size, gap, ang=0, fill=.85, hmin=4, hmax=14, peaks=(), seed=7, land=None, holes=()):
+    """City blocks inside a zone polygon: [cx, cy, w, h, angle, height]."""
+    rnd = random.Random(seed); out = []
+    xs = [p[0] for p in zone]; ys = [p[1] for p in zone]
+    cx0, cy0 = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
+    R = max(max(xs)-min(xs), max(ys)-min(ys))
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    step = size + gap; n = int(R / step) + 2
+    for i in range(-n, n):
+        for j in range(-n, n):
+            if rnd.random() > fill: continue
+            u, v = i*step, j*step
+            x = cx0 + u*c - v*s; y = cy0 + u*s + v*c
+            if not inside((x, y), zone): continue
+            if land and not any(inside((x, y), L) for L in land): continue
+            if any(inside((x, y), H) for H in holes): continue
+            w = size * rnd.uniform(.7, 1); h = size * rnd.uniform(.7, 1)
+            hgt = rnd.uniform(hmin, hmax)
+            for (px, py, pr, ph) in peaks:
+                d = math.hypot(x-px, y-py)
+                if d < pr * 2.2: hgt += ph * math.exp(-(d/pr)**2) * rnd.uniform(.35, 1)
+            out.append([round(x), round(y), round(w), round(h), ang, round(hgt)])
+    return out
+
+def road(kind, pts, n=5): return {"k": kind, "p": catmull(pts, n=n, closed=False)}
+
+def lbl(name, x, y, kind="district"): return {"name": name, "x": x, "y": y, "kind": kind}
+
+# ----------------------------------------------------------------- San Andreas (GTA V, 2013)
+def sa13(online=False):
+    coast = [(1350,-3350),(700,-3250),(150,-3150),(-400,-3350),(-1050,-3650),(-1700,-3500),(-2100,-3050),(-1950,-2550),
+             (-1650,-2150),(-1450,-1750),(-1380,-1450),(-1600,-1200),(-1800,-1000),(-2050,-650),(-2350,-300),(-2700,150),
+             (-3050,550),(-3250,1050),(-3150,1600),(-2900,2150),(-2700,2600),(-2850,3050),(-2700,3500),(-2350,4050),
+             (-1950,4550),(-1500,5050),(-1000,5600),(-500,6100),(-250,6550),(150,7100),(600,7150),(1100,6800),(1650,6650),
+             (2300,6600),(2900,6400),(3400,6000),(3650,5300),(3850,4600),(3700,3900),(3600,3300),(3300,2600),(3000,1900),
+             (2850,1200),(2900,500),(2700,-200),(2600,-900),(2350,-1600),(1950,-2150),(1700,-2700),(1500,-3100)]
+    land = [catmull(coast, n=5, wob=28, seed=11)]
+    water = [ellipse(950, 4150, 1050, 470, rot=12, seed=4),                 # Alamo Sea
+             ellipse(-1950, 2650, 560, 190, rot=-6, wob=.15, seed=5),       # Lago Zancudo
+             ellipse(1830, 280, 230, 170, rot=30, seed=6)]                  # Land Act Reservoir
+    rivers = [road("river", [(1150,-50),(950,-650),(780,-1300),(720,-2000),(520,-2600),(420,-3150)]),
+              road("river", [(-300,2900),(-900,2780),(-1450,2680)]),
+              road("river", [(-2350,4650),(-1500,4450),(-800,4520),(-150,4330),(300,4150)]),
+              road("river", [(1830,280),(1650,0),(1350,-250),(1150,-50)])]
+    ls = [(-1650,-1500),(-1950,-850),(-2250,-400),(-1600,-150),(-1000,330),(-300,330),(450,280),(1250,30),(1350,-700),
+          (1300,-1800),(1550,-2400),(1250,-3150),(250,-3050),(-400,-2350),(-1050,-2250),(-1400,-1850)]
+    lsia = rect(-1950,-3350,-850,-2300)
+    port = rect(250,-3250,1450,-2600)
+    hills = ellipse(150, 900, 1350, 520, rot=8, seed=8)
+    parks = [hills, ellipse(-1700,1900,700,500,seed=9), ellipse(-650,5350,900,600,rot=30,seed=10),
+             ellipse(-1300,4350,700,350,rot=10,seed=12), ellipse(-500,1900,700,400,seed=13), ellipse(-2600,850,450,350,seed=14)]
+    desert = [ellipse(1600,2850,1100,520,rot=8,seed=15), ellipse(450,3400,650,260,seed=16)]
+    farms = [ellipse(2150,4850,520,300,rot=-10,seed=17)]
+    mountains = [[500,5600,1150,1.0],[2950,5300,700,.65],[-1050,4150,520,.55],[2850,4100,850,.7],[2250,-350,850,.6],
+                 [200,950,900,.38],[-1650,1850,750,.45],[-550,1900,750,.5],[-2700,850,500,.45],[2650,-1100,550,.4],
+                 [2150,1800,450,.28],[-2300,4300,500,.45],[3300,1200,400,.35]]
+    blocksv = []
+    blocksv += blocks(ls, 64, 26, ang=0, fill=.9, hmin=5, hmax=16, peaks=[(-150,-850,380,120),(-1400,-650,280,28),(300,-1000,300,30)], seed=21, land=land, holes=[hills, lsia, port])
+    blocksv += blocks(rect(-1300,50,900,550), 70, 60, ang=8, fill=.55, hmin=3, hmax=8, seed=22, land=land)
+    blocksv += blocks(port, 150, 40, ang=0, fill=.8, hmin=6, hmax=12, seed=23, land=land)
+    for (x0,y0,x1,y1,sd) in [(1500,3500,2100,3900,24),(1650,4650,2550,5100,25),(-450,6000,250,6550,26),(300,2580,800,2780,27),
+                            (-3200,880,-2950,1180,28),(1550,2520,1850,2700,29),(-2650,2950,-1900,3350,30),(3450,3600,3700,3800,31)]:
+        z = rect(x0,y0,x1,y1); blocksv += blocks(z, 62, 46, ang=0, fill=.6, hmin=3, hmax=7, seed=sd, land=land)
+    roads = [
+        road("hwy", [(-1900,-650),(-2250,-330),(-2800,250),(-3130,900),(-3050,1700),(-2700,2350),(-2550,3000),(-2300,3800),(-1700,4700),(-950,5550),(-380,6150),(150,6560),(900,6520),(1700,6450),(2500,6300),(3000,5900),(3150,5300),(2950,4500),(2650,3600),(2380,2800),(2550,2000),(2600,1200),(2450,500),(2100,0),(1450,-650),(1100,-1150),(1150,-2000),(950,-2700)]),
+        road("hwy", [(-1900,-650),(-1200,-720),(-600,-700),(500,-820),(1250,-900)]),
+        road("hwy", [(-300,-1250),(400,-1350),(1150,-1300)]),
+        road("hwy", [(-450,-2050),(-200,-1300),(-150,-500),(-250,300),(-200,900),(150,1900),(300,2600)]),
+        road("main", [(-2600,2950),(-1600,2950),(-600,2830),(300,2700),(900,2700),(1500,2900),(1800,3350),(1950,3700)]),
+        road("main", [(1950,3700),(2400,3900),(2700,3600)]),
+        road("main", [(1000,3450),(1400,4600),(1700,4900),(2100,5100),(2400,5200)]),
+        road("main", [(-1200,-2250),(-1100,-1700),(-800,-1100),(-400,-600),(150,-250),(400,300)]),
+        road("main", [(-2250,-400),(-1500,-120),(-800,200),(-200,250)]),
+        road("main", [(600,250),(800,900),(1300,1700),(1650,2500)]),
+        road("rail", [(900,-2700),(1650,-1500),(2550,-450),(2700,1200),(2450,2800),(2050,3650),(2450,4600),(2200,5700),(1200,6450),(250,6420),(-300,6180)]),
+        road("rail", [(-2050,-1550),(-1000,-1000),(-200,-700),(700,-600),(1300,-600)]),
+        road("runway", [(-1700,-3220),(-1050,-2550)], n=1), road("runway", [(-1550,-3360),(-900,-2690)], n=1),
+        road("runway", [(-1850,-2900),(-1150,-2900)], n=1), road("runway", [(1250,3120),(1850,3280)], n=1),
+        road("runway", [(-2750,3270),(-1950,3070)], n=1),
+    ]
+    labels = [lbl("Los Santos",-300,-1250,"region"),lbl("Blaine County",1100,4900,"region"),lbl("Los Santos County",-1900,1350,"region"),
+        lbl("Pacific Ocean",-3600,-1500,"water"),lbl("Alamo Sea",950,4150,"water"),
+        lbl("Downtown",-150,-850,"city"),lbl("Vinewood",300,180,"city"),lbl("Rockford Hills",-900,-40),lbl("Vespucci",-1150,-1300,"city"),
+        lbl("Del Perro",-1550,-650),lbl("Pacific Bluffs",-2050,-320),lbl("Richman",-1600,280),lbl("Burton",-450,-150),lbl("Little Seoul",-700,-950),
+        lbl("Strawberry",-150,-1400),lbl("Davis",50,-1700),lbl("Rancho",400,-1750),lbl("La Mesa",780,-1050),lbl("Mirror Park",1100,-500),
+        lbl("El Burro Heights",1450,-2050),lbl("Cypress Flats",850,-2300),lbl("Elysian Island",200,-2750),lbl("Terminal",1050,-3000),
+        lbl("Los Santos International Airport",-1350,-2950,"city"),lbl("Mission Row",420,-1000),lbl("Textile City",380,-700),
+        lbl("Vinewood Hills",400,1000,"city"),lbl("Tongva Hills",-1700,2000),lbl("Banham Canyon",-2650,750),lbl("Chumash",-3100,1050,"city"),
+        lbl("Great Chaparral",-500,1900),lbl("Harmony",550,2700,"city"),lbl("Grand Senora Desert",1450,2900,"city"),
+        lbl("Bolingbroke Penitentiary",1700,2600),lbl("Sandy Shores",1850,3720,"city"),lbl("Grapeseed",2050,4900,"city"),
+        lbl("Mount Chiliad",500,5600,"city"),lbl("Paleto Bay",-150,6300,"city"),lbl("Paleto Forest",-650,5400),lbl("Mount Gordo",2950,5350),
+        lbl("San Chianski Mountain Range",2850,4100),lbl("Humane Labs",3550,3700),lbl("Raton Canyon",-1300,4400),lbl("Mount Josiah",-1050,4100),
+        lbl("Fort Zancudo",-2250,3150,"city"),lbl("Lago Zancudo",-1950,2650),lbl("Stab City",50,3650),lbl("Palomino Highlands",2650,-900),
+        lbl("Tataviam Mountains",2250,-300),lbl("Land Act Dam",1650,0),lbl("Davis Quartz",2900,2800),lbl("Ron Alternates Wind Farm",2300,1800),
+        lbl("Palmer-Taylor Power Station",2750,1500),lbl("Procopio Beach",1600,6600),lbl("Galileo Observatory",-420,1150)]
+    towns = [rect(1500,3500,2100,3900),rect(1650,4650,2550,5100),rect(-450,6000,250,6550),rect(300,2580,800,2780),rect(-3200,880,-2950,1180)]
+    urban = [catmull(ls, n=4, closed=True)] + towns
+    tarmac = [lsia, rect(-2780,2980,-1880,3380), rect(1200,3080,1900,3330), port]
+    w = {"id": "sa13", "name": "San Andreas (2013)", "bounds": {"minX": -4000, "maxX": 4400, "minY": -4000, "maxY": 7700},
+         "land": land, "water": water, "rivers": rivers, "parks": parks, "desert": desert, "farms": farms,
+         "mountains": mountains, "urban": urban, "tarmac": tarmac, "blocks": blocksv, "roads": roads, "labels": labels}
+    if online:
+        isl = catmull([(4300,-4400),(4700,-4300),(5100,-4550),(5350,-5000),(5300,-5500),(5050,-5900),(4700,-5950),(4450,-5600),(4250,-5100),(4150,-4700)], n=6, wob=22, seed=41)
+        w["id"] = "sa13o"; w["name"] = "San Andreas and Cayo Perico"
+        w["bounds"] = {"minX": -4000, "maxX": 5800, "minY": -6300, "maxY": 7700}
+        w["land"] = land + [isl]
+        w["parks"] = parks + [ellipse(4800,-5050,350,420,seed=42)]
+        w["mountains"] = mountains + [[4750,-4950,320,.45]]
+        w["urban"] = urban + [rect(4850,-5900,5200,-5600)]; w["tarmac"] = tarmac + [rect(4250,-4620,4600,-4380)]
+        w["blocks"] = blocksv + blocks(rect(4850,-5900,5200,-5600), 60, 40, fill=.7, hmin=4, hmax=9, seed=43) + blocks(rect(4400,-4650,4700,-4400), 70, 50, fill=.5, hmin=3, hmax=6, seed=44)
+        w["roads"] = roads + [road("runway", [(4280,-4560),(4560,-4400)], n=1), road("main", [(4450,-4520),(4600,-4900),(4800,-5300),(5000,-5700)])]
+        w["labels"] = labels + [lbl("Cayo Perico",4800,-4950,"region"),lbl("El Rubio's compound",5030,-5760),lbl("Airstrip",4420,-4480),lbl("Main dock",4950,-5250),lbl("North dock",4950,-4450)]
+    return w
+
+
+# ----------------------------------------------------------------- The frontier (RDR2 1899, RDO, RDR 1911)
+def frontier(kind="rdr2"):
+    """kind: rdr2 (story), rdo (online), rdr1 (1911: Nuevo Paraiso playable, the east out of bounds)."""
+    land = [[(-2500,10000),(8000,10000),(8300,7900),(8650,7000),(8900,6300),(8650,5800),(8950,5200),(9150,4600),(9000,4000),(8900,3400),(9050,2800),
+             (8900,2200),(8500,1500),(7700,1150),(6900,1000),(6100,850),(5300,950),(4800,700),(4700,-2500),(-2500,-2500)]]
+    land = [catmull(land[0][1:-1] and land[0], n=4, closed=True, wob=22, seed=51)]
+    water = [ellipse(5250,2300,900,430,rot=-8,seed=52), ellipse(6000,6500,380,200,rot=10,seed=53), ellipse(1900,4100,300,170,seed=54),
+             ellipse(3000,6100,260,150,seed=55), ellipse(4000,6850,220,120,seed=56), ellipse(6900,4600,200,140,seed=57)]
+    rivers = [road("river",[(3800,6000),(4300,5200),(4600,4200),(4800,3200),(5000,2650)]), road("river",[(7300,6400),(7600,5000),(7800,4000),(8300,3300),(8700,3000)]),
+              road("river",[(6050,2250),(7000,2300),(7800,2700),(8600,2950)]), road("river",[(3200,4900),(3300,3500),(3600,2700),(4400,2350)]),
+              road("river",[(4500,2050),(3600,1300),(2600,750),(1300,520),(0,420)]), road("river",[(2600,5400),(2300,4700),(1950,4250)])]
+    parks = [ellipse(1600,2800,850,600,rot=-10,seed=58), ellipse(2200,4400,750,500,seed=59), ellipse(5900,5300,850,480,rot=8,seed=60),
+             ellipse(7400,5700,750,620,seed=61), ellipse(3600,5200,600,400,seed=62), ellipse(900,3600,700,700,seed=63)]
+    swamp = [ellipse(7950,2150,700,450,seed=64), ellipse(8250,3750,480,380,seed=65), ellipse(7550,3400,420,280,seed=66)]
+    desert = [ellipse(1500,1150,1700,650,rot=4,seed=67), ellipse(3000,350,2400,330,seed=68)]
+    farms = [ellipse(5500,4300,950,480,rot=-6,seed=69), ellipse(6500,2700,700,420,seed=70), ellipse(2800,2000,700,450,seed=71)]
+    mountains = [[2500,6350,1300,1.0],[4800,6250,1100,.9],[1700,6750,650,1.0],[7400,5600,800,.55],[6000,5300,650,.45],[1600,2700,800,.5],
+                 [800,1000,520,.4],[1900,850,450,.35],[2650,4500,520,.4],[3500,5600,700,.7],[600,5200,900,.85],[600,3800,700,.6]]
+    towns = {"Saint Denis":(8500,3000,560,420,.95), "Valentine":(4700,4600,230,170,.6), "Strawberry":(2200,3900,200,150,.6), "Blackwater":(3200,2300,300,220,.7),
+             "Rhodes":(6600,2600,250,190,.65), "Annesburg":(8000,6100,230,170,.55), "Van Horn Trading Post":(8700,5000,200,150,.5), "Emerald Ranch":(6200,4300,180,130,.5),
+             "Armadillo":(1500,1000,240,170,.65), "Tumbleweed":(400,1100,180,140,.55), "Thieves' Landing":(3200,1600,170,130,.5), "Lagras":(7600,3400,120,90,.4),
+             "Wapiti":(5800,6700,150,110,.35), "Manzanita Post":(1700,2900,110,80,.4), "MacFarlane's Ranch":(2100,1500,150,110,.45), "Butcher Creek":(7100,6400,120,90,.35)}
+    if kind == "rdr1":
+        towns.update({"Chuparosa":(2900,250,220,160,.6), "Escalera":(1300,200,250,170,.6), "Casa Madrugada":(4100,300,160,120,.5)})
+    blocksv, urban = [], []
+    for i,(n,(x,y,rx,ry,f)) in enumerate(towns.items()):
+        z = rect(x-rx,y-ry,x+rx,y+ry); urban.append(z)
+        big = n == "Saint Denis"
+        blocksv += blocks(z, 48 if big else 40, 26 if big else 34, ang=0 if big else 0, fill=f, hmin=3, hmax=6 if not big else 9,
+                          peaks=[(x,y,220,22)] if big else [], seed=80+i, land=land)
+    roads = [road("main",[(4700,4600),(3600,4300),(2200,3900)]), road("main",[(4700,4600),(5400,4450),(6200,4300)]), road("main",[(6600,2600),(7600,2800),(8500,3000)]),
+             road("main",[(4700,4600),(5600,3600),(6600,2600)]), road("main",[(3200,2300),(2600,3000),(2200,3900)]), road("main",[(3200,2300),(2400,1600),(1500,1000),(400,1100)]),
+             road("main",[(8000,6100),(8700,5000),(8500,3000)]), road("main",[(6200,4300),(7200,5200),(8000,6100)]), road("main",[(3200,2300),(4200,2000),(5000,1600),(5900,1900),(6600,2600)]),
+             road("main",[(4700,4600),(4300,5500),(3800,6200),(2600,6600),(1400,6900)]),
+             road("rail",[(8500,3000),(7600,3000),(6600,2700),(6000,3200),(5400,4000),(4700,4500),(4000,4400),(3400,4100),(3100,3000),(3200,2300)]),
+             road("rail",[(5400,4000),(6500,4600),(7300,5300),(8000,6100)]), road("rail",[(3200,2300),(2400,1500),(1500,1000)])]
+    labels = [lbl("Ambarino",3500,6700,"region"),lbl("New Hanover",6300,4900,"region"),lbl("Lemoyne",7100,2750,"region"),lbl("West Elizabeth",2600,3300,"region"),
+              lbl("New Austin",1500,1350,"region"),lbl("Flat Iron Lake",5250,2300,"water"),lbl("Grizzlies",3300,6250,"city"),lbl("The Heartlands",5400,4200,"city"),
+              lbl("Bayou Nwa",7950,2100,"city"),lbl("Roanoke Ridge",7400,5650,"city"),lbl("Cumberland Forest",5900,5250,"city"),lbl("Big Valley",2300,4450,"city"),
+              lbl("Tall Trees",1550,2650,"city"),lbl("Great Plains",2800,1950,"city"),lbl("Scarlett Meadows",6450,2350,"city"),lbl("Bluewater Marsh",8250,3800),
+              lbl("Hennigan's Stead",2200,1750),lbl("Cholla Springs",1900,900),lbl("Gaptooth Ridge",700,1050),lbl("Rio Bravo",900,600),
+              lbl("Dakota River",4500,4800),lbl("Kamassa River",7700,4700),lbl("Lannahechee River",7000,2200),lbl("San Luis River",2600,620),
+              lbl("Mount Hagen",1700,6800),lbl("Colter",1400,6900),lbl("O'Creagh's Run",6000,6500),lbl("Lake Owanjila",1900,4100),lbl("Lake Isabella",3000,6100),
+              lbl("Horseshoe Overlook",5000,4900),lbl("Clemens Point",5800,2650),lbl("Shady Belle",7900,2600),lbl("Beaver Hollow",7200,5450),
+              lbl("Braithwaite Manor",6750,2250),lbl("Caliga Hall",6100,2900),lbl("Fort Wallace",4100,5100),lbl("Wallace Station",4000,4400),
+              lbl("Fort Mercer",350,1450),lbl("Beecher's Hope",2700,2050),lbl("Heartland Oil Fields",5900,4500),lbl("Pronghorn Ranch",3800,5000)]
+    labels += [lbl(n,x,y,"city") for n,(x,y,_,_,_) in towns.items()]
+    tarmac = []
+    w = {"id": {"rdr2":"frontier99","rdo":"frontier99","rdr1":"frontier11"}[kind], "bounds": {"minX": -300, "maxX": 10000, "minY": -300, "maxY": 7700}, "land": land, "water": water, "rivers": rivers,
+         "parks": parks + swamp, "desert": desert, "farms": farms, "mountains": mountains, "urban": urban, "tarmac": tarmac, "blocks": blocksv,
+         "roads": roads, "labels": labels}
+    if kind in ("rdr2", "rdo"):
+        g = catmull([(9250,950),(9650,1050),(9800,700),(9550,350),(9200,450)], n=6, wob=15, seed=90)
+        w["land"] = land + [g]; w["parks"] = w["parks"] + [ellipse(9500,700,180,150,seed=91)]
+        w["labels"] = labels + [lbl("Guarma (far out at sea)",9500,700,"region"),lbl("Nuevo Paraiso (off limits)",2400,300,"city"),lbl("Gulf of Mexico",8800,800,"water")]
+        w["name"] = "The frontier (1899)"
+    else:
+        w["labels"] = [l for l in labels if l["name"] not in ("Shady Belle","Clemens Point","Beaver Hollow","Horseshoe Overlook")] + [lbl("Nuevo Paraiso",2600,300,"region"),
+                       lbl("Diez Coronas",3800,200),lbl("Perdido",1900,150),lbl("Punta Orgullo",4400,100),lbl("Lemoyne and New Hanover (off limits)",6800,4000,"city")]
+        w["name"] = "The frontier (1911)"; w["bounds"] = {"minX": -300, "maxX": 10000, "minY": -900, "maxY": 7700}
+        w["land"] = [catmull([(-2500,10000),(8000,10000),(8300,7900),(8650,7000),(8900,6300),(8650,5800),(8950,5200),(9150,4600),(9000,4000),(8900,3400),(9050,2800),(8900,2200),(8500,1500),(7700,1150),(6900,1000),(6100,850),(5300,950),(5000,-300),(4600,-2500),(-2500,-2500)], n=4, wob=22, seed=51)]
+        w["offlimits"] = [rect(5600,1100,9300,7500)]
+    return w
+
+WORLDS = {"sa13": lambda: sa13(False), "sa13o": lambda: sa13(True), "frontier99": lambda: frontier("rdr2"), "frontier11": lambda: frontier("rdr1")}
+
+def write_all(out_dir, only=None):
+    os.makedirs(out_dir, exist_ok=True)
+    import worlds_old
+    for k, f in worlds_old.OLD.items(): WORLDS.setdefault(k, f)
+    for k, f in WORLDS.items():
+        if only and k not in only: continue
+        w = f()
+        p = os.path.join(out_dir, k + ".json")
+        with open(p, "w") as fh: json.dump(w, fh, separators=(",", ":"))
+        print("world", k, len(w["blocks"]), "blocks", os.path.getsize(p)//1024, "KB")
+
+if __name__ == "__main__":
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    write_all(os.path.join(root, "games", "worlds"))

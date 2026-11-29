@@ -157,3 +157,36 @@ python3 tools/build.py && python3 scripts/validate.py
 ## Sources
 
 Every entry links its sources in the detail panel; the full list is in `data/index.json`. Map tiles and landmarks: GTADB (CC BY 4.0). Main guide sources: PC Gamer, TheGamer, PowerPyx, Output Lag, ScreenRant, KeenGamer, The Game Haus, MetaForge, GTA Culture, The Big Lead, GTA6 Collectibles Map, GameLeap, Leonida Verse, GTABase, Beebom, Game Rant, thegta6map, Mobalytics, AlcastHQ, gta6-game.org.
+
+## Other games (game switcher)
+
+The button next to the logo opens a panel of every GTA and Red Dead game. GTA 6 stays on `index.html`; every other game opens `game.html?g=<id>`.
+
+| Game | id | Entries | Map |
+|---|---|---|---|
+| GTA V | gtav | 239 | San Andreas 2013 |
+| GTA Online | gtao | 61 | San Andreas 2013 + Cayo Perico |
+| Red Dead Redemption 2 | rdr2 | 176 | Frontier 1899 |
+| Red Dead Online | rdo | 20 | Frontier 1899 |
+| GTA IV + TLaD + TBoGT | gta4 | 144 | Liberty City (HD era) |
+| Chinatown Wars | gtactw | 65 | Liberty City (HD era) |
+| San Andreas | gtasa | 105 | San Andreas 2004 |
+| Vice City | gtavc | 32 | Vice City |
+| Vice City Stories | gtavcs | 59 | Vice City |
+| Liberty City Stories | gtalcs | 71 | Liberty City (3D era) |
+| GTA III | gta3 | 110 | Liberty City (3D era) |
+| GTA Advance | gtaa | 41 | Liberty City (3D era) |
+| GTA 2 | gta2 | 68 | Anywhere City |
+| GTA 1 and London | gta1 | 6 | Four grid cities |
+| Red Dead Redemption | rdr | 84 | Frontier 1911 |
+| Red Dead Revolver | rdrev | 7 | Brimstone area |
+
+**Maps:** fan map images of these games are Rockstar's own art, so every map here is an original vector drawing (`tools/games/worlds.py`, `worlds_old.py`), painted in the browser by `js/vecmap.js` (2D) and `js/map3dvec.js` (3D, hills and buildings raised, heights illustrative). Shapes and pin spots are approximate; detail panels say so.
+
+**Data:** `games/games.json` (list), `games/<id>/game.json` (categories, guides, sources), `games/<id>/items.json` (pins), `games/worlds/*.json` (drawings). Rebuild with:
+
+```sh
+cd tools/games && python3 worlds.py && python3 gtav.py && python3 gtao.py && python3 rdr2.py && python3 rdo.py && python3 older.py
+```
+
+Known gaps: collectibles are set tables plus hand-in spots, not one pin per item; GTA IV has no mission givers yet; San Andreas lacks the Return to Los Santos missions; Vice City lists the main story only; GTA 1 and London are an overview.
