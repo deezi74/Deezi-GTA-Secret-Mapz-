@@ -2,6 +2,7 @@
 between them, and named landmark buildings placed on their in-game spots. All drawn by us;
 street layouts follow each district's general direction, not Rockstar's exact map."""
 import math, random
+STREETS = []  # streets from worlds.blocks(), gathered per world by worlds.write_all
 
 def inside(pt, poly):
     x, y = pt; ins = False; j = len(poly) - 1
@@ -102,4 +103,45 @@ def clear(blocks, marks, pad=1.1):
             r = max(m[2], m[3]) / 2 * pad + max(b[2], b[3]) / 2
             if abs(b[0]-m[0]) < r and abs(b[1]-m[1]) < r: hit = True; break
         if not hit: out.append(b)
+    return out
+
+def main_street(cx, cy, length, ang, seed, depth=26, front=30, cross=True, hmin=3, hmax=6, fill=.85):
+    """A frontier-style town: one main street with buildings facing it on both sides, plus a cross street."""
+    rnd = random.Random(seed); c, s = _frame(ang)
+    def W(u, v): return (round(cx + u*c - v*s), round(cy + u*s + v*c))
+    st = [{"k": "street", "p": [list(W(-length/2, 0)), list(W(length/2, 0))]}]
+    if cross: st.append({"k": "street", "p": [list(W(0, -length*.3)), list(W(0, length*.3))]})
+    bl = []
+    for side in (-1, 1):
+        u = -length/2 + front/2
+        while u < length/2 - front/2:
+            if abs(u) > front * .9 or not cross:
+                if rnd.random() < fill:
+                    w = front * rnd.uniform(.7, .95); d = depth * rnd.uniform(.8, 1.1)
+                    x, y = W(u, side * (10 + d/2))
+                    bl.append([x, y, round(w), round(d), ang, round(rnd.uniform(hmin, hmax), 1)])
+            u += front + rnd.uniform(2, 8)
+    if cross:
+        for side in (-1, 1):
+            for k in range(1, 4):
+                if rnd.random() < fill * .7:
+                    x, y = W(side * (10 + depth/2), k * (front + 6))
+                    bl.append([x, y, round(depth), round(front * .8), ang, round(rnd.uniform(hmin, hmax), 1)])
+    return st, bl
+
+def split_streets(streets, bad):
+    """Cut street lines wherever bad(point) is true (water, rivers)."""
+    out = []
+    for r in streets:
+        pts = r["p"]; dense = []
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i+1]; n = max(1, int(math.hypot(b[0]-a[0], b[1]-a[1]) / 12))
+            for k in range(n): dense.append([round(a[0] + (b[0]-a[0])*k/n), round(a[1] + (b[1]-a[1])*k/n)])
+        dense.append(pts[-1]); run = []
+        for p in dense:
+            if bad(p):
+                if len(run) >= 2: out.append({"k": "street", "p": run[::2] + ([run[-1]] if len(run) % 2 == 0 else [])})
+                run = []
+            else: run.append(p)
+        if len(run) >= 2: out.append({"k": "street", "p": run[::2] + ([run[-1]] if len(run) % 2 == 0 else [])})
     return out

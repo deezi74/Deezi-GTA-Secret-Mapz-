@@ -49,7 +49,7 @@
     // blocks
     if(px<40){ctx.fillStyle=P.block;ctx.strokeStyle=P.blockEdge;ctx.lineWidth=Math.max(px*.7,1.5);
       for(const b of w.blocks){const [x,y,bw,bh,ang,,lm]=b;if(x<box[0]-bw||x>box[2]+bw||y<box[1]-bh||y>box[3]+bh)continue;
-        ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang*Math.PI/180);ctx.fillStyle=lm?P.landmark:P.block;ctx.fillRect(-bw/2,-bh/2,bw,bh);if(px<14||lm)ctx.strokeRect(-bw/2,-bh/2,bw,bh);ctx.restore()}
+        ctx.save();ctx.translate(x,y);if(ang)ctx.rotate(ang*Math.PI/180);ctx.fillStyle=lm===1?P.landmark:P.block;ctx.fillRect(-bw/2,-bh/2,bw,bh);if(px<14||lm===1)ctx.strokeRect(-bw/2,-bh/2,bw,bh);ctx.restore()}
     } else {ctx.fillStyle=hexA(P.blockEdge,.18);for(const b of w.blocks){const [x,y,bw]=b;if(x<box[0]||x>box[2]||y<box[1]||y>box[3])continue;ctx.fillRect(x-bw/2,y-bw/2,bw,bw)}}
   }
   function crsFor(w){const B=w.bounds;const s=400/Math.max(B.maxX-B.minX,B.maxY-B.minY);

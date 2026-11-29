@@ -47,28 +47,12 @@ def inside(pt, poly):
     return ins
 
 def blocks(zone, size, gap, ang=0, fill=.85, hmin=4, hmax=14, peaks=(), seed=7, land=None, holes=()):
-    """City blocks inside a zone polygon: [cx, cy, w, h, angle, height]."""
-    rnd = random.Random(seed); out = []
-    xs = [p[0] for p in zone]; ys = [p[1] for p in zone]
-    cx0, cy0 = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
-    R = max(max(xs)-min(xs), max(ys)-min(ys))
-    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    step = size + gap; n = int(R / step) + 2
-    for i in range(-n, n):
-        for j in range(-n, n):
-            if rnd.random() > fill: continue
-            u, v = i*step, j*step
-            x = cx0 + u*c - v*s; y = cy0 + u*s + v*c
-            if not inside((x, y), zone): continue
-            if land and not any(inside((x, y), L) for L in land): continue
-            if any(inside((x, y), H) for H in holes): continue
-            w = size * rnd.uniform(.7, 1); h = size * rnd.uniform(.7, 1)
-            hgt = rnd.uniform(hmin, hmax)
-            for (px, py, pr, ph) in peaks:
-                d = math.hypot(x-px, y-py)
-                if d < pr * 2.2: hgt += ph * math.exp(-(d/pr)**2) * rnd.uniform(.35, 1)
-            out.append([round(x), round(y), round(w), round(h), ang, round(hgt)])
-    return out
+    """City blocks inside a zone polygon, laid out on a street grid: [cx, cy, w, h, angle, height].
+    The grid's streets are collected in city.STREETS."""
+    from city import district, STREETS
+    st, bl = district(zone, ang, size + gap, size + gap, hmin, hmax, seed, land=land, holes=holes, peaks=peaks, fill=min(1, fill + .05), gap=gap, split=.45)
+    STREETS.extend(st)
+    return bl
 
 def road(kind, pts, n=5): return {"k": kind, "p": catmull(pts, n=n, closed=False)}
 
@@ -249,15 +233,32 @@ def frontier(kind="rdr2"):
     blocksv, urban = [], []
     for i,(n,(x,y,rx,ry,f)) in enumerate(towns.items()):
         z = rect(x-rx,y-ry,x+rx,y+ry); urban.append(z)
-        big = n == "Saint Denis"
-        blocksv += blocks(z, 48 if big else 40, 26 if big else 34, ang=0 if big else 0, fill=f, hmin=3, hmax=6 if not big else 9,
-                          peaks=[(x,y,220,22)] if big else [], seed=80+i, land=land)
+        if n == "Saint Denis":
+            blocksv += blocks(z, 48, 26, ang=0, fill=f, hmin=3, hmax=9, peaks=[(x,y,220,22)], seed=80+i, land=land)
     roads = [road("main",[(4700,4600),(3600,4300),(2200,3900)]), road("main",[(4700,4600),(5400,4450),(6200,4300)]), road("main",[(6600,2600),(7600,2800),(8500,3000)]),
              road("main",[(4700,4600),(5600,3600),(6600,2600)]), road("main",[(3200,2300),(2600,3000),(2200,3900)]), road("main",[(3200,2300),(2400,1600),(1500,1000),(400,1100)]),
              road("main",[(8000,6100),(8700,5000),(8500,3000)]), road("main",[(6200,4300),(7200,5200),(8000,6100)]), road("main",[(3200,2300),(4200,2000),(5000,1600),(5900,1900),(6600,2600)]),
              road("main",[(4700,4600),(4300,5500),(3800,6200),(2600,6600),(1400,6900)]),
              road("rail",[(8500,3000),(7600,3000),(6600,2700),(6000,3200),(5400,4000),(4700,4500),(4000,4400),(3400,4100),(3100,3000),(3200,2300)]),
              road("rail",[(5400,4000),(6500,4600),(7300,5300),(8000,6100)]), road("rail",[(3200,2300),(2400,1500),(1500,1000)])]
+    from city import main_street, seg_dist
+    def town_angle(x, y):
+        best = (1e9, 0)
+        for r in roads:
+            if r["k"] != "main": continue
+            for a, b in zip(r["p"], r["p"][1:]):
+                d = seg_dist((x, y), a, b)
+                if d < best[0]: best = (d, math.degrees(math.atan2(b[1]-a[1], b[0]-a[0])))
+        return round(best[1]) if best[0] < 150 else 0
+    for i,(n,(x,y,rx,ry,f)) in enumerate(towns.items()):
+        if n == "Saint Denis": continue
+        L_, A_ = 2*max(rx, ry)*.9, town_angle(x, y)
+        st, bl = main_street(x, y, L_, A_, 300+i, fill=min(.95, f + .3), hmax=6)
+        ca, sa = math.cos(math.radians(A_)), math.sin(math.radians(A_))
+        urban[i] = [[round(x + u*ca - v*sa), round(y + u*sa + v*ca)] for u, v in ((-L_*.55,-L_*.32),(L_*.55,-L_*.32),(L_*.55,L_*.32),(-L_*.55,L_*.32))]
+        blocksv += [b + [2] for b in bl]
+        if not any(r["k"] == "main" and any(seg_dist((x, y), a, b) < 150 for a, b in zip(r["p"], r["p"][1:])) for r in roads): roads.append(st[0])
+        roads.append(st[1]) if len(st) > 1 else None
     labels = [lbl("Ambarino",3500,6700,"region"),lbl("New Hanover",6300,4900,"region"),lbl("Lemoyne",7100,2750,"region"),lbl("West Elizabeth",2600,3300,"region"),
               lbl("New Austin",1500,1350,"region"),lbl("Flat Iron Lake",5250,2300,"water"),lbl("Grizzlies",3300,6250,"city"),lbl("The Heartlands",5400,4200,"city"),
               lbl("Bayou Nwa",7950,2100,"city"),lbl("Roanoke Ridge",7400,5650,"city"),lbl("Cumberland Forest",5900,5250,"city"),lbl("Big Valley",2300,4450,"city"),
@@ -288,16 +289,55 @@ def frontier(kind="rdr2"):
 
 WORLDS = {"sa13": lambda: sa13(False), "sa13o": lambda: sa13(True), "frontier99": lambda: frontier("rdr2"), "frontier11": lambda: frontier("rdr1")}
 
+BUILDING_WORDS = ("manor", "hall", "belle", "hope", "cabin", "ranch", "penitentiary", "station", "theatre", "center", "office", "store", "camp", "fort", "house",
+                  "saloon", "bank", "church", "mill", "plantation", "hotel", "shack", "post", "manor", "mansion", "depot", "farm")
+WORLD_LABELS = {}
+def place_marks(world_id):
+    """Small landmark buildings on the named places a game's pins use, so pins land on a building."""
+    out = {}
+    places = []
+    if world_id == "frontier99":
+        import rdr2, rdo
+        places = [rdr2.PLACES, rdo.PLACES]
+    lab = WORLD_LABELS.get(world_id, [])
+    places.append({l["name"]: (l["x"], l["y"]) for l in lab if l.get("kind") not in ("region", "water", "city", "poi")})
+    for P in places:
+        for name, (x, y) in P.items():
+            n = name.lower()
+            if not any(w in n for w in BUILDING_WORDS): continue
+            big = any(w in n for w in ("ranch", "penitentiary", "plantation", "fort", "farm"))
+            out[name] = (x, y, 70 if big else 32, 50 if big else 24, 0, 6 if big else 4)
+    return out
+
 def write_all(out_dir, only=None):
+    from city import landmarks, clear, near_road, STREETS, split_streets
     os.makedirs(out_dir, exist_ok=True)
     import worlds_old
     for k, f in worlds_old.OLD.items(): WORLDS.setdefault(k, f)
     for k, f in WORLDS.items():
         if only and k not in only: continue
+        STREETS.clear()
         w = f()
+        w["roads"] = list(STREETS) + w["roads"]
+        rivers = [r for r in w["roads"] + w.get("rivers", []) if r["k"] == "river"]
+        green = w["water"] + (w["parks"] if k not in ("sa13", "sa13o", "frontier99", "frontier11") else [])
+        bad = lambda p: any(inside(p, q) for q in green) or near_road(p, 4, rivers)
+        sts = split_streets([r for r in w["roads"] if r["k"] == "street"], bad)
+        w["roads"] = sts + [r for r in w["roads"] if r["k"] != "street"]
+        majors = [r for r in w["roads"] + w.get("rivers", []) if r["k"] in ("hwy", "main", "rail", "runway", "river")]
+        green = w["water"] + (w["parks"] if k not in ("sa13", "sa13o", "frontier99", "frontier11") else [])
+        bl = [b for b in w["blocks"] if (len(b) > 6 and b[6]) or not (near_road((b[0], b[1]), max(b[2], b[3]) * .5, majors) or any(inside((b[0], b[1]), q) for q in green))]
+        WORLD_LABELS[k] = w["labels"]
+        pm = place_marks(k)
+        if pm:
+            mk, lb = landmarks(pm)
+            bl = clear(bl, mk) + mk
+            names = {l["name"] for l in w["labels"]}
+            w["labels"] += [l for l in lb if l["name"] not in names]
+        w["blocks"] = bl
         p = os.path.join(out_dir, k + ".json")
         with open(p, "w") as fh: json.dump(w, fh, separators=(",", ":"))
-        print("world", k, len(w["blocks"]), "blocks", os.path.getsize(p)//1024, "KB")
+        print("world", k, len(w["blocks"]), "blocks", sum(r["k"] == "street" for r in w["roads"]), "streets", os.path.getsize(p)//1024, "KB")
 
 if __name__ == "__main__":
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
