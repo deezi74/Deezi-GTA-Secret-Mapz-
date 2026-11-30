@@ -6,7 +6,7 @@ const store={get(k,d){try{const v=localStorage.getItem('la:'+k);return v==null?d
 const S={items:[],byId:{},cats:[],catById:{},enabled:new Set(),found:new Set(store.get('found',[])),hideFound:store.get('hideFound',false),
   exactOnly:store.get('exactOnly',false),labels:store.get('labels',true),mode:'2d',m2:null,m3:null,sel:null};
 const LIST_VIEWS=['missions','side','vehicles','weapons','collectibles','robberies','secrets','places','activities','landmarks'];
-const GUIDE_VIEWS=['endings','choices','profile','stealth','approach'];
+const GUIDE_VIEWS=['endings','choices','killspare','profile','stealth','approach'];
 const LM_SUBS={shops:'Shops',nightlife:'Bars and clubs',transport:'Transport and fuel',hotels:'Hotels',public:'Public buildings',leisure:'Leisure and sport',landmark:'Famous landmarks',nature:'Parks and nature',industry:'Industry and docks',homes:'Homes and estates',other:'Other buildings'};
 const PREC={spot:['exact','Exact spot'],area:['area','Approximate area'],estimate:['area','Estimated area']};
 async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
@@ -214,7 +214,8 @@ function renderView(){
   $('#lb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
 }
 function renderGuide(v,el){
-  const tabs=`<nav class="tabs" aria-label="Guides">${[["endings","Endings"],["choices","Choices"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  const tabs=`<nav class="tabs" aria-label="Guides">${[["endings","Endings"],["choices","Choices"],["killspare","Kill or spare"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  if(v==='killspare')return window.KillSpare.render(el,{game:'gta6',tabs,sub:'',byId:S.byId,goMap});
   if(v==='approach'){const ms=S.items.filter(i=>i.cat==='missions').sort((a,b)=>a.order-b.order);let ch='';
     el.innerHTML=`<div class="page guide">${tabs}<h1>Best way to play each mission</h1><p class="lede">Our tips for each story mission, written for a Professional profile and the best ending. Choice notes come from the ending guides. Step-by-step walkthroughs for every mission aren't published yet, so the tips go by mission type.</p>
      ${ms.map(m=>{const h=m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card"><h3>${m.order}. ${esc(m.name)}</h3><div class="meta">${esc(m.who||'')} · ${esc(m.area)} · ${esc(m.type)} mission</div><p style="margin:0">${esc(m.desc)}</p><p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}</div>`;return}

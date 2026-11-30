@@ -1,0 +1,21 @@
+/* Kill or spare guide cards (js/killspare.js) */
+.ks-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.ks-card[hidden]{display:none!important}
+.ks-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ks-card h3{margin:0;font:700 22px/1.05 var(--font-display);letter-spacing:.02em}
+.ks-scope{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ks-card .meta{color:var(--muted);font-size:13px;margin:4px 0 6px}
+.ks-setup{margin:0 0 8px}
+.ks-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.ks-opt{border-radius:10px;padding:8px 10px;border:1px solid var(--line);background:color-mix(in srgb,var(--line) 25%,transparent)}
+.ks-opt p{margin:4px 0 0;font-size:14px}
+.ks-pick{font-weight:700;letter-spacing:.02em}
+.ks-kill{border-color:color-mix(in srgb,#ff4d6d 55%,transparent);background:color-mix(in srgb,#ff4d6d 12%,transparent)}
+.ks-kill .ks-pick{color:#ff4d6d}
+.ks-spare{border-color:color-mix(in srgb,#34d399 55%,transparent);background:color-mix(in srgb,#34d399 12%,transparent)}
+.ks-spare .ks-pick{color:#22b07d}
+.ks-tip{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--pink, #ff4fd8) 13%,transparent);font-size:14px}
+.ks-dis{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#fbbf24 16%,transparent);font-size:14px}
+.ks-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.ks-src{font-size:12px;color:var(--muted)}
+.ks-src a{color:inherit}

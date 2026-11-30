@@ -32,6 +32,7 @@ async function boot(){
   S.items.forEach(i=>S.byId[i.id]=i);
   const saved=store.get(K('enabled'),null),off=new Set(cfg.defaultOff||[]);
   S.cats.forEach(c=>c.subs.forEach(s=>{const k=c.id+':'+s.id;if(saved?saved.includes(k):!off.has(c.id))S.enabled.add(k)}));
+  S.ksOn=window.KillSpare?(await window.KillSpare.games()).has(GID):false;
   renderNav();renderChips();renderDrawer();setStyle(store.get('la:mapstyle','neon'));
   S.m2=window.VecMap.create($('#map2d'),{world,items:S.items,cats:S.cats,onPick:id=>openDetail(id),isFound:id=>S.found.has(id)});
   S.m2.setLabels(S.labels);S.m2.map.on('moveend',near2d);
@@ -41,7 +42,7 @@ async function boot(){
 const listCats=()=>S.cats.filter(c=>c.list!==false);
 function renderNav(){
   const g=S.cfg.guides||[];
-  $('#nav').innerHTML=`<a href="#map">Map</a>`+listCats().map(c=>`<a href="#${c.id}">${esc(c.nav||c.label)}</a>`).join('')+(g.length||S.cfg.approach?`<a href="#guides">Guides</a>`:'');
+  $('#nav').innerHTML=`<a href="#map">Map</a>`+listCats().map(c=>`<a href="#${c.id}">${esc(c.nav||c.label)}</a>`).join('')+(g.length||S.cfg.approach||S.ksOn?`<a href="#guides">Guides</a>`:'');
 }
 function renderChips(){
   const el=$('#chips');
@@ -151,7 +152,7 @@ function hidePeek(){const p=$('#peek');if(!p)return;p.hidden=true;p.innerHTML=''
 function nearCheck(it){if(S.view!=='map'||!$('#detail').hidden)return;if(!it){S.peekDismiss=null;hidePeek();return}if(it.id===S.peekDismiss)return;showPeek(it)}
 function near2d(){if(S.mode!=='2d'||!S.m2)return;const m=S.m2.map;nearCheck(m.getZoom()>=5?window.Closeup.near2d(m,S.vis||[],80):null)}
 function near3d(x,y,d){if(S.mode!=='3d')return;const B=S.world.bounds,span=Math.max(B.maxX-B.minX,B.maxY-B.minY);nearCheck(d<span/10?window.Closeup.nearWorld(S.vis||[],x,y,Math.max(span/400,d*.1)):null)}
-const guideIds=()=>(S.cfg.guides||[]).map(g=>'g-'+g.id).concat(S.cfg.approach?['approach']:[]);
+const guideIds=()=>(S.cfg.guides||[]).map(g=>'g-'+g.id).concat(S.ksOn?['killspare']:[],S.cfg.approach?['approach']:[]);
 function route(){
   let v=location.hash.slice(1)||'map';if(v==='guides')v=guideIds()[0]||'map';
   const lists=listCats().map(c=>c.id);if(!['map',...lists,...guideIds()].includes(v))v='map';
@@ -182,8 +183,9 @@ function renderView(){
 }
 function renderGuide(v,el){
   const gs=S.cfg.guides||[];
-  const tabs=`<nav class="tabs" aria-label="Guides">${gs.map(g=>`<a href="#g-${g.id}" ${'g-'+g.id===v?'aria-current="page"':''}>${esc(g.tab||g.title)}</a>`).join('')}${S.cfg.approach?`<a href="#approach" ${v==='approach'?'aria-current="page"':''}>${esc(S.cfg.approach.tab||'Best way per mission')}</a>`:''}</nav>`;
+  const tabs=`<nav class="tabs" aria-label="Guides">${gs.map(g=>`<a href="#g-${g.id}" ${'g-'+g.id===v?'aria-current="page"':''}>${esc(g.tab||g.title)}</a>`).join('')}${S.ksOn?`<a href="#killspare" ${v==='killspare'?'aria-current="page"':''}>Kill or spare</a>`:''}${S.cfg.approach?`<a href="#approach" ${v==='approach'?'aria-current="page"':''}>${esc(S.cfg.approach.tab||'Best way per mission')}</a>`:''}</nav>`;
   const srcs=keys=>(keys||[]).map(k=>S.cfg.sources[k]).filter(Boolean).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ');
+  if(v==='killspare')return window.KillSpare.render(el,{game:GID,tabs,sub:S.meta.full,byId:S.byId,goMap});
   if(v==='approach'){const A=S.cfg.approach;const ms=S.items.filter(i=>i.cat===A.cat&&i.approach).sort((a,b)=>a.order-b.order);let ch='';
     el.innerHTML=`<div class="page guide">${tabs}<span class="gsub">${esc(S.meta.full)}</span><h1>${esc(A.title)}</h1><p class="lede">${esc(A.lede)}</p>
      ${ms.map(m=>{const h=m.chapter&&m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card"><h3>${m.order!=null?esc(m.num||m.order)+'. ':''}${esc(m.name)}</h3><div class="meta">${esc([m.who,m.area,m.giver&&'from '+m.giver].filter(Boolean).join(' · '))}</div>${m.desc?`<p style="margin:0">${esc(m.desc)}</p>`:''}<p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}

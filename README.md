@@ -14,6 +14,7 @@ A fan-made interactive map and guide for GTA 6 (Leonida). Static site, no backen
 - **Mark as found** checklist saved in your browser, with "hide found" on the map
 - **List pages** for missions, side quests, vehicles, weapons, collectibles, heists, secrets
 - **Guides**: all endings and how to get the best or worst one, every choice that matters, the criminal profile system, quiet robberies and heists, and the best way to play each story mission
+- **Kill or spare**: every life-or-death choice in GTA 6, GTA IV and The Lost and Damned, GTA V, Red Dead Redemption, Red Dead Redemption 2 and Red Dead Online, with what each option leads to right away and later, where guides disagree, and a button that opens the mission pin (Guides > Kill or spare on each game)
 
 > Unofficial. Not affiliated with Rockstar Games or Take-Two. GTA 6 released on November 19, 2026, and the community is still documenting it. Descriptions are written in our own words and every entry credits its source.
 >
@@ -66,6 +67,10 @@ gta6-map/
 │   └── validate.py         # checks every data file (run by CI)
 └── .github/workflows/pages.yml   # validates data and deploys to GitHub Pages on push to main
 ```
+
+## Kill or spare guide
+
+Data lives in `data/killspare.json` (all games, keyed by game id), built by `python3 tools/killspare.py`, which also checks that every mission pin id and source exists. `js/killspare.js` and `css/killspare.css` draw the cards on both `index.html` and `game.html`. Outcomes are listed only where a linked guide reports them.
 
 ## Close-up pictures on pins
 Zoom right in on a pin (2D zoom 6 on GTA 6, zoom 5 on the other games, or close in with the 3D camera) and a card pops up with a picture of that spot and its main details. Tapping a pin opens the full detail sheet with the same picture at the top. The picture has a 3D view (the pin's building raised and outlined in neon) and a Top view.
