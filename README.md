@@ -67,6 +67,12 @@ gta6-map/
 └── .github/workflows/pages.yml   # validates data and deploys to GitHub Pages on push to main
 ```
 
+## Close-up pictures on pins
+Zoom right in on a pin (2D zoom 6 on GTA 6, zoom 5 on the other games, or close in with the 3D camera) and a card pops up with a picture of that spot and its main details. Tapping a pin opens the full detail sheet with the same picture at the top. The picture has a 3D view (the pin's building raised and outlined in neon) and a Top view.
+
+- Every picture is drawn in the browser by `js/closeup.js` from map data the site already ships: GTADB community tiles (CC BY 4.0) for GTA 6, our own vector drawings for the other games. Building heights are illustrative. No Rockstar screenshots or images from other fan sites are used.
+- On GTA 6 landmarks that name a real-world inspiration, the sheet also tries to show a photo of that real place from Wikimedia Commons, only when the English Wikipedia article with that exact name has a freely licensed lead image. It is credited and labelled as the real place, not the in-game building. The visitor's browser fetches it from Wikipedia and Wikimedia Commons.
+
 ## Run it locally
 
 The site loads JSON with `fetch`, so open it through a local server, not by double-clicking `index.html`.

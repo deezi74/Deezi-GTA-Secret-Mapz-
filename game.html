@@ -15,6 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/vecmap.js"></script>
+<script src="js/closeup.js"></script>
 <script src="js/switcher.js" defer></script>
 </head>
 <body>
@@ -45,6 +46,7 @@
         <button class="pill wide" id="centerbtn">Whole map</button>
       </div>
       <div class="attrib" id="attrib">Original map drawing · fan-made, not Rockstar</div>
+      <div class="peek card" id="peek" hidden aria-live="polite"></div>
       <div class="loading" id="loading">Loading the map…</div>
     </section>
     <section class="view" id="v-page" hidden></section>

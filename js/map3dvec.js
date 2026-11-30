@@ -59,7 +59,8 @@ export async function create(el, ctx){
     mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(group.children.filter(s=>s.visible))[0];if(hit)onPick(hit.object.userData.id)});
   function resize(){const r=el.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
   addEventListener('resize',resize);resize();
-  let running=true;(function loop(){if(!running)return;requestAnimationFrame(loop);if(el.hidden)return;controls.update();renderer.render(scene,cam)})();
+  let running=true,lastV=0,lastKey='';(function loop(ts){if(!running)return;requestAnimationFrame(loop);if(el.hidden)return;controls.update();renderer.render(scene,cam);
+    if(ctx.onView&&ts-lastV>300){const tx=controls.target.x,ty=-controls.target.z,d=cam.position.distanceTo(controls.target),key=Math.round(tx/span*2000)+','+Math.round(ty/span*2000)+','+Math.round(d/span*400);if(key!==lastKey){lastV=ts;lastKey=key;ctx.onView(tx,ty,d)}}})(0);
   return {setVisible,focus,select,lookAt:(x,y)=>lookAt(x,y),setLabels:on=>labels.forEach(s=>s.visible=on),invalidate:resize,stop(){running=false;renderer.dispose()},whole(){controls.target.copy(V(cx,cy));cam.position.copy(V(cx,cy-span*.55,span*.75))}};
 }
 function inside(x,y,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi+1e-9)+xi)ins=!ins}return ins}

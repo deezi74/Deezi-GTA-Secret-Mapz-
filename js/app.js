@@ -34,7 +34,7 @@ async function boot(){
   S.atlas=new window.LeonidaTiles.Atlas(man,'');
   renderChips();renderDrawer();
   S.m2=window.LeonidaMap2D.create($('#map2d'),{geo,atlas:S.atlas,items:S.items,cats:S.cats,onPick:id=>openDetail(id),isFound:id=>S.found.has(id)});
-  S.m2.setLabels(S.labels);
+  S.m2.setLabels(S.labels);S.m2.map.on('moveend',near2d);
   $('#loading').hidden=true;applyFilters();
   addEventListener('hashchange',route);route();
 }
@@ -84,7 +84,7 @@ function syncChecks(){
 const isVisible=i=>S.enabled.has(i.cat+':'+i.sub)&&!(S.hideFound&&S.found.has(i.id))&&!(S.exactOnly&&i.prec!=='spot');
 function applyFilters(){
   store.set('enabled2',[...S.enabled]);syncChecks();
-  const vis=S.items.filter(isVisible),ids=vis.map(i=>i.id);
+  const vis=S.items.filter(isVisible),ids=vis.map(i=>i.id);S.vis=vis;
   S.m2&&S.m2.setVisible(ids);S.m3&&S.m3.setVisible(ids);
   // progress: found out of what is switched on
   const inScope=S.items.filter(i=>S.enabled.has(i.cat+':'+i.sub)),f=inScope.filter(i=>S.found.has(i.id)).length,n=inScope.length;
@@ -102,15 +102,15 @@ function search(q){
 }
 // ---------- map modes
 async function setMode(m){
-  S.mode=m;$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  S.mode=m;hidePeek();$$('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('#map2d').hidden=m!=='2d';$('#map3d').hidden=m!=='3d';
   if(m==='3d'&&!S.m3){const L0=$('#loading');L0.hidden=false;L0.textContent='Building 3D Leonida…';
-    try{const mod=await import('./map3d.js');S.m3=await mod.create($('#map3d'),{geo:S.geo,atlas:S.atlas,man:S.man,items:S.items,cats:S.cats,onPick:id=>openDetail(id),base:''});
+    try{const mod=await import('./map3d.js');S.m3=await mod.create($('#map3d'),{geo:S.geo,atlas:S.atlas,man:S.man,items:S.items,cats:S.cats,onPick:id=>openDetail(id),onView:near3d,base:''});
       S.m3.setVisible(S.items.filter(isVisible).map(i=>i.id));S.m3.setLabels(S.labels);
       const c=S.m2.center();if(c.z>=3)S.m3.lookAt(c.x,c.y)}
     catch(e){console.error(e);L0.textContent='The 3D view could not start on this device (it needs WebGL).';setTimeout(()=>{L0.hidden=true},3500);setMode('2d');return}
     L0.hidden=true}
-  if(m==='2d')S.m2.invalidate();else S.m3.invalidate();
+  if(m==='2d'){S.m2.invalidate();near2d()}else S.m3.invalidate();
   if(S.sel){const it=S.byId[S.sel];(m==='2d'?S.m2:S.m3).select(it)}
 }
 function goMap(id){if(location.hash&&location.hash!=='#map')location.hash='map';setTimeout(()=>{const it=S.byId[id];if(!isVisible(it)){S.enabled.add(it.cat+':'+it.sub);if(S.exactOnly&&it.prec!=='spot'){S.exactOnly=false;$('#sw-exact').checked=false}applyFilters()}
@@ -127,7 +127,7 @@ function openDetail(id){
   d.innerHTML=`<header style="--c:${c.color}"><span class="ic">${ico(c.glyph,20)}</span><div><h3 id="dt">${esc(it.name)}</h3><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div>
      <button class="exp" id="dclose" aria-label="Close details">${ico('close',18)}</button>
      <div class="tags"><span class="tag ${pc}">${pl}</span>${flags}</div></header>
-   <div class="scroll"><dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${FIELDS.filter(([k])=>it[k]!=null&&it[k]!==''&&!(k==='spot'&&it.spot===it.desc)).map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}
+   <div class="scroll"><div class="dpic" id="dpic"></div><dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${FIELDS.filter(([k])=>it[k]!=null&&it[k]!==''&&!(k==='spot'&&it.spot===it.desc)).map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}
      <dt>Map position</dt><dd class="mono">${Math.round(it.x)}, ${Math.round(it.y)}</dd></dl>
    ${it.desc?`<p>${esc(it.desc)}</p>`:''}
    ${it.approach?`<div class="box"><h4>Best approach (our tips)</h4><p>${esc(it.approach)}</p></div>`:''}
@@ -135,6 +135,7 @@ function openDetail(id){
    <p class="prec">${precNote}</p>
    <div class="actions"><button class="btn primary" id="dmap">${ico('pin',15)} Show on map</button><button class="btn" id="dfound" aria-pressed="${found}">${found?ico('check',15)+' Found':'Mark as found'}</button></div>
    <ul class="srcs">${(it.src||[]).map(k=>S.idx.sources[k]).filter(Boolean).map(s=>`<li>Source: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></div>`;
+  hidePeek();window.Closeup.figure($('#dpic'),picOpts(it,c,{approx:it.cat!=='landmarks'&&it.prec!=='spot'}));
   $('#dclose').onclick=closeDetail;
   $('#dmap').onclick=()=>goMap(id);
   $('#dfound').onclick=e=>{const b=e.currentTarget,on=!S.found.has(id);on?S.found.add(id):S.found.delete(id);store.set('found',[...S.found]);b.setAttribute('aria-pressed',on);b.innerHTML=on?ico('check',15)+' Found':'Mark as found';
@@ -143,11 +144,28 @@ function openDetail(id){
 }
 function closeDetail(){$('#detail').hidden=true;S.sel=null;S.m2&&S.m2.select(null);S.m3&&S.m3.select(null)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetail();toggleDrawer(false);$('#results').innerHTML=''}});
+
+// ---------- close-up picture: pops up when you zoom in on a pin, and heads the detail sheet
+function picOpts(it,c,extra){return Object.assign({it,color:c.color,kind:'tiles',atlas:S.atlas},extra||{})}
+function showPeek(it){
+  const p=$('#peek');if(S.peekId===it.id&&!p.hidden)return;S.peekId=it.id;const c=S.catById[it.cat];const sub=c.subs.find(s=>s.id===it.sub);
+  const facts=FIELDS.filter(([k])=>it[k]!=null&&it[k]!==''&&k!=='realWorld').slice(0,2);
+  p.style.setProperty('--c',c.color);p.hidden=false;
+  p.innerHTML=`<div class="pk-pic"></div><div class="pk-body"><div class="pk-head"><span class="ic">${ico(c.glyph,16)}</span><div><h4>${esc(it.name)}</h4><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div><button class="exp" id="pkclose" aria-label="Close picture">${ico('close',16)}</button></div>
+   <dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${facts.map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}</dl>${it.desc?`<p class="pk-desc">${esc(it.desc)}</p>`:''}
+   <button class="btn primary" id="pkmore">Full details</button></div>`;
+  window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));
+  $('#pkclose').onclick=()=>{S.peekDismiss=it.id;hidePeek()};$('#pkmore').onclick=()=>openDetail(it.id);
+}
+function hidePeek(){const p=$('#peek');if(!p)return;p.hidden=true;p.innerHTML='';S.peekId=null}
+function nearCheck(it){if(S.view!=='map'||!$('#detail').hidden)return;if(!it){S.peekDismiss=null;hidePeek();return}if(it.id===S.peekDismiss)return;showPeek(it)}
+function near2d(){if(S.mode!=='2d'||!S.m2)return;const m=S.m2.map;nearCheck(m.getZoom()>=6?window.Closeup.near2d(m,S.vis||[],80):null)}
+function near3d(x,y,d){if(S.mode!=='3d')return;nearCheck(d<1300?window.Closeup.nearWorld(S.vis||[],x,y,Math.max(30,d*.1)):null)}
 // ---------- routing
 function route(){
   let v=location.hash.slice(1)||'map';if(v==='guides')v='endings';
   if(!['map',...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
-  S.view=v;const top=GUIDE_VIEWS.includes(v)?'guides':v;
+  S.view=v;if(v!=='map')hidePeek();const top=GUIDE_VIEWS.includes(v)?'guides':v;
   $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#v-map').hidden=v!=='map';$('#v-page').hidden=v==='map';$('#chips').hidden=v!=='map';
   root.classList.remove('menu-open');

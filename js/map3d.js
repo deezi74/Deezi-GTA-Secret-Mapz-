@@ -86,13 +86,14 @@ export async function create(el, ctx){
     ray.params.Points.threshold=Math.max(4,cam.position.distanceTo(controls.target)/90);const hit=ray.intersectObject(pts)[0];if(hit)onPick(vis[hit.index].id)});
   function resize(){const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';cam.aspect=w/h;cam.updateProjectionMatrix()}
   new ResizeObserver(resize).observe(el);resize();
-  let running=true,last=0;
+  let running=true,last=0,lastV=0,lastKey='';
   (function loop(ts){if(!running)return;requestAnimationFrame(loop);if(el.offsetParent===null)return;controls.update();
     const d=cam.position.distanceTo(controls.target),tx=controls.target.x,ty=-controls.target.z;
     if(d<4200&&!patch.busy&&ts-last>350&&(patch.cx==null||Math.hypot(tx-patch.cx,ty-patch.cy)>PATCH*.3)){last=ts;buildPatch(Math.round(tx/50)*50,Math.round(ty/50)*50)}
     if(patch.mesh){const on=d<5200;patch.mesh.visible=on;patch.bld.visible=on}
     labels.forEach(s=>{s.visible=s.userData.kind==='region'?d>2500:d<9000});
-    ring.scale.setScalar(Math.max(1,d/1600));renderer.render(scene,cam)})(0);
+    ring.scale.setScalar(Math.max(1,d/1600));renderer.render(scene,cam);
+    if(ctx.onView&&ts-lastV>300){const key=Math.round(tx/4)+','+Math.round(ty/4)+','+Math.round(d/20);if(key!==lastKey){lastV=ts;lastKey=key;ctx.onView(tx,ty,d)}}})(0);
   function focus(it){const off=cam.position.clone().sub(controls.target).setLength(900);controls.target.copy(P(it.x,it.y));cam.position.copy(controls.target).add(off);select(it)}
   function select(it){if(!it){ring.visible=false;return}ring.visible=true;ring.position.copy(P(it.x,it.y,3))}
   return {setVisible,focus,select,setLabels:on=>labels.forEach(s=>s.material.opacity=on?1:0),invalidate:resize,stop(){running=false},
