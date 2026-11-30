@@ -235,3 +235,5 @@ $('#menubtn').onclick=()=>root.classList.toggle('menu-open');
  q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#results button');b&&b.click()}});
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))$('#results').innerHTML=''});}
 boot().catch(e=>{console.error(e);$('#loading').textContent='Could not load the map data. If you opened index.html straight from disk, run a local server (see README).'});
+// hook for the Ask chat (js/chat.js): fly to a pin or open its card
+window.DeeziMap={go:goMap,open:openDetail,has:id=>!!S.byId[id]};
