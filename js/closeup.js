@@ -169,16 +169,29 @@
 
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // mounts the picture block: opts {it,color,kind,atlas,world,view,approx,compact}
+  // Items may include referenceImage plus referenceSource, referenceCredit, and referenceLicense.
   let pref=null;try{pref=localStorage.getItem('la:cuview')}catch(e){}
+  function reference(it){
+    if(!it||typeof it.referenceImage!=='string'||!it.referenceImage.trim())return null;
+    try{const u=new URL(it.referenceImage,location.href);if(u.protocol!=='https:'&&u.origin!==location.origin)return null;
+      return {src:u.href,source:it.referenceSource||'',credit:it.referenceCredit||'',license:it.referenceLicense||''}}
+    catch(e){return null}
+  }
   function figure(el,opts){
-    const tok={};el._cu=tok;let view=opts.view||pref||'3d';
-    const credit=opts.kind==='tiles'?'Drawn by this site from the GTADB community map (CC BY 4.0). Heights are illustrative.':'Drawn by this site from our own map drawing. Shapes and heights are illustrative.';
+    const tok={};el._cu=tok;const ref=reference(opts.it);let view=opts.view||pref||'3d';
+    if(view==='reference'&&!ref)view='3d';
+    const credit=opts.kind==='tiles'?'Illustrative close-up drawn from the GTADB community map (CC BY 4.0).':'Illustrative close-up drawn from this site’s map data.';
     el.innerHTML=`<div class="cu-fig"><div class="cu-img" role="img" aria-label="Close-up picture of ${esc(opts.it.name)}"><span class="cu-load">Drawing close-up…</span></div>
-      <div class="cu-tabs" role="group" aria-label="Picture view"><button data-v="3d">3D</button><button data-v="top">Top</button></div></div>
-      ${opts.compact?'':`<p class="cu-note">${credit}${opts.approx?' The pin is approximate, so this may not be the exact building.':''}</p>`}
-      <div class="cu-photo" hidden></div>`;
-    const box=el.querySelector('.cu-img');
+      <div class="cu-tabs" role="group" aria-label="Picture view"><button data-v="3d">3D</button><button data-v="top">Top</button>${ref?'<button data-v="reference">In-game</button>':''}</div></div>
+      <p class="cu-note"></p><div class="cu-photo" hidden></div>`;
+    const box=el.querySelector('.cu-img'),note=el.querySelector('.cu-note');
     const draw=async()=>{el.querySelectorAll('.cu-tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+      if(view==='reference'&&ref){
+        box.innerHTML=`<a class="cu-reference-link" href="${esc(ref.src)}" target="_blank" rel="noopener" aria-label="Open full-size in-game reference for ${esc(opts.it.name)}"><img src="${esc(ref.src)}" alt="In-game reference image for ${esc(opts.it.name)}" loading="lazy"></a>`;
+        const by=[ref.credit,ref.license].filter(Boolean).join(' · '),source=ref.source?` Source: ${ref.source}.`:'';
+        note.textContent=`In-game reference image.${by?' '+by+'.':''}${source}`;return;
+      }
+      note.textContent=credit+(opts.approx?' The pin is approximate, so this may not be the exact building.':'');
       try{const c=await shot(Object.assign({},opts,{view}));if(el._cu!==tok)return;box.innerHTML='';const im=c.cloneNode();im.getContext('2d').drawImage(c,0,0);box.appendChild(im)}
       catch(e){console.error(e);if(el._cu===tok)box.innerHTML='<span class="cu-load">The close-up could not be drawn.</span>'}};
     el.querySelectorAll('.cu-tabs button').forEach(b=>b.onclick=e=>{e.stopPropagation();view=b.dataset.v;pref=view;try{localStorage.setItem('la:cuview',view)}catch(e){}draw()});
