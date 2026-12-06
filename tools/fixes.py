@@ -9,8 +9,8 @@ is somewhere around it, so the pin stays marked approximate.
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXES = {  # entry id: (GTADB landmark name, precision, metres east offset so pins don't stack)
-    "collectibles-hovercraft-crash": ("Abandoned Hovercraft", "spot", 0),
-    "collectibles-glide-or-die-hovercraft-tattoo": ("Abandoned Hovercraft", "area", 8),
+    "collectibles-hovercraft-crash-curiosity": ("Abandoned Hovercraft", "spot", 0),
+    "collectibles-glide-or-die-hovercraft-magazine-tattoo": ("Abandoned Hovercraft", "area", 8),
     "weapons-woodhatch-ammu-nation": ("Woodhatch Gunsmith", "spot", 0),
     "weapons-woodhatch-longshot": ("Woodhatch Gunsmith", "spot", 5),
     "secrets-crab-research-outpost": ("Gullet Marsh", "area", 0),

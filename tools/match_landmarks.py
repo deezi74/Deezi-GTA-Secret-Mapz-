@@ -51,7 +51,7 @@ def run(items):
 def run_generic(items, anchors, reach=1500):
     """For an approximate entry whose spot note names a common kind of place ("the gas station",
     "the water tower", "the warehouse"), look for GTADB places with that name near the entry's
-    town. One match makes the pin an exact spot; several put it on the nearest, still approximate."""
+    town and put the pin on the nearest one. The pin stays approximate."""
     lm = json.load(open(os.path.join(ROOT, "data", "landmarks.json")))
     F = lm["fields"]; c = {k: F.index(k) for k in F}
     by = {}
@@ -72,9 +72,9 @@ def run_generic(items, anchors, reach=1500):
             near.sort(key=lambda r: math.hypot(r[c["x"]] - a[0], r[c["y"]] - a[1]))
             r = near[0]
             it["x"], it["y"] = r[c["x"]], r[c["y"]]
-            it["prec"] = "spot" if len(near) == 1 else it["prec"]
-            it["snap"] = r[c["name"]] if len(near) > 1 else None
-            if it["snap"] is None: it.pop("snap"); it["anchor"] = r[c["name"]].lower()
+            # A common kind of place ("the park", "the bridge") only says the entry is at or by such a place,
+            # so the pin moves there but stays approximate.
+            it["snap"] = r[c["name"]]
             out.append((it["id"], n, len(near)))
             break
     return out

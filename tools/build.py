@@ -5,16 +5,37 @@ Coordinates are GTA VI game metres (x east, y north), the same system as GTADB's
 import json, os, re, sys, hashlib, math
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import geo, content_missions as CM, content_side as CS, content_items as CI
+import geo, content_missions as CM, content_side as CS, content_items as CI, content_new as N
+NEW, NEW_STATUS, NEW_NOTES = N.load()
+def newset(name): return [o for o in NEW if o['set']==name]
+def strip_giver(n): return re.sub(r'^the last mile: ', '', re.sub(r'\s*\([^)]*\)\s*$', '', n.strip()), flags=re.I)
+def find_new(lst, name):
+    k = N.norm(strip_giver(name))
+    for o in lst:
+        if N.norm(strip_giver(o['name'])) == k: return o
+    return None
+USED = set()
 DATA = os.path.join(ROOT, "data"); os.makedirs(DATA, exist_ok=True)
 ANCH, G = geo.load()
 NAMES = sorted(ANCH, key=len, reverse=True)
-def resolve(area, extra=""):
-    """Best anchor for an entry: a named GTADB spot mentioned in its spot/name text first, then its area string."""
+WEAK = {"containers","sculpture","antiques","imperial","riverbank","intersection","tiki bar","control tower","the dock","in house","third eye",
+        "del perro","the emerald","red apple orchard"}
+def resolve(area, extra="", lm=""):
+    """Best anchor for an entry: a named GTADB spot mentioned in its spot/name text first, then its area string.
+    A named spot only counts if it lies near the area the guides give (names can repeat across the state)."""
     txt = (extra or "").lower()
+    ar = resolve_area(area) if area else None
     if txt:
         for k in NAMES:
-            if ANCH[k][2] == "spot" and len(k) > 7 and re.search(r"\b" + re.escape(k) + r"\b", txt): return ANCH[k] + (k,)
+            named = (lm or "").lower().strip() == k
+            weak = k in WEAK or (" " not in k)
+            if ANCH[k][2] == "spot" and len(k) > 7 and (named or not weak) and re.search(r"\b" + re.escape(k) + r"\b", txt):
+                if ar:
+                    lim = 2500 if ar[3] < 300 else 6000
+                    if math.hypot(ANCH[k][0] - ar[0], ANCH[k][1] - ar[1]) > lim: continue
+                return ANCH[k] + (k,)
+    return ar
+def resolve_area(area):
     if not area: return None
     a = area.lower().strip()
     cands = [a] + [s.strip() for s in re.split(r"[/(),;]| - ", a) if s.strip()]
@@ -32,7 +53,7 @@ def jitter(key, r):
 unplaced = []
 PREC = {"spot": "Exact spot (matched to a named GTADB landmark)", "area": "Somewhere in this district or town", "estimate": "Estimated position"}
 def place(item, area, fallback=None):
-    r = resolve(area, (item.get("spot") or "") + " " + item["name"]) or (resolve(fallback) if fallback else None)
+    r = resolve(area, (item.get("landmark") or "") + " " + (item.get("spot") or "") + " " + item["name"], item.get("landmark")) or (resolve(fallback) if fallback else None)
     if not r:
         unplaced.append(area); r = ANCH["vice city"] + ("vice city",); item["areaUnknown"] = True
     x, y, kind, n, name = r
@@ -75,37 +96,89 @@ def add(cat, sub, name, area, desc="", **kw):
     n=2
     while iid in items: iid=f"{cat}-{slug(name)}-{n}"; n+=1
     it = {"id":iid,"cat":cat,"sub":sub,"name":name,"area":area,"desc":desc}
+    sx = kw.pop("srcx", None)
     it.update({k:v for k,v in kw.items() if v not in (None,"")})
+    if sx: it["src"] = list(it.get("src", [])) + [x for x in sx if x not in it.get("src", [])]
     place(it, area, kw.pop("fallback",None) if "fallback" in kw else None)
     it.pop("fallback",None)
     items[iid] = it; return it
 # ---- story missions
 order = 0
+MS = newset("Missions: start")
 for ch,name,who,area,stated,typ,summ in CM.M:
     order += 1
-    add("missions", f"ch{ch}", name, area, summ, chapter=f"Chapter {ch}: {CM.CHAPTERS[ch]}", order=order,
-        who=who, type=typ, approach=CM.APPROACH[typ], choices=CM.CHOICES.get(name),
-        areaNote=("Area named by sources" if stated else "Start area estimated from the chapter and summary"),
-        src=["pcg-missions","thegamer-missions"])
+    o = find_new(MS, name)
+    if o: USED.add(id(o))
+    sp = o and o.get("spot")
+    add("missions", f"ch{ch}", name, (o.get("area") if o and o.get("area") else area), summ, chapter=f"Chapter {ch}: {CM.CHAPTERS[ch]}", order=order,
+        who=who, type=typ, approach=CM.APPROACH[typ], choices=CM.CHOICES.get(name), spot=sp, landmark=(o or {}).get("landmark"),
+        alt=(o or {}).get("alt"),
+        areaNote=("Start spot described by guides" if sp else ("Area named by sources" if stated else "Start area estimated from the chapter and summary")),
+        src=["pcg-missions","thegamer-missions"]+(N.src_ids(o["src"]) if o else []))
+for o in MS:
+    if id(o) in USED: continue
+    m = re.search(r"Chapter (\d)", o.get("chapter") or "")
+    ch = int(m.group(1)) if m else None
+    if not ch or ch not in CM.CHAPTERS: continue
+    order += 1
+    add("missions", f"ch{ch}", o["name"], o.get("area") or "", "Story-list job or extra mission step. " + (o.get("chapter") or ""),
+        chapter=f"Chapter {ch}: {CM.CHAPTERS[ch]}", order=order, type="Story job", spot=o.get("spot"), landmark=o.get("landmark"), alt=o.get("alt"),
+        areaNote="Start spot described by guides", src=N.src_ids(o["src"]))
 # ---- side missions
+PP = newset("People: strangers")
 for q,part,name,area,unlock,summ,reward,sf in CS.S:
-    add("side", "sf" if sf=="yes" else ("other" if sf=="no" else "unconfirmed"), f"{q}: {name}" if part==1 and False else name, area, summ,
-        questline=q, part=part, unlock=unlock, reward=reward,
+    o = find_new([x for x in PP if not x["name"].startswith("Random")], name)
+    if o: USED.add(id(o))
+    add("side", "sf" if sf=="yes" else ("other" if sf=="no" else "unconfirmed"), name, (o.get("area") if o and o.get("area") else area), summ,
+        questline=q, part=part, unlock=unlock, reward=reward, spot=(o or {}).get("spot"), landmark=(o or {}).get("landmark"), alt=(o or {}).get("alt"),
+        srcx=(N.src_ids(o["src"]) if o else None),
         sfNote={"yes":"Counts toward Strangers & Freaks","no":"Does not count toward Strangers & Freaks","?":"Sources disagree on whether it counts toward Strangers & Freaks"}[sf],
         src=["powerpyx-sf","outputlag-side"])
+for o in PP:
+    if id(o) in USED or not (o.get("spot") or o.get("area")): continue
+    rnd = o["name"].startswith("Random")
+    nm = re.sub(r"^Random:\s*", "", o["name"])
+    add("side", "encounter" if rnd else "unconfirmed", nm, o.get("area") or "", (o.get("chapter") or "") if rnd else ("Strand start or step. " + (o.get("chapter") or "")),
+        spot=o.get("spot"), landmark=o.get("landmark"), alt=o.get("alt"),
+        sfNote=("Random encounter: shows up near here, not always at the same moment" if rnd else "Not checked whether it counts toward Strangers & Freaks"),
+        src=N.src_ids(o["src"]))
 for name,area,summ,reward in CS.A:
     add("activities","activity",name,area,summ,reward=reward,src=["outputlag-side"])
 # ---- weapons
+WU = newset("Weapons: unique") + newset("Weapons: pickup")
+def wsub(how, o=None):
+    if o and o["set"] == "Weapons: pickup": return "pickup"
+    return "unique-buy" if re.search(r"\bBuy\b|\$\d", how or "") else ("unique-mission" if re.search(r"[Mm]ission|Missable|reward", how or "") else "unique-free")
 for name,base,area,spot,how in CI.UNIQUE:
-    sub = "unique-buy" if re.search(r"\bBuy\b", how) else ("unique-mission" if re.search(r"[Mm]ission|Missable|reward",how) else "unique-free")
-    add("weapons", sub, name, area, f"Unique {base}. {spot}.", base=base, spot=spot, how=how,
-        missable=("Yes" if "issable" in how else None), src=["screenrant-weapons","keengamer-weapons","gamehaus-weapons"])
+    o = find_new(WU, name)
+    if o: USED.add(id(o))
+    sp = (o.get("spot") if o and o.get("spot") else spot)
+    add("weapons", wsub(how), name, (o.get("area") if o and o.get("area") else area), f"Unique {base}. {sp}.", base=base, spot=sp, how=how,
+        landmark=(o or {}).get("landmark"), alt=(o or {}).get("alt") or (None if not o or o.get("spot")==spot or not o.get("spot") else "Older note: "+spot),
+        missable=("Yes" if "issable" in how else None), src=["screenrant-weapons","keengamer-weapons","gamehaus-weapons"], srcx=(N.src_ids(o["src"]) if o else None))
+for o in WU:
+    if id(o) in USED or not o.get("spot"): continue
+    how = " ".join(x for x in (o.get("how"), o.get("chapter")) if x)
+    base = o.get("class") or ""
+    add("weapons", wsub(how, o), o["name"], o.get("area") or "", (f"Unique {base}. " if o["set"]=="Weapons: unique" else f"{base} pickup. ") + o["spot"] + ".",
+        base=base, spot=o["spot"], how=how or None, landmark=o.get("landmark"), alt=o.get("alt"),
+        missable=("Yes" if re.search(r"issable", how) else None), src=N.src_ids(o["src"]))
 for name,area in CI.STORES:
     add("weapons","store",name,area,"Gun store. Expanded stores carry the full range.",src=["keengamer-weapons"])
 # ---- vehicles
+VN = [o for o in NEW if o["set"].startswith("Vehicles: ")]
 for name,cls,area,spot,cond,val in CI.V:
-    add("vehicles", cls, name, area, spot, spot=spot, how=cond or "No conditions listed", value=val,
-        src=["metaforge-vehicles","gtaculture-cars"])
+    o = find_new(VN, name)
+    if o: USED.add(id(o))
+    sp = (o.get("spot") if o and o.get("spot") else spot)
+    add("vehicles", cls, name, (o.get("area") if o and o.get("area") else area), sp, spot=sp, how=cond or (o or {}).get("how") or "No conditions listed", value=val,
+        landmark=(o or {}).get("landmark"), alt=(o or {}).get("alt"), model=(o or {}).get("class"),
+        src=["metaforge-vehicles","gtaculture-cars"], srcx=(N.src_ids(o["src"]) if o else None))
+for o in VN:
+    if id(o) in USED or not o.get("spot"): continue
+    how = " ".join(x for x in (o.get("how"), o.get("chapter")) if x)
+    add("vehicles", o["set"].split(": ")[1], o["name"], o.get("area") or "", o["spot"], spot=o["spot"], how=how or "No conditions listed",
+        model=o.get("class"), landmark=o.get("landmark"), alt=o.get("alt"), src=N.src_ids(o["src"]))
 # ---- robberies / heists
 ROB = [
  ("Lombank Bayside","bank","Bayside","Small bank, one of the top three: about $15k to $45k. Needs the Dye Pack Jammer to fence marked bills."),
@@ -173,7 +246,18 @@ SEC = [
  ("Brainwashing Program bunker","secret","North Mariana County","Hidden bunker program (Brainwasher 1922)."),
  ("Spy boat wreck","secret","Permit Keys","Puzzle on a wrecked spy boat (Assassin Nipper .38)."),
 ]
-for name,sub,area,desc in SEC: add("secrets",sub,name,area,desc,src=["thegta6map-eggs"])
+SN = newset("Secrets")
+for name,sub,area,desc in SEC:
+    o = find_new(SN, name)
+    if o: USED.add(id(o))
+    nsp = (o or {}).get("spot")
+    add("secrets",sub,name,(o.get("area") if o and o.get("area") else area),(nsp or desc),spot=nsp,landmark=(o or {}).get("landmark"),
+        alt=((o.get("alt") or "") + (" " if o.get("alt") else "") + "Earlier note: " + desc) if nsp and N.norm(nsp)!=N.norm(desc) else (o or {}).get("alt"),how=(o or {}).get("chapter"),src=["thegta6map-eggs"],srcx=(N.src_ids(o["src"]) if o else None))
+for o in SN:
+    if id(o) in USED or not (o.get("spot") or o.get("area")): continue
+    only_egg_map = all("easter-eggs" in u for u in o["src"])
+    add("secrets", "egg" if only_egg_map else "secret", o["name"], o.get("area") or "", o.get("spot") or "", spot=o.get("spot"),
+        landmark=o.get("landmark"), alt=o.get("alt"), how=o.get("chapter"), src=N.src_ids(o["src"]))
 # ---- places
 PL = [("Jason's house","safehouse","Jason's house","Jason's home in the Keys. Chapter 1 base; meditation balcony; repairs raise the relationship."),
  ("Starlet Motel","safehouse","Starlet Motel","Chapter 2 base in Port Gellhorn (from the mission list)."),
@@ -194,7 +278,7 @@ PL = [("Jason's house","safehouse","Jason's house","Jason's home in the Keys. Ch
  ("Skeeter's bar","shop","Hamlet","Bar with the Skunk Ape flyer."),("Cousin Carlo's pizzeria","shop","Key Lento","Pizzeria (Cousin Carlo's Akane parked out front)."),
  ("Watkins Auto Parts","shop","Port Gellhorn","Moses's shop."),("Griffin Shooting Range","shop","Balsero","Shooting range challenges.")]
 for name,sub,area,desc in PL: add("places",sub,name,area,desc,src=["mobalytics-map","alcasthq-map"])
-# ---- collectibles (from research/collectibles.jsonl)
+# ---- collectibles (from research/collectibles.jsonl, then research/new/*.jsonl)
 sets = []; SETMAP = {}
 def setkey(s):
     s = s or ""
@@ -202,9 +286,12 @@ def setkey(s):
     m = {"Magazines":"magazines","Cocaine":"flamingos","WAiNK":"wainks","Meteorite":"meteorites","Hoops":"hoops","Basketball":"hoops",
          "Stunts":"stunts","Underwater":"underwater","Animals":"animals","Styles":"styles","Meditation":"meditation","Luxury":"watches",
          "Vehicles scanned":"vscans","Standout":"standout","Standard weapons":"stdweapons","Hidden money":"cash","Bret":"decks","Strangers":"sf"}
+    if s.startswith("Luxury"): return "watches"
     for k,v in m.items():
         if s.startswith(k): return v
     return "other"
+COLL = [o for o in NEW if not re.match(r"(Missions:|People:|Secrets$|Vehicles:|Weapons:)", o["set"])]
+NEWKEYS = {setkey(o["set"]) for o in COLL}
 for line in open(os.path.join(ROOT,"research","collectibles.jsonl")):
     line=line.strip()
     if not line.startswith("{"): continue
@@ -214,20 +301,59 @@ for line in open(os.path.join(ROOT,"research","collectibles.jsonl")):
     if o.get("type")!="item": continue
     k = setkey(o.get("set"))
     if k in ("standout","stdweapons","watches","vscans"): continue   # covered elsewhere or no locations
+    if k in NEWKEYS: continue   # replaced by the Dec 2026 lists in research/new (which merged these lines)
     area = o.get("area") or ""
     if area.lower() in ("various","gang operations (general)"): continue
     cardset = o["set"].split(":",1)[1].strip() if o["set"].startswith("Collectible cards:") else None
     nm = o.get("name") or (o["set"]+(" #"+str(o["number"]) if o.get("number") else ""))
     add("collectibles",k,nm,area,o.get("spot",""),spot=o.get("spot"),cardSet=cardset,number=o.get("number"),set=o["set"],
         fallback=("Key Lento" if "kenton" in area.lower() else None), src=["biglead-collect","gta6cm-collect","gameleap-collect"])
+STUNTSUB = {"Stunt Jump":"stunts","Under the Bridge":"bridges","Knife Flight":"knifeflights","BASE Jump":"basejumps"}
+unlocated = {}
+for o in COLL:
+    k = setkey(o["set"])
+    if k == "stunts":
+        k = next((v for p, v in STUNTSUB.items() if o["name"].startswith(p)), "stunts")
+    if o["set"] == "Hoops" and not o.get("number"): continue   # older unnumbered notes, likely the same hoops as numbered ones
+    if not o.get("spot"):
+        unlocated.setdefault(o["set"] if not o["set"].startswith("Collectible cards") else "Collectible cards", []).append(o["name"]); continue
+    cardset = o["set"].split(":",1)[1].strip() if o["set"].startswith("Collectible cards:") else None
+    nm = o["name"] + (" card" if cardset else "")
+    add("collectibles", k, nm, o.get("area") or "", o["spot"], spot=o["spot"], cardSet=cardset, number=o.get("number"), set=o["set"],
+        landmark=o.get("landmark"), alt=o.get("alt"), unlock=o.get("chapter"), src=N.src_ids(o["src"]))
+# entries from the new lists whose area no map name matches are left off the map and counted as not located
+NEWSRC = set(N.SOURCES)
+for iid in [k for k,i in items.items() if i.get("areaUnknown") and i.get("src") and set(i["src"]) <= NEWSRC]:
+    i = items.pop(iid)
+    key = i.get("set") if i["cat"]=="collectibles" else i["cat"]
+    unlocated.setdefault("Collectible cards" if (key or "").startswith("Collectible cards") else key, []).append(i["name"])
+# set table: new sets, pinned counts, what is still unlocated
+COLLSETS = {o["set"] for o in COLL}
+for nt in NEW_NOTES:
+    k = setkey(nt.get("set"))
+    if nt["set"].startswith("Collectible cards") or nt["set"] not in COLLSETS: continue
+    if not any(st["name"] == nt["set"] or st["key"] == k for st in sets):
+        sets.append({"key": k, "name": nt["set"], "count": nt.get("count_total"), "what": nt.get("note"), "reward": None, "howToFind": None, "unlock": None})
+for st in sets:
+    if st["name"] == "Stunts":
+        st["what"] = "130 stunt jumps, 202 under-the-bridge flights, 40 knife flights and 25 BASE jumps (397 in all)"
+        st["reward"] = "Any 300 for 100%; 250 for the Cunning Stunts trophy"
+    if st["name"].startswith("Styles"):
+        st["what"] = (st.get("what") or "") + " Luxury watches are listed as their own set below."
+    keys = {st["key"]} | ({"stunts","bridges","knifeflights","basejumps"} if st["key"]=="stunts" else set())
+    pinned = sum(1 for i in items.values() if i["cat"]=="collectibles" and i["sub"] in keys and (st["key"]!="styles" or not (i.get("set") or "").startswith("Luxury")))
+    if st["key"] == "cards": pinned = sum(1 for i in items.values() if i["cat"]=="collectibles" and i["sub"]=="cards")
+    st["pinned"] = pinned if st["key"] not in ("vscans","standout","stdweapons","sf","other") else None
+    un = unlocated.get(st["name"]) or (unlocated.get("Collectible cards") if st["key"]=="cards" else None)
+    if un: st["unlocated"] = len(un)
 # ---- write
 CATS = [
  {"id":"missions","label":"Story missions","color":"#ff2e88","glyph":"star","subs":[{"id":f"ch{i}","label":f"Ch {i}: {CM.CHAPTERS[i]}"} for i in range(1,6)]},
- {"id":"side","label":"Side missions","color":"#ff8a3d","glyph":"quest","subs":[{"id":"sf","label":"Strangers & Freaks"},{"id":"unconfirmed","label":"Counts unclear"},{"id":"other","label":"Other strands"}]},
+ {"id":"side","label":"Side missions and people","color":"#ff8a3d","glyph":"quest","subs":[{"id":"sf","label":"Strangers & Freaks"},{"id":"unconfirmed","label":"Counts unclear"},{"id":"other","label":"Other strands"},{"id":"encounter","label":"Random encounters"}]},
  {"id":"activities","label":"Activities","color":"#ffd23f","glyph":"flag","subs":[{"id":"activity","label":"Activities and hobbies"}]},
- {"id":"collectibles","label":"Collectibles","color":"#22d3ee","glyph":"card","subs":[{"id":k,"label":l} for k,l in [("cards","Trading cards"),("magazines","Magazines, books, comics"),("flamingos","Cocaine flamingos"),("wainks","WAiNK scans"),("meteorites","Meteorite chunks"),("underwater","Underwater discoveries"),("hoops","Basketball hoops"),("stunts","Stunt jumps"),("animals","Animals studied"),("styles","Styles and tattoos"),("meditation","Meditation spots"),("cash","Cash stashes"),("decks","Target decks"),("other","Other")]]},
+ {"id":"collectibles","label":"Collectibles","color":"#22d3ee","glyph":"card","subs":[{"id":k,"label":l} for k,l in [("cards","Trading cards"),("magazines","Magazines, books, comics"),("flamingos","Cocaine flamingos"),("wainks","WAiNK scans"),("meteorites","Meteorite chunks"),("underwater","Underwater discoveries"),("hoops","Basketball hoops"),("stunts","Stunt jumps"),("bridges","Under the bridge"),("knifeflights","Knife flights"),("basejumps","BASE jumps"),("animals","Animals studied"),("styles","Styles and tattoos"),("watches","Luxury watches"),("meditation","Meditation spots"),("cash","Cash stashes"),("decks","Target decks"),("other","Other")]]},
  {"id":"vehicles","label":"Special vehicles","color":"#4d7cff","glyph":"car","subs":[{"id":"car","label":"Cars"},{"id":"bike","label":"Bikes and ATVs"},{"id":"boat","label":"Boats"},{"id":"air","label":"Planes and helicopters"},{"id":"special","label":"Military"}]},
- {"id":"weapons","label":"Weapons","color":"#ff4d4d","glyph":"gun","subs":[{"id":"unique-free","label":"Unique (free pickup)"},{"id":"unique-buy","label":"Unique (buy)"},{"id":"unique-mission","label":"Unique (mission, missable)"},{"id":"store","label":"Gun stores"}]},
+ {"id":"weapons","label":"Weapons","color":"#ff4d4d","glyph":"gun","subs":[{"id":"unique-free","label":"Unique (free pickup)"},{"id":"unique-buy","label":"Unique (buy)"},{"id":"unique-mission","label":"Unique (mission, missable)"},{"id":"pickup","label":"Free pickups"},{"id":"store","label":"Gun stores"}]},
  {"id":"robberies","label":"Robberies and heists","color":"#b6f23b","glyph":"cash","subs":[{"id":"gangop","label":"Gang illegal operations"},{"id":"bank","label":"Small banks"},{"id":"vault","label":"Large vaults"},{"id":"jewelry","label":"Jewelry stores"},{"id":"payday","label":"Payday loan stores"},{"id":"pawn","label":"Pawn shops"},{"id":"fence","label":"Fences"}]},
  {"id":"secrets","label":"Secrets and easter eggs","color":"#c26bff","glyph":"eye","subs":[{"id":"secret","label":"Secrets and hidden quests"},{"id":"egg","label":"Easter eggs"}]},
  {"id":"places","label":"Places","color":"#9fb0c9","glyph":"home","subs":[{"id":"safehouse","label":"Safehouses"},{"id":"landmark","label":"Landmarks"},{"id":"shop","label":"Shops and hangouts"}]},
@@ -236,6 +362,9 @@ import fixes, snap, match_landmarks
 print('type matches near town:', len(match_landmarks.run_generic(list(items.values()), ANCH)))
 print('hand fixes:', fixes.run(list(items.values())))
 print('snapped approximate pins:', snap.run(list(items.values()), ANCH))
+for i in items.values():   # animals roam: a named place in their note is where to look, not a fixed spot
+    if i["cat"]=="collectibles" and i["sub"] in ("animals","decks") and i["prec"]=="spot":
+        i["prec"]="area"; i["snap"]=i.get("anchor")
 counts = {}
 for c in CATS:
     lst = [i for i in items.values() if i["cat"]==c["id"]]
@@ -245,7 +374,8 @@ for c in CATS:
     with open(os.path.join(DATA, c["id"]+".json"),"w") as f:
         f.write("[\n"+",\n".join(json.dumps(i,ensure_ascii=False,separators=(",",":")) for i in lst)+"\n]\n")
 json.dump(G, open(os.path.join(DATA,"geo.json"),"w"), ensure_ascii=False, separators=(",",":"))
-json.dump({"updated":"2026-11-29","categories":CATS,"sources":{k:{"title":t,"url":u} for k,(t,u) in SRC.items()},
+SRC.update(N.SOURCES)
+json.dump({"updated":"2026-12-06","categories":CATS,"sources":{k:{"title":t,"url":u} for k,(t,u) in SRC.items()},
            "collectibleSets":sets,"baseWeapons":CI.BASE_WEAPONS,
            "disclaimer":"Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark. Approximate pins sit on a nearby building or place in the town or district guides name, not on the confirmed spot."},
           open(os.path.join(DATA,"index.json"),"w"), ensure_ascii=False, indent=1)

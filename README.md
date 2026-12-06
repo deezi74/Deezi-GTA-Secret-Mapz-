@@ -8,7 +8,7 @@ A fan-made interactive map and guide for GTA 6 (Leonida). Static site, no backen
 - **3D view** (three.js): the whole map as ground, with buildings raised from the map's roof shapes around wherever you look
 - **Neon game colors**: Natural, Neon and Night map styles, plus a dark and a light theme for the whole site
 - **Neon icon pins** that cluster when zoomed out, a chip row to switch each category on or off, and a filter drawer for every sub-type
-- **2,775 landmarks and buildings** from GTADB (shops, bars, hotels, homes, docks, famous landmarks, with their real-world inspiration)
+- **3,049 landmarks and buildings** from GTADB (shops, bars, hotels, homes, docks, famous landmarks, with their real-world inspiration)
 - **Search** across about 3,500 entries, plus "Exact spots only" and "Hide found" switches
 - **Click any marker** for a detail panel: area, map grid square, how to get it, unlock, reward, value, choices, sources
 - **Mark as found** checklist saved in your browser, with "hide found" on the map
@@ -20,19 +20,21 @@ A fan-made interactive map and guide for GTA 6 (Leonida). Static site, no backen
 >
 > **Map and landmark data: [GTADB](https://github.com/rolux/gtadb.org), "gtadb.org and all contributors", licensed CC BY 4.0.** Keep that credit if you reuse the tiles or `data/landmarks.json`. Pins tagged **Exact spot** sit on a named GTADB landmark; the rest sit in the town or district that guides name and are tagged **Approximate area**. Building heights in 3D are illustrative (no public height data exists) and the ground is flat.
 
-## What's in the data (Nov 29, 2026)
+## What's in the data (Dec 6, 2026)
 
 | Category | Entries | Notes |
 |---|---|---|
-| Story missions | 91 | All 5 chapters. Start areas are estimated for most missions. |
-| Side missions | 66 | Strangers & Freaks and other strands. Some unlocks still undocumented. |
+| Story missions | 115 | All 5 chapters plus story-list jobs. Start spots from PowerPyx and finalboss walkthroughs where they name one. |
+| Side missions and people | 181 | Strangers & Freaks parts, other strands and 100 random encounters. |
 | Activities | 14 | |
-| Collectibles | 223 pinned spots | Set totals for 100% are complete; individual spots cover only part of each set (480 cards, 125 flamingos, 397 stunts in total). |
-| Special vehicles | 116 | Standout cars, bikes, boats, aircraft, military. About 280 exist. |
-| Weapons | 107 | 90 unique variants + 17 gun stores; full base weapon list on the Weapons page. |
-| Robberies and heists | 44 | 28 gang operations, banks, vaults, stores, fences. |
-| Secrets and easter eggs | 28 | Many are still unverified by more than one source. |
-| Places | 33 | Safehouses, landmarks, shops. |
+| Collectibles | 1,704 pinned spots | Cards 479 of 480, Cocaine Flamingos 125/125, WAiNK scans 112/112, magazines 34/34, underwater 33/33, hoops 100/100, luxury watches 34/34, style magazines 45/45, meditation 10 places, meteorite chunks 323, stunts 194 of 397 (the 202 under-the-bridge flights have no published spots yet), animals 200 of 255 (the rest only have a habitat). |
+| Special vehicles | 333 | All 280+ standout vehicles plus Randy's wish list, military and rare spawns. |
+| Weapons | 147 | Unique weapons, free pickups and gun stores. |
+| Robberies and heists | 44 | |
+| Secrets and easter eggs | 247 | |
+| Places | 33 | |
+
+Most pins sit in the town or district a guide names, on a nearby building (**Approximate**). A pin is an **Exact spot** only when its guide names a place that GTADB has mapped near there. The collectibles list page shows, for every set, how many are on the map and how many no guide has located yet. Where guides disagree, the detail panel shows the other version under "Other sources say".
 
 ## Project layout
 
@@ -167,7 +169,7 @@ python3 tools/build.py && python3 scripts/validate.py
 
 ## Sources
 
-Every entry links its sources in the detail panel; the full list is in `data/index.json`. Map tiles and landmarks: GTADB (CC BY 4.0). Main guide sources: PC Gamer, TheGamer, PowerPyx, Output Lag, ScreenRant, KeenGamer, The Game Haus, MetaForge, GTA Culture, The Big Lead, GTA6 Collectibles Map, GameLeap, Leonida Verse, GTABase, Beebom, Game Rant, thegta6map, Mobalytics, AlcastHQ, gta6-game.org.
+Every entry links its sources in the detail panel; the full list is in `data/index.json`. Map tiles and landmarks: GTADB (CC BY 4.0). Main guide sources: PowerPyx (per-set pages), Vice City DB, GTABase, ParaDrew, MapNinja, AlcastHQ, Roonby, finalboss, The Games Wiki, Gfinity, PC Gamer, TheGamer, PowerPyx, Output Lag, ScreenRant, KeenGamer, The Game Haus, MetaForge, GTA Culture, The Big Lead, GTA6 Collectibles Map, GameLeap, Leonida Verse, GTABase, Beebom, Game Rant, thegta6map, Mobalytics, AlcastHQ, gta6-game.org.
 
 ## Other games (game switcher)
 

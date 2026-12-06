@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-06",
  "categories": [
   {
    "id": "missions",
@@ -10,34 +10,34 @@
     {
      "id": "ch1",
      "label": "Ch 1: Just Like Paradise",
-     "count": 22
+     "count": 26
     },
     {
      "id": "ch2",
      "label": "Ch 2: Paradise Lost",
-     "count": 11
+     "count": 19
     },
     {
      "id": "ch3",
      "label": "Ch 3: Tits Ass Drug Money",
-     "count": 26
+     "count": 31
     },
     {
      "id": "ch4",
      "label": "Ch 4: Vice City, Baby",
-     "count": 25
+     "count": 30
     },
     {
      "id": "ch5",
      "label": "Ch 5: Top of the World, Ma",
-     "count": 7
+     "count": 9
     }
    ],
-   "count": 91
+   "count": 115
   },
   {
    "id": "side",
-   "label": "Side missions",
+   "label": "Side missions and people",
    "color": "#ff8a3d",
    "glyph": "quest",
    "subs": [
@@ -49,15 +49,20 @@
     {
      "id": "unconfirmed",
      "label": "Counts unclear",
-     "count": 10
+     "count": 25
     },
     {
      "id": "other",
      "label": "Other strands",
      "count": 26
+    },
+    {
+     "id": "encounter",
+     "label": "Random encounters",
+     "count": 100
     }
    ],
-   "count": 66
+   "count": 181
   },
   {
    "id": "activities",
@@ -82,67 +87,87 @@
     {
      "id": "cards",
      "label": "Trading cards",
-     "count": 102
+     "count": 479
     },
     {
      "id": "magazines",
      "label": "Magazines, books, comics",
-     "count": 10
+     "count": 34
     },
     {
      "id": "flamingos",
      "label": "Cocaine flamingos",
-     "count": 7
+     "count": 125
     },
     {
      "id": "wainks",
      "label": "WAiNK scans",
-     "count": 37
+     "count": 112
     },
     {
      "id": "meteorites",
      "label": "Meteorite chunks",
-     "count": 21
+     "count": 323
     },
     {
      "id": "underwater",
      "label": "Underwater discoveries",
-     "count": 5
+     "count": 33
     },
     {
      "id": "hoops",
      "label": "Basketball hoops",
-     "count": 16
+     "count": 100
     },
     {
      "id": "stunts",
      "label": "Stunt jumps",
-     "count": 9
+     "count": 129
+    },
+    {
+     "id": "bridges",
+     "label": "Under the bridge",
+     "count": 0
+    },
+    {
+     "id": "knifeflights",
+     "label": "Knife flights",
+     "count": 40
+    },
+    {
+     "id": "basejumps",
+     "label": "BASE jumps",
+     "count": 25
     },
     {
      "id": "animals",
      "label": "Animals studied",
-     "count": 3
+     "count": 200
     },
     {
      "id": "styles",
      "label": "Styles and tattoos",
-     "count": 9
+     "count": 45
+    },
+    {
+     "id": "watches",
+     "label": "Luxury watches",
+     "count": 34
     },
     {
      "id": "meditation",
      "label": "Meditation spots",
-     "count": 4
+     "count": 10
     },
     {
      "id": "cash",
      "label": "Cash stashes",
-     "count": 0
+     "count": 10
     },
     {
      "id": "decks",
      "label": "Target decks",
-     "count": 0
+     "count": 5
     },
     {
      "id": "other",
@@ -150,7 +175,7 @@
      "count": 0
     }
    ],
-   "count": 223
+   "count": 1704
   },
   {
    "id": "vehicles",
@@ -161,22 +186,22 @@
     {
      "id": "car",
      "label": "Cars",
-     "count": 83
+     "count": 235
     },
     {
      "id": "bike",
      "label": "Bikes and ATVs",
-     "count": 20
+     "count": 57
     },
     {
      "id": "boat",
      "label": "Boats",
-     "count": 7
+     "count": 21
     },
     {
      "id": "air",
      "label": "Planes and helicopters",
-     "count": 5
+     "count": 19
     },
     {
      "id": "special",
@@ -184,7 +209,7 @@
      "count": 1
     }
    ],
-   "count": 116
+   "count": 333
   },
   {
    "id": "weapons",
@@ -195,17 +220,22 @@
     {
      "id": "unique-free",
      "label": "Unique (free pickup)",
-     "count": 63
+     "count": 90
     },
     {
      "id": "unique-buy",
      "label": "Unique (buy)",
-     "count": 21
+     "count": 27
     },
     {
      "id": "unique-mission",
      "label": "Unique (mission, missable)",
-     "count": 6
+     "count": 9
+    },
+    {
+     "id": "pickup",
+     "label": "Free pickups",
+     "count": 4
     },
     {
      "id": "store",
@@ -213,7 +243,7 @@
      "count": 17
     }
    ],
-   "count": 107
+   "count": 147
   },
   {
    "id": "robberies",
@@ -268,15 +298,15 @@
     {
      "id": "secret",
      "label": "Secrets and hidden quests",
-     "count": 15
+     "count": 51
     },
     {
      "id": "egg",
      "label": "Easter eggs",
-     "count": 13
+     "count": 196
     }
    ],
-   "count": 28
+   "count": 247
   },
   {
    "id": "places",
@@ -399,6 +429,1102 @@
   "gtadb": {
    "title": "GTADB community map (CC BY 4.0)",
    "url": "https://github.com/rolux/gtadb.org"
+  },
+  "finalboss-d7fc79": {
+   "title": "finalboss: chapter 1 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-1-walkthrough"
+  },
+  "finalboss-2476bf": {
+   "title": "finalboss: walkthrough",
+   "url": "https://finalboss.io/gta-6-walkthrough"
+  },
+  "gtabase-5c13fd": {
+   "title": "GTABase: missions",
+   "url": "https://gtabase.com/gta-6/missions"
+  },
+  "powerpyx-034276": {
+   "title": "PowerPyx: gone fishing walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/"
+  },
+  "powerpyx-53d48c": {
+   "title": "PowerPyx: lab fees collect brians rent walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/"
+  },
+  "conquestcapp-549ca8": {
+   "title": "ConquestCapped: guides  safe codes",
+   "url": "https://conquestcapped.com/guides/gta-6/safe-codes/"
+  },
+  "powerpyx-326d69": {
+   "title": "PowerPyx: hey arnold meet brian walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/"
+  },
+  "keengamer-238b12": {
+   "title": "KeenGamer: articles guides  all side missions and questlines walkthrough",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-side-missions-and-questlines-walkthrough/"
+  },
+  "powerpyx-327dac": {
+   "title": "PowerPyx: island dreams work for kenton walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough/"
+  },
+  "powerpyx-f0310c": {
+   "title": "PowerPyx: buck me set up bank account walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/"
+  },
+  "powerpyx-456c44": {
+   "title": "PowerPyx: down to earth walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-down-to-earth-walkthrough/"
+  },
+  "powerpyx-c823e8": {
+   "title": "PowerPyx: discharge time walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-discharge-time-walkthrough/"
+  },
+  "finalboss-42dc1e": {
+   "title": "finalboss: chapter 2 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-2-walkthrough"
+  },
+  "finalboss-1ad679": {
+   "title": "finalboss: chapter 3 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-3-walkthrough"
+  },
+  "gtawiki-1c0bc9": {
+   "title": "GTA Wiki: wiki Welcome to Vice City",
+   "url": "https://gta.wiki/wiki/Welcome_to_Vice_City"
+  },
+  "powerpyx-7945b9": {
+   "title": "PowerPyx: meet the heders walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/"
+  },
+  "powerpyx-257fef": {
+   "title": "PowerPyx: top billing watch the real dimez walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/"
+  },
+  "powerpyx-b5fbcd": {
+   "title": "PowerPyx: caught slipping walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/"
+  },
+  "powerpyx-bfb97f": {
+   "title": "PowerPyx: security expert walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-security-expert-walkthrough/"
+  },
+  "powerpyx-9cb2d3": {
+   "title": "PowerPyx: company property walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-company-property-walkthrough/"
+  },
+  "powerpyx-e50131": {
+   "title": "PowerPyx: the missing link meet andrea walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/"
+  },
+  "powerpyx-66b3a3": {
+   "title": "PowerPyx: safe word steal the practice safe walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/"
+  },
+  "powerpyx-cb26f3": {
+   "title": "PowerPyx: cooties shoot the music video walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/"
+  },
+  "powerpyx-2df164": {
+   "title": "PowerPyx: bricked up return to the apartment walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/"
+  },
+  "powerpyx-354716": {
+   "title": "PowerPyx: hidden charges walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/"
+  },
+  "finalboss-5ee551": {
+   "title": "finalboss: chapter 4 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-4-walkthrough"
+  },
+  "powerpyx-65fa42": {
+   "title": "PowerPyx: another life walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-another-life-walkthrough/"
+  },
+  "powerpyx-aa0488": {
+   "title": "PowerPyx: company cars speak to the concierge walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/"
+  },
+  "powerpyx-bf4556": {
+   "title": "PowerPyx: lawyer up meet abe gonzalez walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/"
+  },
+  "powerpyx-ca0c8c": {
+   "title": "PowerPyx: unfinished business walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-unfinished-business-walkthrough/"
+  },
+  "powerpyx-cefa23": {
+   "title": "PowerPyx: party hard work personal security walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/"
+  },
+  "powerpyx-f3a46f": {
+   "title": "PowerPyx: heavy lifting bring raul the hard drive walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/"
+  },
+  "powerpyx-da372d": {
+   "title": "PowerPyx: photoshoot shoot a promo walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/"
+  },
+  "powerpyx-87a5b1": {
+   "title": "PowerPyx: making gainz walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-making-gainz-walkthrough/"
+  },
+  "powerpyx-d796ca": {
+   "title": "PowerPyx: watch it walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-watch-it-walkthrough/"
+  },
+  "powerpyx-e529a4": {
+   "title": "PowerPyx: dirty work deal with raina walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough/"
+  },
+  "powerpyx-8ce444": {
+   "title": "PowerPyx: too much baggage scope out the airport walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough/"
+  },
+  "powerpyx-388da5": {
+   "title": "PowerPyx: adventures in babysitting work security for andres walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/"
+  },
+  "powerpyx-d79f46": {
+   "title": "PowerPyx: fresh evidence walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/"
+  },
+  "powerpyx-309d6d": {
+   "title": "PowerPyx: power play help kordells crew walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/"
+  },
+  "powerpyx-e4c3b2": {
+   "title": "PowerPyx: childs play rescue rafa from kidnappers walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough/"
+  },
+  "powerpyx-1b242e": {
+   "title": "PowerPyx: headliners help with the launch party walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/"
+  },
+  "powerpyx-f6887c": {
+   "title": "PowerPyx: close surveillance spy on the bodybuilders walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/"
+  },
+  "powerpyx-0baef5": {
+   "title": "PowerPyx: delivery method help andrea walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/"
+  },
+  "powerpyx-d5995f": {
+   "title": "PowerPyx: team building meet kordell walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/"
+  },
+  "powerpyx-eee52a": {
+   "title": "PowerPyx: fully catered steal a catering truck walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/"
+  },
+  "powerpyx-b9c9a5": {
+   "title": "PowerPyx: vcia takedown walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/"
+  },
+  "powerpyx-5712e9": {
+   "title": "PowerPyx: starting from zero walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/"
+  },
+  "finalboss-2d13b3": {
+   "title": "finalboss: chapter 5 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-5-walkthrough"
+  },
+  "powerpyx-e348c4": {
+   "title": "PowerPyx: bird in the hand walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/"
+  },
+  "powerpyx-2c5e94": {
+   "title": "PowerPyx: vc baby talk to mattia walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/"
+  },
+  "powerpyx-24f94e": {
+   "title": "PowerPyx: doggie bag meet vinny walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-doggie-bag-meet-vinny-walkthrough/"
+  },
+  "powerpyx-ba8ce0": {
+   "title": "PowerPyx: operation savage glory walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/"
+  },
+  "powerpyx-7ea819": {
+   "title": "PowerPyx: protective custody walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-protective-custody-walkthrough/"
+  },
+  "powerpyx-c866f8": {
+   "title": "PowerPyx: car service steal the car for raul walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/"
+  },
+  "powerpyx-0d0ce9": {
+   "title": "PowerPyx: cash injections hang out with nate walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/"
+  },
+  "powerpyx-7146d9": {
+   "title": "PowerPyx: honest abe negotiate a deal with abe walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/"
+  },
+  "conquestcapp-d0c840": {
+   "title": "ConquestCapped: guides  strangers and freaks",
+   "url": "https://conquestcapped.com/guides/gta-6/strangers-and-freaks/"
+  },
+  "powerpyx-73794c": {
+   "title": "PowerPyx: search for the skunk ape walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-search-for-the-skunk-ape-walkthrough/"
+  },
+  "powerpyx-eddf29": {
+   "title": "PowerPyx: all strangers freaks side missions",
+   "url": "https://powerpyx.com/gta-6-all-strangers-freaks-side-missions"
+  },
+  "powerpyx-384b38": {
+   "title": "PowerPyx: search for tree effigies locations walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/"
+  },
+  "powerpyx-61a979": {
+   "title": "PowerPyx: help kirk find mr mangrove walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/"
+  },
+  "powerpyx-7c444f": {
+   "title": "PowerPyx: check out mckittrick farm walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-check-out-mckittrick-farm-walkthrough/"
+  },
+  "powerpyx-fdf0bc": {
+   "title": "PowerPyx: collect chemicals for kyle walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/"
+  },
+  "powerpyx-d80485": {
+   "title": "PowerPyx: buddy check on kyle walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/"
+  },
+  "gtabase-b2242c": {
+   "title": "GTABase: map easter eggs",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=easter-eggs"
+  },
+  "powerpyx-5652da": {
+   "title": "PowerPyx: thrillbillies check out the mud club walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/"
+  },
+  "powerpyx-d4f067": {
+   "title": "PowerPyx: twist wrist smash grab join billy on a job walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough/"
+  },
+  "powerpyx-fddfeb": {
+   "title": "PowerPyx: mall rats walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-mall-rats-walkthrough/"
+  },
+  "powerpyx-ee78a1": {
+   "title": "PowerPyx: the impaler steal the impaler walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/"
+  },
+  "gtabase-1bd9ba": {
+   "title": "GTABase: strangers missions",
+   "url": "https://www.gtabase.com/gta-6/strangers-missions/"
+  },
+  "powerpyx-0d40d0": {
+   "title": "PowerPyx: hometown heroes walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-hometown-heroes-walkthrough/"
+  },
+  "powerpyx-b08285": {
+   "title": "PowerPyx: all kenton sets locations search the dive sites",
+   "url": "https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/"
+  },
+  "powerpyx-e7405c": {
+   "title": "PowerPyx: maritime dispute stop by kentons shop walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-maritime-dispute-stop-by-kentons-shop-walkthrough/"
+  },
+  "powerpyx-04bda4": {
+   "title": "PowerPyx: get shirleys rum walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/"
+  },
+  "powerpyx-0deff2": {
+   "title": "PowerPyx: steal the scooter walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-steal-the-scooter-walkthrough/"
+  },
+  "powerpyx-ab2598": {
+   "title": "PowerPyx: steal vehicles for moses walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"
+  },
+  "powerpyx-4d7712": {
+   "title": "PowerPyx: yasmanis jewelry jobs walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/"
+  },
+  "powerpyx-248241": {
+   "title": "PowerPyx: yasmanis atm jobs walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/"
+  },
+  "powerpyx-5300ae": {
+   "title": "PowerPyx: yasmanis payday loan jobs walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-payday-loan-jobs-walkthrough/"
+  },
+  "powerpyx-12cbe7": {
+   "title": "PowerPyx: yasmani steal the gold blammer walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/"
+  },
+  "powerpyx-09133b": {
+   "title": "PowerPyx: yasmanis bank jobs walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-yasmanis-bank-jobs-walkthrough/"
+  },
+  "powerpyx-33de12": {
+   "title": "PowerPyx: thats where the money is wait at the cafe walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/"
+  },
+  "powerpyx-19428d": {
+   "title": "PowerPyx: yasmani tail the security van walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-yasmani-tail-the-security-van-walkthrough/"
+  },
+  "powerpyx-9f5c0d": {
+   "title": "PowerPyx: randys wish list car locations walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"
+  },
+  "powerpyx-1fcf82": {
+   "title": "PowerPyx: dale mamba steal the declasse mamba gt walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-dale-mamba-steal-the-declasse-mamba-gt-walkthrough/"
+  },
+  "powerpyx-0943de": {
+   "title": "PowerPyx: mansion thrax steal the truffade thrax walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/"
+  },
+  "powerpyx-e0641e": {
+   "title": "PowerPyx: delivery day meet randy walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-delivery-day-meet-randy-walkthrough/"
+  },
+  "powerpyx-af32a6": {
+   "title": "PowerPyx: collect the tempesta walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/"
+  },
+  "powerpyx-b646cc": {
+   "title": "PowerPyx: attend eddie acostas party walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-attend-eddie-acostas-party-walkthrough/"
+  },
+  "powerpyx-9c1b26": {
+   "title": "PowerPyx: veteran hunted meet bret walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-veteran-hunted-meet-bret-walkthrough/"
+  },
+  "powerpyx-46c54a": {
+   "title": "PowerPyx: all kitty litter lab locations",
+   "url": "https://www.powerpyx.com/gta-6-all-kitty-litter-lab-locations/"
+  },
+  "powerpyx-79398e": {
+   "title": "PowerPyx: spin on this shut down the labs walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-spin-on-this-shut-down-the-labs-walkthrough/"
+  },
+  "powerpyx-0b7b3e": {
+   "title": "PowerPyx: join a street race walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-join-a-street-race-walkthrough/"
+  },
+  "powerpyx-f91d9b": {
+   "title": "PowerPyx: bumper to bumper mentor yago walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/"
+  },
+  "powerpyx-061ea7": {
+   "title": "PowerPyx: race against yago walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-race-against-yago-walkthrough/"
+  },
+  "powerpyx-afeca6": {
+   "title": "PowerPyx: brother to brother back up yago walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/"
+  },
+  "powerpyx-dbb90f": {
+   "title": "PowerPyx: climbing the cellerichain walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-climbing-the-cellerichain-walkthrough/"
+  },
+  "powerpyx-f86d7b": {
+   "title": "PowerPyx: peach join the cellerica initiation walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-peach-join-the-cellerica-initiation-walkthrough/"
+  },
+  "powerpyx-a344f3": {
+   "title": "PowerPyx: read the label retrieve the cellerica van walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-read-the-label-retrieve-the-cellerica-van-walkthrough/"
+  },
+  "powerpyx-8e58ac": {
+   "title": "PowerPyx: puff puff pass meet at the warehouse walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-puff-puff-pass-meet-at-the-warehouse-walkthrough/"
+  },
+  "powerpyx-7f8f10": {
+   "title": "PowerPyx: gellhorns missing tourists walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+  },
+  "powerpyx-83cc58": {
+   "title": "PowerPyx: catch a bigger fish walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/"
+  },
+  "powerpyx-8b1533": {
+   "title": "PowerPyx: this is a free call from pick up shayna walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-this-is-a-free-call-from-pick-up-shayna-walkthrough/"
+  },
+  "powerpyx-05c88a": {
+   "title": "PowerPyx: the final flush meet at franks waffles walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/"
+  },
+  "gamertagmyth-e977cf": {
+   "title": "gamertagmythras.com: blog   easter eggs secrets",
+   "url": "https://gamertagmythras.com/blog/gta-6/gta-6-easter-eggs-secrets"
+  },
+  "powerpyx-4d3587": {
+   "title": "PowerPyx: retest freddies defenses walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/"
+  },
+  "powerpyx-91991d": {
+   "title": "PowerPyx: bring out the chimp help save the chimps walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-bring-out-the-chimp-help-save-the-chimps-walkthrough/"
+  },
+  "powerpyx-1fb1e2": {
+   "title": "PowerPyx: sisters of the sea help free the orca walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/"
+  },
+  "powerpyx-9293fd": {
+   "title": "PowerPyx: twin flames shut down the fracking site walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/"
+  },
+  "powerpyx-88abeb": {
+   "title": "PowerPyx: dodo rise meet with the dodos contact walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/"
+  },
+  "powerpyx-64be85": {
+   "title": "PowerPyx: scarlet sun return to scarlet walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-scarlet-sun-return-to-scarlet-walkthrough/"
+  },
+  "powerpyx-ef2651": {
+   "title": "PowerPyx: the unknown stuntman walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-the-unknown-stuntman-walkthrough/"
+  },
+  "powerpyx-e222c2": {
+   "title": "PowerPyx: trial by tire meet the audacity engineer walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough/"
+  },
+  "powerpyx-b4f7cd": {
+   "title": "PowerPyx: missing person return to the trophy room walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-missing-person-return-to-the-trophy-room-walkthrough/"
+  },
+  "conquestcapp-12d458": {
+   "title": "ConquestCapped: guides  easter eggs",
+   "url": "https://conquestcapped.com/guides/gta-6/easter-eggs/"
+  },
+  "powerpyx-2dc5b5": {
+   "title": "PowerPyx: find cars for wyman walkthrough all wyman car locations",
+   "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+  },
+  "powerpyx-7b4e6e": {
+   "title": "PowerPyx: steal the coquette d10 walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-steal-the-coquette-d10-walkthrough/"
+  },
+  "powerpyx-29b23a": {
+   "title": "PowerPyx: full walkthrough",
+   "url": "https://www.powerpyx.com/gta-6-full-walkthrough/"
+  },
+  "gtabase-130747": {
+   "title": "GTABase: strangers no paws clause",
+   "url": "https://www.gtabase.com/gta-6/strangers/no-paws-clause"
+  },
+  "gamertagmyth-9e0249": {
+   "title": "gamertagmythras.com: blog   random events guide",
+   "url": "https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide"
+  },
+  "timesavergg-b31f72": {
+   "title": "timesaver.gg: blog  random events",
+   "url": "https://timesaver.gg/blog/gta-6-random-events"
+  },
+  "thegameswiki-f50a23": {
+   "title": "The Games Wiki: wiki random events",
+   "url": "https://thegameswiki.com/gta6/wiki/random-events"
+  },
+  "beebom-9375c1": {
+   "title": "Beebom: easter eggs",
+   "url": "https://beebom.com/gta-6-easter-eggs/"
+  },
+  "mapmasterio-21a5ab": {
+   "title": "mapmaster.io: games grand theft auto 6 guides Random%20Event",
+   "url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Random%20Event"
+  },
+  "gtabase-939b5d": {
+   "title": "GTABase: strangers manhunt hyde island",
+   "url": "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island"
+  },
+  "roonby-dbdc0d": {
+   "title": "Roonby: 2026 11 30 all 120 legendary weapon locations in  complete guide amp",
+   "url": "https://roonby.com/2026/11/30/all-120-legendary-weapon-locations-in-gta-6-complete-guide/amp/"
+  },
+  "ofzenandcomp-ed46f3": {
+   "title": "ofzenandcomputing.com: all  legendary weapons and their locations",
+   "url": "https://www.ofzenandcomputing.com/all-gta-6-legendary-weapons-and-their-locations/"
+  },
+  "thegamehausc-e23802": {
+   "title": "thegamehaus.com: all  unique weapons locations how to find them 2026 11 23",
+   "url": "https://thegamehaus.com/gta-6/all-gta-6-unique-weapons-locations-how-to-find-them/2026/11/23/"
+  },
+  "keengamer-0fb35b": {
+   "title": "KeenGamer: articles guides  best early game unique weapon locations",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-game-unique-weapon-locations/"
+  },
+  "gamesfuzecom-2a827d": {
+   "title": "gamesfuze.com: locations  best free weapons locations you actually keep",
+   "url": "https://gamesfuze.com/locations/gta-6-best-free-weapons-locations-you-actually-keep/"
+  },
+  "gtaboomcom-ed74bb": {
+   "title": "gtaboom.com: where to find four hidden weapons in pelican valley and the griffin bu",
+   "url": "https://www.gtaboom.com/gta-6-where-to-find-four-hidden-weapons-in-pelican-valley-and-the-griffin-bunker-in-chapter-1-13f1"
+  },
+  "itemlevelnet-3062fe": {
+   "title": "itemlevel.net: best loot locations in  chapter 1 2",
+   "url": "https://itemlevel.net/best-loot-locations-in-gta-6-chapter-1-2/"
+  },
+  "prodigygamer-1df8fd": {
+   "title": "prodigygamers.com: home 37897",
+   "url": "https://prodigygamers.com/?p=37897"
+  },
+  "altcharcom-3b3dfd": {
+   "title": "altchar.com: guides grand theft auto 6 all unique weapons and their locations aFx9t",
+   "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-unique-weapons-and-their-locations-aFx9t7u4EV7n"
+  },
+  "techwisercom-610efd": {
+   "title": "techwiser.com: free rocket launcher locations",
+   "url": "https://techwiser.com/gta-6-free-rocket-launcher-locations/"
+  },
+  "gtabase-84ae93": {
+   "title": "GTABase: articles how to get a free sniper rifle early in",
+   "url": "https://www.gtabase.com/gta-6/articles/how-to-get-a-free-sniper-rifle-early-in-gta-6"
+  },
+  "alcasthq-c31a6d": {
+   "title": "AlcastHQ: home 87929",
+   "url": "https://alcasthq.com/?p=87929"
+  },
+  "metaforge-b7578a": {
+   "title": "MetaForge: standout vehicles locations",
+   "url": "https://metaforge.app/gta-6/gta-6-standout-vehicles-locations"
+  },
+  "allthingshow-6f59a7": {
+   "title": "allthings.how: home 370092",
+   "url": "https://allthings.how/?p=370092"
+  },
+  "meowdb-c93439": {
+   "title": "meowdb: rare cars",
+   "url": "https://meowdb.com/gta6/rare-cars"
+  },
+  "gamebriefnet-ec0ddd": {
+   "title": "gamebrief.net: rare cars locations",
+   "url": "https://www.gamebrief.net/gta-6/gta-6-rare-cars-locations"
+  },
+  "xboxplaygame-8418d9": {
+   "title": "xboxplay.games: port gellhorn standout vehicles all car locations 77753",
+   "url": "https://xboxplay.games/gta-6/gta-6-port-gellhorn-standout-vehicles-all-car-locations-77753"
+  },
+  "pcgamer-7764f8": {
+   "title": "PC Gamer: cars list",
+   "url": "https://www.pcgamer.com/gta-6-cars-list"
+  },
+  "mapmasterio-97d351": {
+   "title": "mapmaster.io: games grand theft auto 6 guides Standout%20Vehicle",
+   "url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Standout%20Vehicle"
+  },
+  "itechpostcom-2b555a": {
+   "title": "itechpost.com: articles 237904 20261127 where find all 12 standout vehicles grand the",
+   "url": "https://www.itechpost.com/articles/237904/20261127/where-find-all-12-standout-vehicles-grand-theft-auto-6s-key-lento.htm"
+  },
+  "xboxplaygame-f24685": {
+   "title": "xboxplay.games: girlypop standout vehicles all 16 car locations 77788",
+   "url": "https://xboxplay.games/gta-6/gta-6-girlypop-standout-vehicles-all-16-car-locations-77788"
+  },
+  "vgc-a3084d": {
+   "title": "VGC: guide  randys wish list car locations",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-randys-wish-list-car-locations/"
+  },
+  "metaforge-92b7e1": {
+   "title": "MetaForge: fighter jet and tank location how to steal them from mile zero",
+   "url": "https://metaforge.app/gta-6/gta-6-fighter-jet-and-tank-location-how-to-steal-them-from-mile-zero"
+  },
+  "meowdb-3d1ae9": {
+   "title": "meowdb: easter eggs",
+   "url": "https://meowdb.com/gta6/easter-eggs"
+  },
+  "dreadcentral-a2df59": {
+   "title": "dreadcentral.com: editorials 598519  horror easter eggs 2",
+   "url": "https://www.dreadcentral.com/editorials/598519/gta-6-horror-easter-eggs-2/"
+  },
+  "conquestcapp-5b4b5a": {
+   "title": "ConquestCapped: guides  returning characters",
+   "url": "https://conquestcapped.com/guides/gta-6/returning-characters/"
+  },
+  "playdayone-447631": {
+   "title": "playday.one: 2026 12 01  easter eggs secrets hidden quests",
+   "url": "https://playday.one/2026/12/01/gta-6-easter-eggs-secrets-hidden-quests/"
+  },
+  "theloadoutco-b07e4c": {
+   "title": "theloadout.com: easter eggs 23 secrets players have found in leonida",
+   "url": "https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida"
+  },
+  "timesavergg-c4e93c": {
+   "title": "timesaver.gg: tools  cars free midsummer erode",
+   "url": "https://timesaver.gg/tools/gta-6/cars/free/midsummer-erode"
+  },
+  "gameleap-019c93": {
+   "title": "GameLeap: articles  easter eggs secrets",
+   "url": "https://www.gameleap.com/articles/gta-6-easter-eggs-secrets"
+  },
+  "gtabase-808a83": {
+   "title": "GTABase: strangers ufo abduction",
+   "url": "https://www.gtabase.com/gta-6/strangers/ufo-abduction"
+  },
+  "conquestcapp-6f1391": {
+   "title": "ConquestCapped: guides  vice city portal",
+   "url": "https://conquestcapped.com/guides/gta-6/vice-city-portal/"
+  },
+  "gamenguideco-718a97": {
+   "title": "gamenguide.com: articles 109231 20261125 all  easter eggs references hidden details my",
+   "url": "https://www.gamenguide.com/articles/109231/20261125/all-gta-6-easter-eggs-references-hidden-details-mysteries-pop-culture-nods.htm"
+  },
+  "conquestcapp-1039e3": {
+   "title": "ConquestCapped: guides  horse monument",
+   "url": "https://conquestcapped.com/guides/gta-6/horse-monument/"
+  },
+  "gtabase-b6a909": {
+   "title": "GTABase: strangers president russos bunkers",
+   "url": "https://www.gtabase.com/gta-6/strangers/president-russos-bunkers"
+  },
+  "gtabase-ce09e3": {
+   "title": "GTABase: strangers project rumba brainwashing",
+   "url": "https://www.gtabase.com/gta-6/strangers/project-rumba-brainwashing"
+  },
+  "conquestcapp-947ac3": {
+   "title": "ConquestCapped: guides  cheats",
+   "url": "https://conquestcapped.com/guides/gta-6/cheats/"
+  },
+  "pcgamer-691eac": {
+   "title": "PC Gamer: au games grand theft auto  silenced pistol assassin nipper",
+   "url": "https://www.pcgamer.com/au/games/grand-theft-auto/gta-6-silenced-pistol-assassin-nipper/"
+  },
+  "gamesfuzecom-e41a88": {
+   "title": "gamesfuze.com: wiki easter eggs",
+   "url": "https://gamesfuze.com/gta-6-wiki/easter-eggs/"
+  },
+  "powerpyx-f25b8b": {
+   "title": "PowerPyx: americas next top hooker collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-americas-next-top-hooker-collectible-card-set-locations/"
+  },
+  "vicecitydb-31d1b5": {
+   "title": "Vice City DB: collectibles collectible cards",
+   "url": "https://vicecitydb.org/collectibles/collectible-cards"
+  },
+  "gta6info-69c02a": {
+   "title": "gta6info: pages  collectible cards map.html",
+   "url": "https://gta6info.com/pages/gta-6-collectible-cards-map.html"
+  },
+  "keengamer-2af85c": {
+   "title": "KeenGamer: articles guides all collectible cards in  locations sets prices and re",
+   "url": "https://www.keengamer.com/articles/guides/all-collectible-cards-in-gta-6-locations-sets-prices-and-rewards/"
+  },
+  "thebiglead-3ec487": {
+   "title": "The Big Lead: collectibles guide cards styles meteorite chunks landmark scans",
+   "url": "https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"
+  },
+  "conquestcapp-65ef1b": {
+   "title": "ConquestCapped: guides  card locations",
+   "url": "https://conquestcapped.com/guides/gta-6/card-locations/"
+  },
+  "powerpyx-0d05f5": {
+   "title": "PowerPyx: backyard wrestling collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-backyard-wrestling-collectible-card-set-locations/"
+  },
+  "powerpyx-bc85d5": {
+   "title": "PowerPyx: vice city club de futbol collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-vice-city-club-de-futbol-collectible-card-set-locations/"
+  },
+  "powerpyx-f4f5ae": {
+   "title": "PowerPyx: delights dancers collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations/"
+  },
+  "raiddex-402ac3": {
+   "title": "Raiddex: en  guides collectible cards",
+   "url": "https://raiddex.com/en/gta-6/guides/collectible-cards"
+  },
+  "powerpyx-155e9b": {
+   "title": "PowerPyx: ed comics universe collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/"
+  },
+  "powerpyx-2c1f08": {
+   "title": "PowerPyx: vice city flamingos collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/"
+  },
+  "powerpyx-b284fd": {
+   "title": "PowerPyx: jack of hearts dancers collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-jack-of-hearts-dancers-collectible-card-set-locations/"
+  },
+  "powerpyx-6e43aa": {
+   "title": "PowerPyx: liberty city penetrators collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-penetrators-collectible-card-set-locations/"
+  },
+  "powerpyx-262bad": {
+   "title": "PowerPyx: liberty city swingers collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-swingers-collectible-card-set-locations/"
+  },
+  "powerpyx-a27cd1": {
+   "title": "PowerPyx: liberty city wrath collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-liberty-city-wrath-collectible-card-set-locations/"
+  },
+  "powerpyx-1a8fdd": {
+   "title": "PowerPyx: los santos corkers collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-los-santos-corkers-collectible-card-set-locations/"
+  },
+  "powerpyx-7d9d25": {
+   "title": "PowerPyx: los santos panic collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-los-santos-panic-collectible-card-set-locations/"
+  },
+  "powerpyx-758915": {
+   "title": "PowerPyx: los santos pounders collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-los-santos-pounders-collectible-card-set-locations/"
+  },
+  "powerpyx-d70b91": {
+   "title": "PowerPyx: vice city manatees collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-vice-city-manatees-collectible-card-set-locations/"
+  },
+  "powerpyx-503aec": {
+   "title": "PowerPyx: nine1nine dancers collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/"
+  },
+  "powerpyx-ad4cdf": {
+   "title": "PowerPyx: vice city narcos collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-vice-city-narcos-collectible-card-set-locations/"
+  },
+  "powerpyx-5f5550": {
+   "title": "PowerPyx: the legends of ratface collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-the-legends-of-ratface-collectible-card-set-locations/"
+  },
+  "powerpyx-dafd72": {
+   "title": "PowerPyx: right wing americas hero collectible card set locations",
+   "url": "https://www.powerpyx.com/gta-6-right-wing-americas-hero-collectible-card-set-locations/"
+  },
+  "powerpyx-b85bcc": {
+   "title": "PowerPyx: all cocaine flamingo locations",
+   "url": "https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"
+  },
+  "paradrew-2a3a5a": {
+   "title": "ParaDrew: en  collectibles cocaine flamingos",
+   "url": "https://paradrew.com/en/gta-6/collectibles/cocaine-flamingos/"
+  },
+  "mapninja-a54922": {
+   "title": "MapNinja: grand theft auto vi guides cocaine flamingo locations",
+   "url": "https://www.mapninja.io/grand-theft-auto-vi/guides/cocaine-flamingo-locations"
+  },
+  "vicecitydb-9c56c5": {
+   "title": "Vice City DB: collectibles cocaine flamingos",
+   "url": "https://vicecitydb.org/collectibles/cocaine-flamingos"
+  },
+  "gtawiki-fb0ac2": {
+   "title": "GTA Wiki: w Cocaine Flamingos",
+   "url": "https://gta.wiki/w/Cocaine_Flamingos"
+  },
+  "gtabase-eaa86e": {
+   "title": "GTABase: map cocaine flamingos",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos"
+  },
+  "showgamercom-0ec442": {
+   "title": "showgamer.com: en guides 7776 vse flamingo s kokainom v  gde nayti 125 figurok na kar",
+   "url": "https://showgamer.com/en/guides/7776-vse-flamingo-s-kokainom-v-gta-6-gde-nayti-125-figurok-na-karte"
+  },
+  "gta6lifecom-fcff53": {
+   "title": "gta6-life.com: en guides  cocaine flamingos",
+   "url": "https://gta6-life.com/en/guides/gta-6-cocaine-flamingos/"
+  },
+  "gtabase-d779b5": {
+   "title": "GTABase: map meteorite",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=meteorite"
+  },
+  "gamechecklis-9df7e5": {
+   "title": "game-checklists.com: meteorites checklist",
+   "url": "https://game-checklists.com/gta6/meteorites-checklist/"
+  },
+  "wikigtavicom-a47ab3": {
+   "title": "wikigtavi.com: map meteorites",
+   "url": "https://www.wikigtavi.com/map/meteorites"
+  },
+  "duuronet-1c5929": {
+   "title": "duuro.net: blog  meteorite locations",
+   "url": "https://duuro.net/blog/gta-6-meteorite-locations"
+  },
+  "thegameswiki-07ca22": {
+   "title": "The Games Wiki: wiki basketball hoop locations diff",
+   "url": "https://thegameswiki.com/gta6/wiki/basketball-hoop-locations/diff"
+  },
+  "mapmasterio-5e86a1": {
+   "title": "mapmaster.io: games grand theft auto 6 guides Basketball%20Hoop",
+   "url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Basketball%20Hoop"
+  },
+  "powerpyx-119359": {
+   "title": "PowerPyx: all basketball hoop locations",
+   "url": "https://powerpyx.com/gta-6-all-basketball-hoop-locations"
+  },
+  "pushsquare-934098": {
+   "title": "Push Square: guides guides  basketball hoop locations",
+   "url": "https://www.pushsquare.com/guides/guides/gta-6-basketball-hoop-locations"
+  },
+  "powerpyx-29eeda": {
+   "title": "PowerPyx: all stunt jump locations",
+   "url": "https://powerpyx.com/gta-6-all-stunt-jump-locations"
+  },
+  "thegameswiki-92783f": {
+   "title": "The Games Wiki: wiki stunt jumps",
+   "url": "https://thegameswiki.com/gta6/wiki/stunt-jumps"
+  },
+  "mobalytics-daa78d": {
+   "title": "Mobalytics: gamebase guides grand theft auto 6 stunt jumps map",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-stunt-jumps-map"
+  },
+  "dexertocom-062321": {
+   "title": "dexerto.com: wikis  stunt jump locations",
+   "url": "https://www.dexerto.com/wikis/gta-6/stunt-jump-locations/"
+  },
+  "thegameswiki-9aa1ea": {
+   "title": "The Games Wiki: wiki knife flights",
+   "url": "https://thegameswiki.com/gta6/wiki/knife-flights"
+  },
+  "powerpyx-9dfccb": {
+   "title": "PowerPyx: home 376969",
+   "url": "https://www.powerpyx.com/?p=376969"
+  },
+  "thegameswiki-5630fb": {
+   "title": "The Games Wiki: wiki base jumps",
+   "url": "https://thegameswiki.com/gta6/wiki/base-jumps"
+  },
+  "powerpyx-6e640c": {
+   "title": "PowerPyx: all base jump locations",
+   "url": "https://powerpyx.com/gta-6-all-base-jump-locations"
+  },
+  "powerpyx-a28d0f": {
+   "title": "PowerPyx: all hunting animals",
+   "url": "https://www.powerpyx.com/gta-6-all-hunting-animals/"
+  },
+  "keengamer-12ea1b": {
+   "title": "KeenGamer: articles guides  hunting guide all 61 hunting animals and locations",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-hunting-guide-all-61-hunting-animals-and-locations/"
+  },
+  "thegameswiki-8eb7d2": {
+   "title": "The Games Wiki: wiki hunting",
+   "url": "https://thegameswiki.com/gta6/wiki/hunting"
+  },
+  "powerpyx-d691e8": {
+   "title": "PowerPyx: home 381214",
+   "url": "https://www.powerpyx.com/?p=381214"
+  },
+  "powerpyx-a6a34d": {
+   "title": "PowerPyx: home 383519",
+   "url": "https://www.powerpyx.com/?p=383519"
+  },
+  "vgc-698a16": {
+   "title": "VGC: guide  all unique snapmatic animal locations bret",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-all-unique-snapmatic-animal-locations-bret/"
+  },
+  "thegameswiki-f342df": {
+   "title": "The Games Wiki: wiki fishing",
+   "url": "https://thegameswiki.com/gta6/wiki/fishing"
+  },
+  "powerpyx-5a2be0": {
+   "title": "PowerPyx: all fish fishing",
+   "url": "https://www.powerpyx.com/gta-6-all-fish-fishing/"
+  },
+  "thegameswiki-49540b": {
+   "title": "The Games Wiki: wiki mammals",
+   "url": "https://thegameswiki.com/gta6/wiki/mammals"
+  },
+  "powerpyx-6572fd": {
+   "title": "PowerPyx: all mammals",
+   "url": "https://www.powerpyx.com/gta-6-all-mammals/"
+  },
+  "thegameswiki-b3b7e8": {
+   "title": "The Games Wiki: wiki cats",
+   "url": "https://thegameswiki.com/gta6/wiki/cats"
+  },
+  "powerpyx-cf8340": {
+   "title": "PowerPyx: all cats dogs",
+   "url": "https://www.powerpyx.com/gta-6-all-cats-dogs/"
+  },
+  "thegameswiki-e39540": {
+   "title": "The Games Wiki: wiki dogs",
+   "url": "https://thegameswiki.com/gta6/wiki/dogs"
+  },
+  "thegameswiki-9626d0": {
+   "title": "The Games Wiki: wiki reptiles and amphibians",
+   "url": "https://thegameswiki.com/gta6/wiki/reptiles-and-amphibians"
+  },
+  "powerpyx-941715": {
+   "title": "PowerPyx: all reptiles amphibians",
+   "url": "https://www.powerpyx.com/gta-6-all-reptiles-amphibians/"
+  },
+  "thegameswiki-f0835a": {
+   "title": "The Games Wiki: wiki birds",
+   "url": "https://thegameswiki.com/gta6/wiki/birds"
+  },
+  "powerpyx-3c12bf": {
+   "title": "PowerPyx: all birds",
+   "url": "https://www.powerpyx.com/gta-6-all-birds/"
+  },
+  "thegameswiki-88990c": {
+   "title": "The Games Wiki: wiki aquatic animals diff",
+   "url": "https://thegameswiki.com/gta6/wiki/aquatic-animals/diff"
+  },
+  "powerpyx-aa0021": {
+   "title": "PowerPyx: all aquatic animals",
+   "url": "https://www.powerpyx.com/gta-6-all-aquatic-animals/"
+  },
+  "thegameswiki-5dc48b": {
+   "title": "The Games Wiki: wiki other animals",
+   "url": "https://thegameswiki.com/gta6/wiki/other-animals"
+  },
+  "keengamer-b0817e": {
+   "title": "KeenGamer: articles guides  giant crab location and safe code",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-giant-crab-location-and-safe-code/"
+  },
+  "powerpyx-4c45a8": {
+   "title": "PowerPyx: all landmark scan locations",
+   "url": "https://www.powerpyx.com/gta-6-all-landmark-scan-locations/"
+  },
+  "gfinityespor-01fc3c": {
+   "title": "gfinityesports.com: article  all waink locations landmarks curiosities sculptures tags",
+   "url": "https://www.gfinityesports.com/article/gta-6-all-waink-locations-landmarks-curiosities-sculptures-tags"
+  },
+  "finalboss-5c165f": {
+   "title": "finalboss: waink scan locations",
+   "url": "https://finalboss.io/gta-6-waink-scan-locations"
+  },
+  "powerpyx-1b9dc1": {
+   "title": "PowerPyx: all curiosities scan locations",
+   "url": "https://www.powerpyx.com/gta-6-all-curiosities-scan-locations/"
+  },
+  "gtabase-75c3d8": {
+   "title": "GTABase: map waink curiosity",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=waink-curiosity"
+  },
+  "powerpyx-31489f": {
+   "title": "PowerPyx: all sculptures scan locations",
+   "url": "https://www.powerpyx.com/gta-6-all-sculptures-scan-locations/"
+  },
+  "powerpyx-967634": {
+   "title": "PowerPyx: all peewees billboard locations",
+   "url": "https://www.powerpyx.com/gta-6-all-peewees-billboard-locations/"
+  },
+  "powerpyx-32af76": {
+   "title": "PowerPyx: all no flusher tag utility markings locations",
+   "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/"
+  },
+  "gtabase-ce8e0b": {
+   "title": "GTABase: map waink noflusher",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=waink-noflusher"
+  },
+  "gtawiki-d2e8ba": {
+   "title": "GTA Wiki: w WAiNK Scans",
+   "url": "https://gta.wiki/w/WAiNK_Scans"
+  },
+  "powerpyx-00389b": {
+   "title": "PowerPyx: all underwater discoveries locations",
+   "url": "https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/"
+  },
+  "gfinityespor-264f61": {
+   "title": "gfinityesports.com: article  all 33 underwater discoveries locations guide",
+   "url": "https://www.gfinityesports.com/article/gta-6-all-33-underwater-discoveries-locations-guide"
+  },
+  "gtabase-5b2860": {
+   "title": "GTABase: map underwater",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=underwater"
+  },
+  "gamingnet-05d295": {
+   "title": "gaming.net: gta underwater discoveries guide",
+   "url": "https://www.gaming.net/gta-underwater-discoveries-guide/"
+  },
+  "beebom-0d6c1f": {
+   "title": "Beebom: luxury watches locations",
+   "url": "https://beebom.com/gta-6-luxury-watches-locations/"
+  },
+  "thegameswiki-56adc3": {
+   "title": "The Games Wiki: wiki luxury watches",
+   "url": "https://thegameswiki.com/gta6/wiki/luxury-watches"
+  },
+  "gtabase-2da6cb": {
+   "title": "GTABase: map luxury watch",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=luxury-watch"
+  },
+  "powerpyx-1f0cee": {
+   "title": "PowerPyx: all luxury watches locations",
+   "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/"
+  },
+  "powerpyx-07929a": {
+   "title": "PowerPyx: all jasons magazine styles locations",
+   "url": "https://www.powerpyx.com/gta-6-all-jasons-magazine-styles-locations/"
+  },
+  "beebom-e3e189": {
+   "title": "Beebom: jason magazine styles locations",
+   "url": "https://beebom.com/gta-6-jason-magazine-styles-locations/"
+  },
+  "keengamer-75d5cd": {
+   "title": "KeenGamer: articles guides  all magazine style locations",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-magazine-style-locations/"
+  },
+  "powerpyx-f81ba0": {
+   "title": "PowerPyx: all lucias magazine styles locations",
+   "url": "https://www.powerpyx.com/gta-6-all-lucias-magazine-styles-locations/"
+  },
+  "beebom-3f6c2e": {
+   "title": "Beebom: lucia magazine styles locations",
+   "url": "https://beebom.com/gta-6-lucia-magazine-styles-locations/"
+  },
+  "powerpyx-fed845": {
+   "title": "PowerPyx: all magazine tattoos locations",
+   "url": "https://www.powerpyx.com/gta-6-all-magazine-tattoos-locations/"
+  },
+  "beebom-d8b2a4": {
+   "title": "Beebom: tattoo magazine locations",
+   "url": "https://beebom.com/gta-6-tattoo-magazine-locations/"
+  },
+  "powerpyx-d27cdc": {
+   "title": "PowerPyx: all magazines books comics locations",
+   "url": "https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/"
+  },
+  "gtabase-930cb3": {
+   "title": "GTABase: map magazine",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=magazine"
+  },
+  "finalboss-00d0d1": {
+   "title": "finalboss: magazine book comic locations",
+   "url": "https://finalboss.io/gta-6-magazine-book-comic-locations"
+  },
+  "powerpyx-56daf3": {
+   "title": "PowerPyx: all book swap locations",
+   "url": "https://www.powerpyx.com/gta-6-all-book-swap-locations/"
+  },
+  "holdtoresetc-d2a104": {
+   "title": "holdtoreset.com: where to find all 7 book swaps in",
+   "url": "https://holdtoreset.com/where-to-find-all-7-book-swaps-in-gta-6/"
+  },
+  "thegameswiki-4f8925": {
+   "title": "The Games Wiki: wiki book swaps",
+   "url": "https://thegameswiki.com/gta6/wiki/book-swaps"
+  },
+  "powerpyx-9ee44e": {
+   "title": "PowerPyx: all meditation spot locations",
+   "url": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/"
+  },
+  "keengamer-33557d": {
+   "title": "KeenGamer: articles guides  meditation spots all 18 locations and rewards",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-meditation-spots-all-18-locations-and-rewards/"
+  },
+  "gtabase-dce90c": {
+   "title": "GTABase: map meditation",
+   "url": "https://www.gtabase.com/gta-6/map/?feature=meditation"
+  },
+  "powerpyx-fbd120": {
+   "title": "PowerPyx: all brets target decks locations brets hunts",
+   "url": "https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/"
+  },
+  "gta6collecti-8d0f0b": {
+   "title": "GTA6 Collectibles Map: articles  bret target decks",
+   "url": "https://gta6collectiblesmap.com/articles/gta-6-bret-target-decks"
+  },
+  "gta6collecti-2e4fa7": {
+   "title": "GTA6 Collectibles Map: articles  hidden money locations",
+   "url": "https://gta6collectiblesmap.com/articles/gta-6-hidden-money-locations"
+  },
+  "beebom-2a329d": {
+   "title": "Beebom: best money spots",
+   "url": "https://beebom.com/gta-6-best-money-spots/"
+  },
+  "keengamer-71a970": {
+   "title": "KeenGamer: articles guides  best early money farming spots and secret cash stashe",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-early-money-farming-spots-and-secret-cash-stashes/"
+  },
+  "metaforge-507c42": {
+   "title": "MetaForge: jasons house rainy day fund",
+   "url": "https://metaforge.app/gta-6/gta-6-jasons-house-rainy-day-fund"
   }
  },
  "collectibleSets": [
@@ -409,7 +1535,9 @@
    "what": "trading cards in 18 sets (sets of 18 to 36 cards each)",
    "reward": "Any 3 complete sets = Don't Touch My Deck trophy. 100% needs 15 of 18 sets.",
    "howToFind": "Mostly inside houses, garages, trailers, bedrooms, toilets, back rooms and safes. Some sit on roofs or in restricted buildings. Cards can repeat across locations.",
-   "unlock": "not stated; some cards are lost after Chapter 2 (Starlet Motel, per one source)"
+   "unlock": "not stated; some cards are lost after Chapter 2 (Starlet Motel, per one source)",
+   "pinned": 479,
+   "unlocated": 1
   },
   {
    "key": "flamingos",
@@ -418,7 +1546,8 @@
    "what": "pink lawn flamingos with a black and white beak; shoot the body to drop a cocaine package; fence it",
    "reward": "Fenced cocaine counts toward the $100,000 of narcotics fenced for 100%",
    "howToFind": "Garden ornaments in towns and islands. Ignore yellow-and-black-beak garden flamingos.",
-   "unlock": "not stated; 100 of 125 needed for 100%"
+   "unlock": "not stated; 100 of 125 needed for 100%",
+   "pinned": 125
   },
   {
    "key": "wainks",
@@ -427,7 +1556,8 @@
    "what": "landmarks, sculptures, murals, curiosities and vehicles scanned with the WAiNK phone app",
    "reward": "Progress toward 100% (100 needed)",
    "howToFind": "Scan on foot when the prompt says a scannable spot is close; some need a viewpoint or a specific angle. One source says more than 100.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 112
   },
   {
    "key": "underwater",
@@ -436,7 +1566,8 @@
    "what": "sunken wrecks and seabed finds from 7 shipwreck-dive sets; treasure is dug up with a metal detector and returned to Kenton Rees",
    "reward": "All 33 needed for 100%, plus 5 of the 7 Kenton sets",
    "howToFind": "Dive to the purple chest-marked wrecks; the wreck list is in the item lines below.",
-   "unlock": "Kenton Rees calls after Chapter 1 mission Island Dreams (green KR icon in Key Lento); goes quiet after Chapter 1; returns between Chapters 2 and 3"
+   "unlock": "Kenton Rees calls after Chapter 1 mission Island Dreams (green KR icon in Key Lento); goes quiet after Chapter 1; returns between Chapters 2 and 3",
+   "pinned": 33
   },
   {
    "key": "magazines",
@@ -445,7 +1576,8 @@
    "what": "27 magazines plus 7 book swaps; scanned or picked up in fixed spots",
    "reward": "30 of 34 needed for 100%",
    "howToFind": "Trailers, toilets, apartments, treehouses, tables. Some sit in story buildings that lock later, but spare copies respawn elsewhere.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 34
   },
   {
    "key": "meditation",
@@ -454,16 +1586,18 @@
    "what": "10 meditation locations; 8 count twice (once for Jason, once for Lucia); the Mount Kalaga summit comes last",
    "reward": "15 for 100%; all 18 for Positive Mental Attitude trophy",
    "howToFind": "Follow Lucia to a meditation spot and accept. First spot is Jason's house balcony in Chapter 1.",
-   "unlock": "First spot available the morning after Chapter 1 mission Down to Earth; gone after Chapter 1 ends"
+   "unlock": "First spot available the morning after Chapter 1 mission Down to Earth; gone after Chapter 1 ends",
+   "pinned": 10
   },
   {
    "key": "styles",
    "name": "Styles (tattoos, makeup, hairstyles, watches)",
    "count": 79,
-   "what": "13 Jason magazine tattoos, 15 Lucia magazine tattoos, 17 general magazine tattoos, 34 luxury watches; also hairstyles and makeup styles",
+   "what": "13 Jason magazine tattoos, 15 Lucia magazine tattoos, 17 general magazine tattoos, 34 luxury watches; also hairstyles and makeup styles Luxury watches are listed as their own set below.",
    "reward": "70 of 79 for 100%",
    "howToFind": "Scan magazines with WAiNK in houses and buildings; watches are golden-icon pickups, mostly around Gang Operations.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 45
   },
   {
    "key": "hoops",
@@ -472,16 +1606,19 @@
    "what": "basketball hoops in gardens, courts and backyards",
    "reward": "90 of 100 for 100%",
    "howToFind": "Gardens, courts and backyards on Key Lento, Vice Dale, Leaf Links, Waning Sands and other areas (see item lines).",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 100
   },
   {
    "key": "stunts",
    "name": "Stunts",
    "count": 397,
-   "what": "stunt jumps: ramps, bridge flights, freeway and river jumps",
-   "reward": "300 of 397 for 100%",
+   "what": "130 stunt jumps, 202 under-the-bridge flights, 40 knife flights and 25 BASE jumps (397 in all)",
+   "reward": "Any 300 for 100%; 250 for the Cunning Stunts trophy",
    "howToFind": "Ramps and jumps listed by area in item lines below.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 194,
+   "unlocated": 203
   },
   {
    "key": "decks",
@@ -490,7 +1627,9 @@
    "what": "Bret's target decks (shooting-range type activity)",
    "reward": "All 15 needed for 100%",
    "howToFind": "Not described in these sources.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 5,
+   "unlocated": 10
   },
   {
    "key": "animals",
@@ -499,7 +1638,9 @@
    "what": "animals logged with binoculars (every dog and cat breed counts separately; fish count when swimming nearby)",
    "reward": "100 of 255 for 100%",
    "howToFind": "Pets in towns; wildlife in swamps and northern countryside. Zoom with binoculars and hold to study.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 200,
+   "unlocated": 55
   },
   {
    "key": "vscans",
@@ -508,7 +1649,8 @@
    "what": "277 base vehicle models scanned with WAiNK (boats and aircraft included)",
    "reward": "200 of 277 for 100%; 100 different scans for Whip It Good trophy",
    "howToFind": "Scan traffic on busy roads. Ocean Beach (Vice City) has supercars, Port Gellhorn vans and trucks, Key Lento everyday cars.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": null
   },
   {
    "key": "sf",
@@ -517,7 +1659,8 @@
    "what": "stranger and freak encounters",
    "reward": "Part of 100 optional tasks for 100%",
    "howToFind": "Not described in these sources.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": null
   },
   {
    "key": "standout",
@@ -526,7 +1669,8 @@
    "what": "fixed parked standout cars and bikes",
    "reward": "Not counted for 100%",
    "howToFind": "Fixed spots; listed in item lines below.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": null
   },
   {
    "key": "stdweapons",
@@ -535,7 +1679,8 @@
    "what": "53 guns, 9 melee weapons, 4 explosives",
    "reward": "Holding 50 once is enough (per one source)",
    "howToFind": "Sold at Ammu-Nations; Expanded-marked shops sell the full range. Unique weapons are separate.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": null
   },
   {
    "key": "watches",
@@ -544,7 +1689,8 @@
    "what": "golden-icon watch pickups",
    "reward": "At least 25 for 100% (one source)",
    "howToFind": "Mostly lying around Gang Operations.",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 34
   },
   {
    "key": "cash",
@@ -553,7 +1699,9 @@
    "what": "hidden cash stashes, most in Chapter 1",
    "reward": "Money (not a completion set)",
    "howToFind": "Not located in these sources.",
-   "unlock": "bank before Chapter 1 ends"
+   "unlock": "bank before Chapter 1 ends",
+   "pinned": 10,
+   "unlocated": 1
   },
   {
    "key": "meteorites",
@@ -562,7 +1710,9 @@
    "what": "glowing meteorite pieces; glow at night",
    "reward": "Not stated; not one of the tracked sets",
    "howToFind": "Search at night. Several are under piers, in wrecks, on islands, and in underwater tunnels (see item lines).",
-   "unlock": "not stated"
+   "unlock": "not stated",
+   "pinned": 323,
+   "unlocated": 16
   }
  ],
  "baseWeapons": {

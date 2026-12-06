@@ -18,7 +18,7 @@ MANUAL = {  # name: (x, y, note)
  "south vice-dale county": (-1700, -2500), "east lummox county": (-1200, 7300), "north leonard county": (-1600, 5300),
  "south bonanza": (-4300, 7100), "grassrivers": (-4200, -2800), "lake leonida": (-1975, 4732), "lummox county": (-3130, 6963),
  "mount kalaga national park": (-3127, 7300), "leonard county": (-1082, 4396), "kelly county": (-5068, 3480), "mariana county": (-4079, -3322),
- "vice-dale county": (-1200, -900), "chuck's tackle & shot": (-2420, -5820), "rusty anchor": (-2271.6, -5256.9), "dino golf": (-4250, 4550),
+ "vice-dale county": (-1200, -900), "vice-dale": (-1200, -900), "tallaloko": (-1718, 7122), "mount hailes": (-1700, 5600), "chuck's tackle & shot": (-2420, -5820), "rusty anchor": (-2271.6, -5256.9), "dino golf": (-4250, 4550),
 }
 REGIONS = [  # label positions for the six regions
  ("Vice City", -1000, 300), ("Vice Beach", 1800, 1100), ("Port Gellhorn", -6300, 4000), ("Ambrosia", -2900, 3900),
