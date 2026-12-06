@@ -1,0 +1,611 @@
+{
+ "updated": "2026-12-06",
+ "intro": "GTA 6's story has five chapters and 91 main missions. Each chapter moves Jason and Lucia to a new part of Leonida, and the last mission of each one (marked below) closes the chapter: the next chapter starts straight after it. Missions can't be replayed from a menu, so make a manual save before each chapter's last mission.",
+ "countNote": "The 91 count is the one PC Gamer, TheGamer, KeenGamer and esports.gg use. GTABase, finalboss and beebom also number story steps and objectives (shopping, paying the motel, savings goals), which gives them 109 to 118 entries, and VGC's spoiler-free list counts 95. Those extra entries are listed under each chapter as \"Also on some guides' lists\".",
+ "kinds": {
+  "main": "Main story mission",
+  "story": "Story step (most mission lists leave it out)",
+  "objective": "Story objective, not a mission",
+  "optional": "Optional job",
+  "unclear": "Guides disagree whether it's required"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Just Like Paradise",
+   "hub": "Key Lento and the Leonida Keys (the Prologue is in Hamlet's prison)",
+   "who": "Lucia in the Prologue, then mostly Jason. Lucia comes back in Coming Home and plays Home Sweet Home; Day Release, Tourist Trap and Discharge Time have both.",
+   "summary": "After a short prologue with Lucia in prison, Jason works jobs and favours around Key Lento for locals like Brian, Cal and Donnie and starts saving through BuckMe. Lucia gets out and the two begin building a home together, until the Tourist Trap job goes wrong and the chapter ends with the pair on the run, heading for the Starlet Motel.",
+   "missions": [
+    "missions-prologue",
+    "missions-gone-fishing",
+    "missions-gear-up",
+    "missions-just-a-scratch",
+    "missions-lab-fees",
+    "missions-unwanted-attention",
+    "missions-pipework",
+    "missions-hey-arnold",
+    "missions-island-dreams",
+    "missions-feng-shui",
+    "missions-coming-home",
+    "missions-buck-me",
+    "missions-clean-up-after-donnie",
+    "missions-down-to-earth",
+    "missions-clear-skies",
+    "missions-day-release",
+    "missions-swamped",
+    "missions-don-gone",
+    "missions-recalibration",
+    "missions-tourist-trap",
+    "missions-home-sweet-home",
+    "missions-discharge-time"
+   ],
+   "final": "missions-discharge-time",
+   "leads": "Finishing Discharge Time starts Chapter 2 with What's in the Bag? at the Starlet Motel in Port Gellhorn.",
+   "pnr": "Tourist Trap is the point of no return. Tourist Trap, Home Sweet Home and Discharge Time run back to back, you lose Jason's house, and cash in your pockets is lost (money in BuckMe Family Savings is kept). Save and deposit first.",
+   "missable": "Lucia's balcony meditation offer after Down to Earth goes away when Chapter 1 ends (KeenGamer).",
+   "disagree": [
+    "GTABase and finalboss order the early jobs differently: Gear Up, Unwanted Attention, Lab Fees or Pipework, then Just a Scratch.",
+    "GTABase, finalboss and beebom swap Buck Me with Clean Up After Donnie, and Clear Skies with Day Release.",
+    "Some guides count the Prologue as its own section rather than Chapter 1's first mission.",
+    "PC Gamer hides mission 18's name to avoid spoilers; KeenGamer, GTABase, finalboss and others name it Don Gone."
+   ],
+   "extras": [
+    {
+     "name": "Building a Life",
+     "kind": "story",
+     "when": "Right after Clear Skies: put together the coffee table at Jason's house.",
+     "after": "Clear Skies",
+     "id": "missions-building-a-life",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-d7fc79",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Deposit Cash Into BuckMe",
+     "kind": "objective",
+     "when": "A BuckMe step at an ATM.",
+     "after": null,
+     "id": null,
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-d7fc79",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Save for the Future",
+     "kind": "objective",
+     "when": "The first BuckMe Family Savings goal ($5,000).",
+     "after": null,
+     "id": null,
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-d7fc79",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Clock Out",
+     "kind": "optional",
+     "when": "Timed errand after Lucia calls: pick her up from work.",
+     "after": "Coming Home",
+     "id": "missions-clock-out",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-d7fc79"
+     ]
+    },
+    {
+     "name": "Find the Lost Drugs",
+     "kind": "optional",
+     "when": "A boat search in the swamp, offered after Down to Earth.",
+     "after": "Down to Earth",
+     "id": "missions-find-the-lost-drugs",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-d7fc79"
+     ]
+    }
+   ],
+   "src": [
+    "pcgamer-19dc04",
+    "thegamercom-2c6619",
+    "keengamer-8c2758",
+    "gtabase-5c13fd",
+    "esportsgg-0541bb",
+    "beebom-2c578b",
+    "finalboss-2476bf",
+    "finalboss-d7fc79"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Paradise Lost",
+   "hub": "The Starlet Motel in Port Gellhorn",
+   "who": "Mostly Lucia while Jason recovers. From Coffee Break you can switch between Jason and Lucia freely.",
+   "summary": "With Jason laid up, Lucia keeps them going from the Starlet Motel: paying for the room, finding painkillers and taking work from people around Port Gellhorn such as Moses and Dunk. The goal is to save $15,000 to get out, and the chapter ends with the fight out of the motel and the move to Vice City.",
+   "missions": [
+    "missions-what-s-in-the-bag",
+    "missions-ambulance-chaser",
+    "missions-just-moved-in",
+    "missions-girls-trip",
+    "missions-moses",
+    "missions-daily-driver",
+    "missions-slam-dunk",
+    "missions-breakfast-run",
+    "missions-coffee-break",
+    "missions-afternoon-delight",
+    "missions-checking-out"
+   ],
+   "final": "missions-checking-out",
+   "leads": "Finishing Checking Out starts Chapter 3 with Welcome to Vice City.",
+   "pnr": "Checking Out is the point of no return. It needs $15,000 saved first (the Prepare for Vice City goal) and the motel stops being your home afterwards. Finish the optional jobs and robberies before you start it.",
+   "missable": null,
+   "disagree": [
+    "beebom has Ambulance Chaser after the painkiller job, and Slam Dunk before Daily Driver.",
+    "gtaboss.gg splits the chapters differently and lists names nobody else has, so we don't follow it."
+   ],
+   "extras": [
+    {
+     "name": "Overnight Charges",
+     "kind": "objective",
+     "when": "Early on: talk to Linda at the motel desk.",
+     "after": "What's in the Bag?",
+     "id": "missions-overnight-charges",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-42dc1e",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "New Look",
+     "kind": "objective",
+     "when": "Get a new hairstyle at the Port Gellhorn salon.",
+     "after": "What's in the Bag?",
+     "id": "missions-new-look",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-42dc1e",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "How Do I Look?",
+     "kind": "objective",
+     "when": "Buy clothes at Bargain World.",
+     "after": "What's in the Bag?",
+     "id": "missions-how-do-i-look",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-42dc1e",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Behind on Payments",
+     "kind": "objective",
+     "when": "Pay what you owe for the room.",
+     "after": "What's in the Bag?",
+     "id": "missions-behind-on-payments",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-42dc1e",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Prepare for Vice City",
+     "kind": "objective",
+     "when": "Save $15,000. Needed before Checking Out.",
+     "after": "Coffee Break",
+     "id": null,
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-42dc1e",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Pick Up a Gun",
+     "kind": "optional",
+     "when": "Offered after Girls' Trip.",
+     "after": "Girls' Trip",
+     "id": "missions-pick-up-a-gun",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-2476bf"
+     ]
+    },
+    {
+     "name": "Hit Avery Pawn",
+     "kind": "optional",
+     "when": "Robbery job, opens after Coffee Break.",
+     "after": "Coffee Break",
+     "id": "missions-hit-avery-pawn",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-2476bf"
+     ]
+    },
+    {
+     "name": "Hit Kingpin Bowling",
+     "kind": "optional",
+     "when": "Robbery job, opens after Coffee Break.",
+     "after": "Coffee Break",
+     "id": "missions-hit-kingpin-bowling",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-2476bf"
+     ]
+    },
+    {
+     "name": "Impounded Vehicle",
+     "kind": "optional",
+     "when": "Opens after Coffee Break.",
+     "after": "Coffee Break",
+     "id": "missions-impounded-vehicle",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-2476bf"
+     ]
+    }
+   ],
+   "src": [
+    "pcgamer-19dc04",
+    "thegamercom-2c6619",
+    "keengamer-8c2758",
+    "gtabase-5c13fd",
+    "esportsgg-0541bb",
+    "beebom-2c578b",
+    "finalboss-2476bf",
+    "finalboss-42dc1e",
+    "vgc-f2b009"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Tits Ass Drug Money",
+   "hub": "Vice City, from the pair's apartment in Bayside",
+   "who": "Jason and Lucia, switching. Some missions are locked to one of them.",
+   "summary": "Settled in a Bayside apartment, the pair take work across Vice City from contacts like Dre'Quan, Boobie, Raul, Randy and Yago, while Lucia sends money to her mother. The jobs build up to a bank robbery planned with Raul, which closes the chapter.",
+   "missions": [
+    "missions-welcome-to-vice-city",
+    "missions-dealer-s-choice",
+    "missions-meet-the-heders",
+    "missions-dubious-provenance",
+    "missions-mami-knows-best",
+    "missions-south-leonida-real-estate",
+    "missions-tyrone",
+    "missions-here-kitty-kitty",
+    "missions-car-service",
+    "missions-top-billing",
+    "missions-boobie-time",
+    "missions-first-impressions",
+    "missions-caught-slipping",
+    "missions-crosstown-traffic",
+    "missions-credit-check",
+    "missions-steal-the-zorruso-for-randy",
+    "missions-sinfrontera-national-bank",
+    "missions-security-expert",
+    "missions-ride-or-die",
+    "missions-company-property",
+    "missions-the-missing-link",
+    "missions-safe-word",
+    "missions-cooties",
+    "missions-bricked-up",
+    "missions-hidden-charges",
+    "missions-the-cartel-heist"
+   ],
+   "final": "missions-the-cartel-heist",
+   "leads": "Finishing The Cartel Heist starts Chapter 4 with Ocean Beach.",
+   "pnr": "Guides don't mark a point of no return here. finalboss says to finish the other jobs, including Yago's race, before Raul's last call, and to save before the heist.",
+   "missable": "Race Against Yago is time-limited and can be missed if you keep pushing the story (KeenGamer).",
+   "disagree": [
+    "GTABase's order differs a lot: Meet the Heders third, Tyrone after Mami Knows Best, South Leonida Real Estate near the end, and Hidden Charges before Bricked Up.",
+    "Spellings differ: Car Service or Car Services, Zorruso or Zorrusso, South Leonida Real Estate or South Leonida Estate. Steal the Zorruso for Randy is also listed as Clonin' Keys, Makin' Gs."
+   ],
+   "extras": [
+    {
+     "name": "Encrypted Hard Drive",
+     "kind": "objective",
+     "when": "Cal's visit to the Bayside apartment, after Dealer's Choice.",
+     "after": "Dealer's Choice",
+     "id": "missions-encrypted-hard-drive",
+     "src": [
+      "finalboss-1ad679",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Heist Planning",
+     "kind": "story",
+     "when": "The briefing after Security Expert, before the bank job.",
+     "after": "Security Expert",
+     "id": "missions-heist-planning",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-1ad679",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Get Your Wheels",
+     "kind": "optional",
+     "when": "A vehicle job you can skip.",
+     "after": null,
+     "id": "missions-get-your-wheels",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-1ad679"
+     ]
+    }
+   ],
+   "src": [
+    "pcgamer-19dc04",
+    "thegamercom-2c6619",
+    "keengamer-8c2758",
+    "gtabase-5c13fd",
+    "esportsgg-0541bb",
+    "beebom-2c578b",
+    "finalboss-2476bf",
+    "finalboss-1ad679"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Vice City, Baby",
+   "hub": "Ocean Beach, Vice City, with the airport (VCIA) as the big target",
+   "who": "Jason and Lucia, switching often. Many prep jobs are played as just one of them (shown on each mission below).",
+   "summary": "Working out of Ocean Beach, the pair deal with Valentina, the lawyer Abe and Nate while they get ready for a huge robbery at Vice City's airport. Prep jobs are split between Jason and Lucia and lead to VCIA Takedown; the chapter then wraps up the fallout and sets up a meeting with Giorgio.",
+   "missions": [
+    "missions-ocean-beach",
+    "missions-another-life",
+    "missions-company-cars",
+    "missions-lawyer-up",
+    "missions-party-hard",
+    "missions-heavy-lifting",
+    "missions-photo-shoot",
+    "missions-making-gainz",
+    "missions-watch-it",
+    "missions-cash-injections",
+    "missions-amateur-hour",
+    "missions-dirty-work",
+    "missions-too-much-baggage",
+    "missions-adventures-in-babysitting",
+    "missions-fresh-evidence",
+    "missions-power-play",
+    "missions-child-s-play",
+    "missions-headliners",
+    "missions-close-surveillance",
+    "missions-delivery-method",
+    "missions-team-building",
+    "missions-fully-catered",
+    "missions-vcia-takedown",
+    "missions-sunset",
+    "missions-starting-from-zero"
+   ],
+   "final": "missions-starting-from-zero",
+   "leads": "Finishing Starting From Zero starts Chapter 5 with Bird in the Hand.",
+   "pnr": "GTABase calls Sunset the point of no return; the other guides don't name one. Finish the prep jobs before VCIA Takedown and save before it.",
+   "missable": "This Is a Free Call From… is time-limited (KeenGamer), and Bad Driver! has to be done before Power Play (finalboss).",
+   "disagree": [
+    "GTABase and beebom put Too Much Baggage before Watch It.",
+    "VGC's spoiler-free list hides the name of mission 23 (VCIA Takedown elsewhere), and PC Gamer hides mission 25 (Starting From Zero elsewhere)."
+   ],
+   "extras": [
+    {
+     "name": "Pool Day",
+     "kind": "unclear",
+     "when": "After Another Life. GTABase calls it optional and missable; finalboss and beebom list it as part of the story.",
+     "after": "Another Life",
+     "id": "missions-pool-day",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-5ee551",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Blood Sweat and Gear",
+     "kind": "story",
+     "when": "Lucia, after Making Gainz: gym prep for the airport job.",
+     "after": "Making Gainz",
+     "id": "missions-blood-sweat-and-gear",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-5ee551",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Pay Abe's Fee",
+     "kind": "objective",
+     "when": "Abe's $150,000 fee, needed later for Protective Custody.",
+     "after": "Lawyer Up",
+     "id": null,
+     "src": [
+      "finalboss-2476bf",
+      "finalboss-2d13b3",
+      "beebom-2c578b",
+      "metaforge-eb8b83"
+     ]
+    },
+    {
+     "name": "Tie Up Loose Ends",
+     "kind": "objective",
+     "when": "A step after the airport job.",
+     "after": "VCIA Takedown",
+     "id": null,
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-5ee551",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "It's a Date!",
+     "kind": "optional",
+     "when": "A date for Jason and Lucia together.",
+     "after": null,
+     "id": "missions-it-s-a-date",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-5ee551",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Bad Driver! (Find Felipe)",
+     "kind": "optional",
+     "when": "After Party Hard. Timed: do it before Power Play.",
+     "after": "Party Hard",
+     "id": "missions-bad-driver-find-felipe",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-5ee551"
+     ]
+    }
+   ],
+   "src": [
+    "pcgamer-19dc04",
+    "thegamercom-2c6619",
+    "keengamer-8c2758",
+    "gtabase-5c13fd",
+    "esportsgg-0541bb",
+    "beebom-2c578b",
+    "finalboss-2476bf",
+    "finalboss-5ee551"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Top of the World, Ma",
+   "hub": "Vice City and Grassrivers, from Giorgio's penthouse to the final bridge",
+   "who": "Jason and Lucia together.",
+   "summary": "Following Giorgio's plan, the pair go after a seized shipment in Operation Savage Glory and have to settle things with Abe. Choices at the end of Protective Custody and in The End of the Road decide which ending you get, and free roam opens again afterwards.",
+   "missions": [
+    "missions-bird-in-the-hand",
+    "missions-taking-liberties",
+    "missions-vc-baby",
+    "missions-doggie-bag",
+    "missions-operation-savage-glory",
+    "missions-protective-custody",
+    "missions-the-end-of-the-road"
+   ],
+   "final": "missions-the-end-of-the-road",
+   "leads": "The End of the Road is the last story mission. After it the ending plays and free roam reopens. See the Endings guide for what decides your ending.",
+   "pnr": "Guides disagree on the point of no return: GTABase says Unfinished Business, finalboss says save before the meeting with Abe, and VGC says save before The End of the Road. Keep a separate save from before Protective Custody so you can try other endings.",
+   "missable": null,
+   "disagree": [
+    "GTABase, MetaForge, beebom and finalboss's chapter page have Doggie Bag before VC Baby; PC Gamer, TheGamer, KeenGamer, esports.gg and VGC have VC Baby first.",
+    "TheGamer calls the last mission Finale; PC Gamer hides its name; the others call it The End of the Road."
+   ],
+   "extras": [
+    {
+     "name": "Honest Abe",
+     "kind": "story",
+     "when": "After Operation Savage Glory: dealing with Abe.",
+     "after": "Operation Savage Glory",
+     "id": "missions-honest-abe",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-2d13b3",
+      "metaforge-eb8b83",
+      "beebom-2c578b"
+     ]
+    },
+    {
+     "name": "Unfinished Business",
+     "kind": "story",
+     "when": "After Honest Abe, before Protective Custody. GTABase calls it the point of no return.",
+     "after": "Operation Savage Glory",
+     "id": "missions-unfinished-business",
+     "src": [
+      "gtabase-5c13fd",
+      "finalboss-2d13b3",
+      "metaforge-eb8b83",
+      "beebom-2c578b"
+     ]
+    }
+   ],
+   "src": [
+    "pcgamer-19dc04",
+    "thegamercom-2c6619",
+    "keengamer-8c2758",
+    "gtabase-5c13fd",
+    "esportsgg-0541bb",
+    "beebom-2c578b",
+    "finalboss-2476bf",
+    "finalboss-2d13b3",
+    "vgc-241d64",
+    "metaforge-eb8b83"
+   ]
+  }
+ ],
+ "sources": {
+  "pcgamer-19dc04": {
+   "title": "PC Gamer: games grand theft auto  mission list",
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"
+  },
+  "thegamercom-2c6619": {
+   "title": "thegamer.com: grand theft auto all story missions list guide",
+   "url": "https://www.thegamer.com/grand-theft-auto-all-story-missions-list-guide/"
+  },
+  "keengamer-8c2758": {
+   "title": "KeenGamer: articles guides  walkthrough all chapters and story missions in order",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/"
+  },
+  "gtabase-5c13fd": {
+   "title": "GTABase: missions",
+   "url": "https://gtabase.com/gta-6/missions"
+  },
+  "esportsgg-0541bb": {
+   "title": "esports.gg: guides grand theft auto 6  missions all main story missions and chapte",
+   "url": "https://esports.gg/guides/grand-theft-auto-6/gta-6-missions-all-main-story-missions-and-chapters/"
+  },
+  "beebom-2c578b": {
+   "title": "Beebom: missions list walkthrough",
+   "url": "https://beebom.com/gta-6-missions-list-walkthrough/"
+  },
+  "finalboss-2476bf": {
+   "title": "finalboss: walkthrough",
+   "url": "https://finalboss.io/gta-6-walkthrough"
+  },
+  "finalboss-d7fc79": {
+   "title": "finalboss: chapter 1 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-1-walkthrough"
+  },
+  "finalboss-42dc1e": {
+   "title": "finalboss: chapter 2 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-2-walkthrough"
+  },
+  "vgc-f2b009": {
+   "title": "VGC: guide  checking out walkthrough",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-checking-out-walkthrough/"
+  },
+  "finalboss-1ad679": {
+   "title": "finalboss: chapter 3 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-3-walkthrough"
+  },
+  "finalboss-5ee551": {
+   "title": "finalboss: chapter 4 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-4-walkthrough"
+  },
+  "finalboss-2d13b3": {
+   "title": "finalboss: chapter 5 walkthrough",
+   "url": "https://finalboss.io/gta-6-chapter-5-walkthrough"
+  },
+  "metaforge-eb8b83": {
+   "title": "MetaForge: chapter 5 missables endings",
+   "url": "https://metaforge.app/gta-6/gta-6-chapter-5-missables-endings"
+  },
+  "vgc-241d64": {
+   "title": "VGC: guide  chapter 5 mission list",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-5-mission-list/"
+  }
+ }
+}

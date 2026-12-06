@@ -140,7 +140,7 @@ GAMES["gta6"] = {
      O("No Surrender (R2/RT)", "Police shoot them both."),
    ],
    "disagree": "BoostBase says what happens if you Swim For It while armed isn't confirmed. GTA6Walk counts five endings; the guides on our Endings tab count eight.",
-   "pin": "missions-finale-the-end-of-the-road", "src": ["gamerant-gta6", "boostbase-gta6", "gta6walk"]},
+   "pin": "missions-the-end-of-the-road", "src": ["gamerant-gta6", "boostbase-gta6", "gta6walk"]},
  ],
  "none": "Not listed yet: a TechWiser summary mentions a Kyle choice in Buddy? and an Eddie Acosta rooftop kill, but we couldn't read that part of the page, so they're left off until another guide confirms them.",
 }

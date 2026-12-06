@@ -14,6 +14,7 @@ A fan-made interactive map and guide for GTA 6 (Leonida). Static site, no backen
 - **Mark as found** checklist saved in your browser, with "hide found" on the map
 - **List pages** for missions, side quests, vehicles, weapons, collectibles, heists, secrets
 - **Guides**: all endings and how to get the best or worst one, every choice that matters, the criminal profile system, quiet robberies and heists, and the best way to play each story mission
+- **Story chapters** (`#story`): all five GTA 6 chapters, what each covers, where it's set, who you play, all 91 main missions in order with map buttons, and the last mission of each chapter highlighted as the one that starts the next chapter. Points of no return, missables, extra entries some guides number, and where guides disagree are listed per chapter. Chapter and mission summaries are hidden until you tick the spoiler switch.
 - **Kill or spare**: every life-or-death choice in GTA 6, GTA IV and The Lost and Damned, GTA V, Red Dead Redemption, Red Dead Redemption 2 and Red Dead Online, with what each option leads to right away and later, where guides disagree, and a button that opens the mission pin (Guides > Kill or spare on each game)
 
 > Unofficial. Not affiliated with Rockstar Games or Take-Two. GTA 6 released on November 19, 2026, and the community is still documenting it. Descriptions are written in our own words and every entry credits its source.
@@ -69,6 +70,10 @@ gta6-map/
 │   └── validate.py         # checks every data file (run by CI)
 └── .github/workflows/pages.yml   # validates data and deploys to GitHub Pages on push to main
 ```
+
+## Story chapters guide
+
+Data lives in `data/chapters.json`, built by `python3 tools/build.py` from `tools/content_missions.py` (the 91 main missions in order) and `tools/content_chapters.py` (chapter summaries, last missions, points of no return, extra entries, other names). Each main mission in `data/missions.json` has `chn` (number in its chapter), `seq` (sort order) and `kind`; the last mission of each chapter has `final` and `leads`. `js/story.js` and `css/story.css` draw the page. Research notes: `research/new/chapters.json`.
 
 ## Kill or spare guide
 

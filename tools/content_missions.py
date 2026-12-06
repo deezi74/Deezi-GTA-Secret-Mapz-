@@ -1,4 +1,5 @@
-# Story missions. Order and names from PC Gamer and TheGamer mission lists (Nov 2026).
+# Story missions. Order and names from PC Gamer and TheGamer mission lists (Nov 2026), checked Dec 6 against
+# KeenGamer, GTABase, finalboss, esports.gg, beebom and VGC (research/new/chapters.json).
 # area = where the mission starts or mostly happens. Most areas are estimated from the chapter's hub
 # and the mission summary; only a few are stated by sources (flag 'S').
 CHAPTERS = {1:"Just Like Paradise",2:"Paradise Lost",3:"Tits Ass Drug Money",4:"Vice City, Baby",5:"Top of the World, Ma"}
@@ -21,7 +22,7 @@ M = [
 (1,"Clear Skies","Jason","Southwind",0,"social","Jason and Donnie pay some bikers a visit."),
 (1,"Day Release","both","Key Lento",0,"social","Mattia, Jason and Lucia have a night out."),
 (1,"Swamped","Jason","Kingfishers base",0,"stealth","Jason, Brian and Lorrie meet the Kingfishers in the swamp."),
-(1,"Chapter 1 mission 18 (name kept spoiler-free by sources)","","Key Lento",0,"story","Name hidden by the guide sites to avoid spoilers."),
+(1,"Don Gone","Jason","Key Lento",0,"story","Jason heads to Donnie's trailer in Key Lento (PC Gamer hid this name to avoid spoilers)."),
 (1,"Recalibration","both","Key Lento",0,"social","Jason and Lucia spend time with Cal."),
 (1,"Tourist Trap","both","Key Lento",0,"collect","Jason and Lucia do a pick-up job."),
 (1,"Home Sweet Home","Lucia","Jason's house",0,"story","Lucia returns."),
@@ -45,7 +46,7 @@ M = [
 (3,"South Leonida Real Estate","Lucia","Hamlet",0,"combat","Lucia runs into the M7 gang."),
 (3,"Tyrone","Jason","La Perle",0,"social","Jason looks into a dealer named Tyrone."),
 (3,"Here, Kitty Kitty","Jason","La Perle",0,"stealth","Jason searches for Charles (unlocks the kitty litter lab strand)."),
-(3,"Car Services","Lucia","Balsero",0,"theft","Lucia pulls off another car theft."),
+(3,"Car Service","Lucia","Balsero",0,"theft","Lucia pulls off another car theft."),
 (3,"Top Billing","both","Downtown",0,"social","Jason, Lucia and Dre'Quan go to a concert."),
 (3,"Boobie Time","Jason","Downtown",0,"drive","Jason drives Boobie around."),
 (3,"First Impressions","both","Little Cuba",0,"social","Jason and Lucia are introduced to Raul."),
@@ -87,14 +88,14 @@ M = [
 (4,"Fully Catered","both","VCIA",0,"theft","The pair steal a vehicle for the airport job."),
 (4,"VCIA Takedown","both","VCIA",1,"heist","The airport heist (Francisco's LMG 6 pickup is here)."),
 (4,"Sunset","both","Vice Beach",0,"story","The pair look for answers."),
-(4,"Starting from Zero","both","Downtown",0,"story","Chapter 4 finale (name from TheGamer)."),
+(4,"Starting From Zero","both","Downtown",0,"story","The last mission of Chapter 4."),
 (5,"Bird in the Hand","both","Port Vice City",0,"theft","The pair boost a vehicle."),
 (5,"Taking Liberties","both","Downtown",0,"story","A new plan comes together."),
 (5,"VC Baby","both","Downtown",0,"story","Someone asks for help."),
 (5,"Doggie Bag","both","Port Vice City",0,"stealth","The pair search for contraband."),
 (5,"Operation Savage Glory","both","Grassrivers",0,"combat","A shipment is recovered."),
 (5,"Protective Custody","both","Downtown",0,"choice","The couple work together. Ends with the Shoot or Take Deal choice that sets the ending route."),
-(5,"Finale (The End of the Road)","both","Bocamar Bridge",0,"choice","The finale. The bridge roadblock choice decides most endings."),
+(5,"The End of the Road","both","Bocamar Bridge",0,"choice","The finale. The bridge roadblock choice decides most endings."),
 ]
 # Specific choice / outcome notes per mission (from GTABase and MetaForge ending guides, Nov 24 2026)
 CHOICES = {
@@ -106,7 +107,7 @@ CHOICES = {
 "Safe Word":"Choice: say no to the director. Saying yes hurts things with Lucia.",
 "Lawyer Up":"Abe's $150,000 fee must be paid later to unlock Protective Custody (MetaForge).",
 "Protective Custody":"Make a manual save first: missions can't be replayed. At the start the couple can break up if the relationship is bad. At the end, press Shoot (R2/RT) right away for the bridge route, or wait about a minute for Take Deal (X/A), which leads to the tower and Mendez's Deal.",
-"Finale (The End of the Road)":"At the roadblock choose Swim for It (Triangle/Y) or No Surrender (R2/RT). After Swim for It, listen for Jason saying not to draw a weapon (he's unarmed), then press Exit when it appears. Letting the prompt run out leads to the armed escape death.",
+"The End of the Road":"At the roadblock choose Swim for It (Triangle/Y) or No Surrender (R2/RT). After Swim for It, listen for Jason saying not to draw a weapon (he's unarmed), then press Exit when it appears. Letting the prompt run out leads to the armed escape death.",
 }
 APPROACH = {
 "story":"Mostly cutscenes and driving. Nothing to lose here; use it to check your profile and savings before the next job.",

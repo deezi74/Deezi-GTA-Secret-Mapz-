@@ -6,7 +6,7 @@ const store={get(k,d){try{const v=localStorage.getItem('la:'+k);return v==null?d
 const S={items:[],byId:{},cats:[],catById:{},enabled:new Set(),found:new Set(store.get('found',[])),hideFound:store.get('hideFound',false),
   exactOnly:store.get('exactOnly',false),labels:store.get('labels',true),mode:'2d',m2:null,m3:null,sel:null};
 const LIST_VIEWS=['missions','side','vehicles','weapons','collectibles','robberies','secrets','places','activities','landmarks'];
-const GUIDE_VIEWS=['endings','choices','killspare','profile','stealth','approach'];
+const GUIDE_VIEWS=['story','endings','choices','killspare','profile','stealth','approach'];
 const LM_SUBS={shops:'Shops',nightlife:'Bars and clubs',transport:'Transport and fuel',hotels:'Hotels',public:'Public buildings',leisure:'Leisure and sport',landmark:'Famous landmarks',nature:'Parks and nature',industry:'Industry and docks',homes:'Homes and estates',other:'Other buildings'};
 const PREC={spot:['exact','Exact spot'],area:['area','Approximate area'],estimate:['area','Estimated area']};
 async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
@@ -116,12 +116,12 @@ async function setMode(m){
 function goMap(id){if(location.hash&&location.hash!=='#map')location.hash='map';setTimeout(()=>{const it=S.byId[id];if(!isVisible(it)){S.enabled.add(it.cat+':'+it.sub);if(S.exactOnly&&it.prec!=='spot'){S.exactOnly=false;$('#sw-exact').checked=false}applyFilters()}
   (S.mode==='2d'?S.m2:S.m3).focus(it,it.prec==='spot'?6:4);openDetail(id)},60)}
 // ---------- detail sheet
-const FIELDS=[["chapter","Chapter"],["who","Played as"],["questline","Strand"],["part","Part"],["set","Set"],["cardSet","Card set"],["base","Base weapon"],["landmark","Place"],["spot","Spot"],["alt","Other sources say"],["model","Model"],["how","How to get"],["unlock","Unlock"],["reward","Reward"],["value","Value"],["gang","Gang"],["loot","Key loot"],["missable","Missable"],["sfNote","Completion"],["realWorld","Real-world inspiration"]];
+const FIELDS=[["chapter","Chapter"],["leads","Ends the chapter"],["pnr","Point of no return"],["aka","Also called"],["who","Played as"],["questline","Strand"],["part","Part"],["set","Set"],["cardSet","Card set"],["base","Base weapon"],["landmark","Place"],["spot","Spot"],["alt","Other sources say"],["model","Model"],["how","How to get"],["unlock","Unlock"],["reward","Reward"],["value","Value"],["gang","Gang"],["loot","Key loot"],["missable","Missable"],["sfNote","Completion"],["realWorld","Real-world inspiration"]];
 function openDetail(id){
   const it=S.byId[id];if(!it)return;S.sel=id;const c=S.catById[it.cat];const sub=c.subs.find(s=>s.id===it.sub);
   const d=$('#detail');d.hidden=false;d.style.setProperty('--c',c.color);
   const found=S.found.has(id);const [pc,pl]=PREC[it.prec]||PREC.area;
-  const flags=(it.flags||[]).map(f=>`<span class="tag">${esc({enterable:'Enterable',demolished:'Demolished in the game',unconfirmed:'Name unconfirmed'}[f]||f)}</span>`).join('');
+  const flags=(it.final?'<span class="tag fin">Last mission of the chapter</span>':'')+(it.cat==='missions'&&it.kind&&it.kind!=='main'?`<span class="tag">${esc({story:'Story step',objective:'Objective',optional:'Optional',unclear:'Disputed'}[it.kind])}</span>`:'')+(it.flags||[]).map(f=>`<span class="tag">${esc({enterable:'Enterable',demolished:'Demolished in the game',unconfirmed:'Name unconfirmed'}[f]||f)}</span>`).join('');
   const precNote=it.cat==='landmarks'?'Position from the GTADB community map.':it.prec==='spot'?'Pinned on the named spot '+esc(it.anchor||it.area)+' from the GTADB community map.':
     it.areaUnknown?'Sources don\'t name an area yet, so this marker is a placeholder.':'Approximate. Guides only name '+esc(it.area)+(it.areaNote?' ('+esc(it.areaNote.toLowerCase())+')':'')+(it.snap?', so the pin sits on a nearby building there to make it easy to find. It is not the confirmed spot.':'. The exact spot in the game may differ.');
   d.innerHTML=`<header style="--c:${c.color}"><span class="ic">${ico(c.glyph,20)}</span><div><h3 id="dt">${esc(it.name)}</h3><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div>
@@ -165,7 +165,7 @@ function near3d(x,y,d){if(S.mode!=='3d')return;nearCheck(d<1300?window.Closeup.n
 function route(){
   let v=location.hash.slice(1)||'map';if(v==='guides')v='endings';
   if(!['map',...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
-  S.view=v;if(v!=='map')hidePeek();const top=GUIDE_VIEWS.includes(v)?'guides':v;
+  S.view=v;if(v!=='map')hidePeek();const top=v==='story'?'story':GUIDE_VIEWS.includes(v)?'guides':v;
   $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#v-map').hidden=v!=='map';$('#v-page').hidden=v==='map';$('#chips').hidden=v!=='map';
   root.classList.remove('menu-open');
@@ -183,7 +183,7 @@ const COLS={
  activities:[["name","Activity"],["area","Area"],["desc","About"],["reward","Reward"]],
  landmarks:[["name","Place"],["sub","Type"],["district","District"],["city","City"],["realWorld","Real-world inspiration"]],
 };
-const LEDE={missions:"All 91 story missions in order across five chapters, with where each one starts, who you play, and our best-approach tips.",
+const LEDE={missions:"All 91 story missions in order across five chapters, with where each one starts, who you play, and our best-approach tips. Rows marked Last mission end their chapter. Rows with no number are story steps, objectives or optional jobs that only some guides list.",
  side:"Strangers & Freaks and the other side strands, with where they start and how they unlock.",
  vehicles:"Standout cars, bikes, boats and aircraft parked in fixed spots, with conditions and sell values guides have reported.",
  weapons:"Unique weapon variants and where to get them, plus the gun stores and the full base weapon list.",
@@ -195,10 +195,11 @@ const subLabel=(it)=>{const s=S.catById[it.cat].subs.find(x=>x.id===it.sub);retu
 function renderView(){
   const v=S.view,el=$('#v-page');if(!v||v==='map')return;
   if(GUIDE_VIEWS.includes(v))return renderGuide(v,el);
-  const c=S.catById[v],cols=COLS[v];const all=S.items.filter(i=>i.cat===v);
+  const c=S.catById[v],cols=COLS[v];const all=S.items.filter(i=>i.cat===v);if(v==='missions')all.sort((a,b)=>(a.seq??0)-(b.seq??0));
   const fq=(S.listQ&&S.listQ[v])||'',fs=(S.listS&&S.listS[v])||'';
   let extra='';
   if(v==='collectibles')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Sets and what 100% needs</h2><div class="tablewrap"><table><thead><tr><th>Set</th><th>Total</th><th>On the map</th><th>For 100%</th><th>Where to look</th></tr></thead><tbody>${S.idx.collectibleSets.filter(s=>s.count||s.reward).map(s=>`<tr style="cursor:default"><td><b>${esc(s.name)}</b><div class="sub-t">${esc(s.what||'')}</div></td><td class="mono">${s.count??'?'}</td><td class="mono">${s.pinned==null?'':s.pinned}${s.unlocated?`<div class="sub-t">${s.unlocated} not located yet</div>`:''}</td><td>${esc(s.reward||'')}</td><td>${esc(s.howToFind||'')}</td></tr>`).join('')}</tbody></table></div><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Pinned spots</h2>`;
+  if(v==='missions')extra=`<p style="margin:-6px 0 16px"><a class="btn primary" href="#story">Story chapters: what each chapter covers and the mission that ends it</a></p>`;
   if(v==='weapons')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Base weapons</h2><div class="stats">${Object.entries(S.idx.baseWeapons).map(([k,a])=>`<div class="stat" style="max-width:340px"><span>${esc(k)}</span><div style="font-size:13px">${a.map(esc).join(', ')}</div></div>`).join('')}</div><p class="disclaimer">* sold only at Expanded Ammu-Nation stores.</p><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Unique weapons and stores</h2>`;
   el.innerHTML=`<div class="page"><h1>${esc(c.label)}</h1><p class="lede">${LEDE[v]}</p>
    <div class="stats">${c.subs.filter(s=>s.count).map(s=>`<div class="stat"><b>${s.count}</b><span>${esc(s.label)}</span></div>`).join('')}</div>${extra}
@@ -208,15 +209,16 @@ function renderView(){
   const draw=()=>{const q=$('#lq').value.toLowerCase(),s=$('#ls').value;(S.listQ=S.listQ||{})[v]=q;(S.listS=S.listS||{})[v]=s;
     const rows=all.filter(i=>(!s||i.sub===s)&&(!q||(i.name+' '+i.area+' '+(i.questline||'')+' '+(i.set||'')).toLowerCase().includes(q)));
     $('#lc').textContent=rows.length+' shown'+(rows.length>600?' (first 600 listed, filter to narrow)':'');
-    $('#lb').innerHTML=rows.slice(0,600).map(i=>`<tr data-id="${i.id}" tabindex="0">${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>`:esc(i[k]??'')}</td>`).join('')}<td>${S.found.has(i.id)?'✓':''}</td></tr>`).join('')};
+    $('#lb').innerHTML=rows.slice(0,600).map(i=>`<tr data-id="${i.id}" tabindex="0"${i.final?' class="fin"':''}>${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>${i.final?'<span class="fin-badge">Last mission</span>':''}${i.cat==='missions'&&i.kind&&i.kind!=='main'?`<span class="x-badge">${esc({story:'Story step',objective:'Objective',optional:'Optional',unclear:'Disputed'}[i.kind])}</span>`:''}`:esc(i[k]??'')}</td>`).join('')}<td>${S.found.has(i.id)?'✓':''}</td></tr>`).join('')};
   draw();$('#lq').oninput=draw;$('#ls').onchange=draw;
   $('#lb').onclick=e=>{const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)};
   $('#lb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
 }
 function renderGuide(v,el){
-  const tabs=`<nav class="tabs" aria-label="Guides">${[["endings","Endings"],["choices","Choices"],["killspare","Kill or spare"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  const tabs=`<nav class="tabs" aria-label="Guides">${[["story","Story chapters"],["endings","Endings"],["choices","Choices"],["killspare","Kill or spare"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  if(v==='story')return window.Story.render(el,{tabs,byId:S.byId,found:S.found,open:openDetail,goMap});
   if(v==='killspare')return window.KillSpare.render(el,{game:'gta6',tabs,sub:'',byId:S.byId,goMap});
-  if(v==='approach'){const ms=S.items.filter(i=>i.cat==='missions').sort((a,b)=>a.order-b.order);let ch='';
+  if(v==='approach'){const ms=S.items.filter(i=>i.cat==='missions'&&i.order!=null).sort((a,b)=>a.order-b.order);let ch='';
     el.innerHTML=`<div class="page guide">${tabs}<h1>Best way to play each mission</h1><p class="lede">Our tips for each story mission, written for a Professional profile and the best ending. Choice notes come from the ending guides. Step-by-step walkthroughs for every mission aren't published yet, so the tips go by mission type.</p>
      ${ms.map(m=>{const h=m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card"><h3>${m.order}. ${esc(m.name)}</h3><div class="meta">${esc(m.who||'')} · ${esc(m.area)} · ${esc(m.type)} mission</div><p style="margin:0">${esc(m.desc)}</p><p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}</div>`;return}
   const g=S.guides.find(x=>x.id===v);

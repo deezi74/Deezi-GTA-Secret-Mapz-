@@ -102,28 +102,46 @@ def add(cat, sub, name, area, desc="", **kw):
     place(it, area, kw.pop("fallback",None) if "fallback" in kw else None)
     it.pop("fallback",None)
     items[iid] = it; return it
-# ---- story missions
+# ---- story missions (content_missions.M = the 91 main missions; content_chapters = chapter info and extra entries)
+import content_chapters as CC
 order = 0
 MS = newset("Missions: start")
+CHMAIN = {}
+for ch,name,who,area,stated,typ,summ in CM.M: CHMAIN.setdefault(ch, []).append(name)
+SEQ = {}
 for ch,name,who,area,stated,typ,summ in CM.M:
     order += 1
     o = find_new(MS, name)
+    for al in CC.ALIASES.get(name, []):
+        x = find_new(MS, al)
+        if x: USED.add(id(x)); o = o or x
     if o: USED.add(id(o))
     sp = o and o.get("spot")
+    final = CHMAIN[ch][-1] == name
+    SEQ[name] = order * 10
     add("missions", f"ch{ch}", name, (o.get("area") if o and o.get("area") else area), summ, chapter=f"Chapter {ch}: {CM.CHAPTERS[ch]}", order=order,
+        chn=CHMAIN[ch].index(name)+1, seq=order*10, kind="main", aka=", ".join(a for a in CC.ALIASES.get(name, []) if "/" not in a) or None,
+        final=True if final else None, leads=CC.CH[ch]["leads"] if final else None, pnr=CC.PNR.get(name),
         who=who, type=typ, approach=CM.APPROACH[typ], choices=CM.CHOICES.get(name), spot=sp, landmark=(o or {}).get("landmark"),
         alt=(o or {}).get("alt"),
         areaNote=("Start spot described by guides" if sp else ("Area named by sources" if stated else "Start area estimated from the chapter and summary")),
         src=["pcg-missions","thegamer-missions"]+(N.src_ids(o["src"]) if o else []))
+EXK = {e[1]: e for e in CC.EXTRAS}
 for o in MS:
     if id(o) in USED: continue
     m = re.search(r"Chapter (\d)", o.get("chapter") or "")
     ch = int(m.group(1)) if m else None
     if not ch or ch not in CM.CHAPTERS: continue
-    order += 1
-    add("missions", f"ch{ch}", o["name"], o.get("area") or "", "Story-list job or extra mission step. " + (o.get("chapter") or ""),
-        chapter=f"Chapter {ch}: {CM.CHAPTERS[ch]}", order=order, type="Story job", spot=o.get("spot"), landmark=o.get("landmark"), alt=o.get("alt"),
-        areaNote="Start spot described by guides", src=N.src_ids(o["src"]))
+    e = EXK.get(o["name"])
+    if not e: print("WARNING: extra story entry not in content_chapters.EXTRAS:", o["name"]); continue
+    kind, when = e[2], e[3]
+    aft = CC.AFTER.get(o["name"])
+    sq = (SEQ[aft] + 1 + sum(1 for x in items.values() if x.get("after")==aft)) if aft else SEQ[CHMAIN[ch][-1]] - 5
+    add("missions", f"ch{ch}", o["name"], o.get("area") or "", CC.KIND_LABEL[kind] + ". " + when,
+        chapter=f"Chapter {ch}: {CM.CHAPTERS[ch]}", seq=sq, kind=kind, after=aft, pnr=CC.PNR.get(o["name"]),
+        type={"story":"story step","objective":"objective","optional":"optional job","unclear":"story or optional"}[kind],
+        spot=o.get("spot"), landmark=o.get("landmark"), alt=o.get("alt"),
+        areaNote="Start spot described by guides", src=N.src_ids(e[4]) + [x for x in N.src_ids(o["src"]) if x not in N.src_ids(e[4])])
 # ---- side missions
 PP = newset("People: strangers")
 for q,part,name,area,unlock,summ,reward,sf in CS.S:
@@ -383,3 +401,24 @@ print(json.dumps(counts), "total", len(items))
 print("unplaced areas:", sorted(set(unplaced)))
 import content_guides as CG
 json.dump(CG.GUIDES, open(os.path.join(DATA,"guides.json"),"w"), ensure_ascii=False, indent=1)
+# ---- story chapters guide
+byname = {i["name"]: i for i in items.values() if i["cat"]=="missions"}
+CHOUT = []
+for n in sorted(CC.CH):
+    c = CC.CH[n]
+    ms = [byname[nm]["id"] for nm in CHMAIN[n]]
+    ex = []
+    for e in CC.EXTRAS:
+        if e[0] != n: continue
+        it = byname.get(e[1])
+        ex.append({"name": e[1], "kind": e[2], "when": e[3], "after": CC.AFTER.get(e[1]), "id": it["id"] if it else None,
+                   "src": N.src_ids(e[4])})
+    CHOUT.append({"n": n, "title": CM.CHAPTERS[n], "hub": c["hub"], "who": c["who"], "summary": c["summary"], "missions": ms,
+                  "final": byname[c["last"]]["id"], "leads": c["leads"], "pnr": c["pnr"], "missable": c.get("missable"),
+                  "disagree": CC.DISAGREE.get(n, []), "extras": ex, "src": N.src_ids(c["src"])})
+    assert c["last"] == CHMAIN[n][-1], (n, c["last"])
+SRC.update(N.SOURCES)
+json.dump({"updated": "2026-12-06", "intro": CC.INTRO, "countNote": CC.COUNT_NOTE, "kinds": CC.KIND_LABEL, "chapters": CHOUT,
+           "sources": {k: {"title": SRC[k][0], "url": SRC[k][1]} for c in CHOUT for k in c["src"] + [x for e in c["extras"] for x in e["src"]]}},
+          open(os.path.join(DATA, "chapters.json"), "w"), ensure_ascii=False, indent=1)
+print("chapters:", [(c["n"], len(c["missions"]), c["final"]) for c in CHOUT])
