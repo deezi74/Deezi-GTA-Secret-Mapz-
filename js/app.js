@@ -116,7 +116,7 @@ async function setMode(m){
 function goMap(id){if(location.hash&&location.hash!=='#map')location.hash='map';setTimeout(()=>{const it=S.byId[id];if(!isVisible(it)){S.enabled.add(it.cat+':'+it.sub);if(S.exactOnly&&it.prec!=='spot'){S.exactOnly=false;$('#sw-exact').checked=false}applyFilters()}
   (S.mode==='2d'?S.m2:S.m3).focus(it,it.prec==='spot'?6:4);openDetail(id)},60)}
 // ---------- detail sheet
-const FIELDS=[["chapter","Chapter"],["who","Played as"],["questline","Strand"],["part","Part"],["set","Set"],["cardSet","Card set"],["base","Base weapon"],["spot","Spot"],["alt","Other sources say"],["model","Model"],["how","How to get"],["unlock","Unlock"],["reward","Reward"],["value","Value"],["gang","Gang"],["loot","Key loot"],["missable","Missable"],["sfNote","Completion"],["realWorld","Real-world inspiration"]];
+const FIELDS=[["chapter","Chapter"],["who","Played as"],["questline","Strand"],["part","Part"],["set","Set"],["cardSet","Card set"],["base","Base weapon"],["landmark","Place"],["spot","Spot"],["alt","Other sources say"],["model","Model"],["how","How to get"],["unlock","Unlock"],["reward","Reward"],["value","Value"],["gang","Gang"],["loot","Key loot"],["missable","Missable"],["sfNote","Completion"],["realWorld","Real-world inspiration"]];
 function openDetail(id){
   const it=S.byId[id];if(!it)return;S.sel=id;const c=S.catById[it.cat];const sub=c.subs.find(s=>s.id===it.sub);
   const d=$('#detail');d.hidden=false;d.style.setProperty('--c',c.color);
