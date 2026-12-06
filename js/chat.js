@@ -312,13 +312,17 @@ function build(){
   renderAiRow();
   // restore this tab's conversation
   const hist=SS.get('chat',[]);hist.forEach(m=>addMsg(m.who,m.html,false));
+  // after moving to another game's page: fix old button labels and say which map this is
+  GTP.then(()=>log.querySelectorAll('.ck-go').forEach(b=>{b.textContent=b.dataset.game===CUR?'Show on map':'Open on the '+gameTitle(b.dataset.game)+' map'}));
+  const prev=SS.get('chatGame',null);SS.set('chatGame',CUR);
+  if(hist.length&&prev&&prev!==CUR)loadKB(CUR).then(kb=>addMsg('bot',render({html:`<p>You're on the <b>${esc(kb.meta.title)}</b> map now. Questions without a game name are about this one.</p>`}))).catch(()=>{});
   if(SS.get('open',false))open(true,true);
   const go=SS.get('go',null);if(go&&go.game===CUR){SS.del('go');flyWhenReady(go.id)}
 }
 function open(on,quiet){panel.hidden=!on;btn.setAttribute('aria-expanded',on);SS.set('open',on);root.classList.toggle('ask-open',on);
   if(on){if(!log.children.length)greet();if(!quiet&&!phone())input.focus();log.scrollTop=log.scrollHeight}}
 async function greet(){try{const kb=await loadKB(CUR);const a=help(kb);addMsg('bot',render(a))}catch(e){addMsg('bot','<p>The chat could not load the map data. Reload the page and try again.</p>')}}
-function save(){const all=[...log.querySelectorAll('.ck-msg:not(.ck-tmp)')].slice(-40).map(m=>({who:m.dataset.who,html:m.innerHTML}));SS.set('chat',all)}
+function save(){SS.set('chatGame',CUR);const all=[...log.querySelectorAll('.ck-msg:not(.ck-tmp)')].slice(-40).map(m=>({who:m.dataset.who,html:m.innerHTML}));SS.set('chat',all)}
 function addMsg(who,html,store=true){const m=D.createElement('div');m.className='ck-msg ck-'+who;m.dataset.who=who;m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;if(store)save();return m}
 function render(a){
   let h=a.html||'';
@@ -329,7 +333,7 @@ function render(a){
   return h;
 }
 const GT={};function gameTitle(g){return GT[g]||g.toUpperCase()}
-fetch('games/games.json').then(r=>r.json()).then(d=>d.games.forEach(g=>GT[g.id]=g.title)).catch(()=>{});
+const GTP=fetch('games/games.json').then(r=>r.json()).then(d=>d.games.forEach(g=>GT[g.id]=g.title)).catch(()=>{});
 function onLogClick(e){
   const chip=e.target.closest('.ck-chip');if(chip){ask(chip.dataset.q);return}
   const b=e.target.closest('.ck-go,.ck-row');if(b){const id=b.dataset.id,g=b.dataset.game;

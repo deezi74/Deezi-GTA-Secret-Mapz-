@@ -63,6 +63,11 @@
   .askpanel{top:auto;left:0;right:0;bottom:0;width:auto;height:min(78dvh,620px);border-radius:18px 18px 0 0;border-bottom:0}
   .ck-msg{max-width:96%}
 }
+/* laptop widths: the header is full, so the Ask button floats bottom-left above the progress card */
+@media (min-width:861px) and (max-width:1799px){
+  .askbtn{position:fixed;z-index:1100;left:max(12px,env(safe-area-inset-left,0px));bottom:max(100px,calc(env(safe-area-inset-bottom,0px) + 86px));height:46px;padding:0 16px;border-radius:23px;font-weight:700}
+  .ask-open .askbtn,html:has(.drawer.open) .askbtn{display:none}
+}
 /* wide screens: keep the pin card and map buttons clear of the open chat */
 @media (min-width:1100px){
   .ask-open .detail,.ask-open .fab.tr{right:436px}
