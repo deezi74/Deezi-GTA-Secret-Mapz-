@@ -27,7 +27,7 @@
         <div class="st-row"><button class="st-name" data-open="${esc(it.id)}">${esc(it.name)}</button>${done?'<span class="st-tick" title="Marked as found">✓</span>':''}
           <span class="st-num">#${it.order} of 91</span></div>
         <div class="st-meta">${esc(meta)}${it.aka?` · also called ${esc(it.aka)}`:''}</div>
-        ${it.pnr?`<div class="st-pnr"><b>Point of no return.</b> ${esc(it.pnr.replace(/^[^:]*point of no return:\s*/i,''))}</div>`:''}
+        ${it.pnr?`<div class="st-pnr"><b>Point of no return.</b> ${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(it.pnr.replace(/^[^:]*point of no return:\s*/i,'')))}</div>`:''}
         ${fin?`<div class="st-leads">${esc(it.leads||'')}</div>`:''}
         <p class="st-desc spoil">${esc(it.desc)}</p>
       </div>
