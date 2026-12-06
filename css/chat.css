@@ -68,6 +68,14 @@
   .askbtn{position:fixed;z-index:1100;left:max(12px,env(safe-area-inset-left,0px));bottom:max(100px,calc(env(safe-area-inset-bottom,0px) + 86px));height:46px;padding:0 16px;border-radius:23px;font-weight:700}
   .ask-open .askbtn,html:has(.drawer.open) .askbtn{display:none}
 }
+/* header fit (lives here with the Ask button fix): below 1600px the section links no longer fit beside
+   the search box, so they move behind the menu button, the same as on phones, and the search box keeps its room */
+@media (min-width:861px) and (max-width:1599px){
+  .top .navlinks{display:none}
+  .top .only-phone{display:inline-flex!important}
+  .menu-open .top .navlinks{display:flex;flex-direction:column;position:absolute;left:8px;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:1400}
+}
+@media (min-width:861px){.top .search{min-width:220px}}
 /* wide screens: keep the pin card and map buttons clear of the open chat */
 @media (min-width:1100px){
   .ask-open .detail,.ask-open .fab.tr{right:436px}
