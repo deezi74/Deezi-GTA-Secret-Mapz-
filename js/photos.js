@@ -3,7 +3,7 @@
 // Shows a photo at the top of a place's card, a full-screen zoom viewer, and a camera layer on the 2D map.
 (function(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const P={man:null,lm:{},byName:{}};
+  const P={man:null,lm:{},byName:{}};const nm=it=>it.name||it.area||'this place';
   const CREDIT=`In-game photo from the <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB community map</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, resized). Game images © Rockstar Games.`;
   const norm=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
   async function load(landmarks){
@@ -14,7 +14,7 @@
   // photo for any item: its own (landmarks) or the named GTADB place it is pinned on, if close by
   function forItem(it){
     if(!P.man||!it)return null;
-    if(it.cat==='landmarks'){const lid=it.id.slice(3);const s=P.man[lid];return s?{lid,w:s[0],h:s[1],name:it.name,own:true}:null}
+    if(it.cat==='landmarks'){const lid=it.id.slice(3);const s=P.man[lid];return s?{lid,w:s[0],h:s[1],name:nm(it),own:true}:null}
     for(const key of [it.anchor,it.snap,it.landmark,it.name]){const k=norm(key);if(!k||!P.byName[k])continue;
       let best=null,bd=1e9;for(const l of P.byName[k]){const d=Math.hypot(l.x-it.x,l.y-it.y);if(d<bd){bd=d;best=l}}
       if(best&&bd<450){const lid=best.id.slice(3),s=P.man[lid];return {lid,w:s[0],h:s[1],name:best.name,own:false,lmId:best.id}}}
@@ -62,7 +62,7 @@
   function layer(map,onPick){
     const g=L.layerGroup();if(!P.man)return g;
     const icon=L.divIcon({className:'ph-pin',iconSize:[22,22],iconAnchor:[11,11],html:'<i>📷</i>'});
-    for(const id in P.lm){const it=P.lm[id];const m=L.marker(window.LeonidaTiles.ll(it.x,it.y),{icon,title:'Photo: '+it.name,keyboard:false});m.on('click',()=>onPick(id));g.addLayer(m)}
+    for(const id in P.lm){const it=P.lm[id];const m=L.marker(window.LeonidaTiles.ll(it.x,it.y),{icon,title:'Photo: '+(it.name||it.area||'place'),keyboard:false});m.on('click',()=>onPick(id));g.addLayer(m)}
     const sync=()=>{const on=g._want&&map.getZoom()>=2.5;if(on&&!map.hasLayer(g))g.addTo(map);else if(!on&&map.hasLayer(g))map.removeLayer(g)};
     map.on('zoomend',sync);g.show=v=>{g._want=v;sync()};return g}
   window.Photos={load,has,forItem,figure,view,layer,count:()=>Object.keys(P.lm).length,credit:CREDIT};
