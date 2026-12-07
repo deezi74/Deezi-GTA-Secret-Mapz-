@@ -2,7 +2,7 @@
 Reads research/new/vehicle_types.jsonl (type_note lines) and research/new/vehicle_models.jsonl (model lines),
 both gathered Dec 2026 from public guides and written in our own words. Spawn pins themselves come from the
 vehicle_types item lines through content_new.load() in build.py."""
-import json, os
+import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(ROOT, "research", "new")
 # Guide names for stations that GTADB names a little differently (same building).
@@ -26,7 +26,10 @@ def types(items, N, sub_of):
         tips = []
         for o in lines:
             if o.get("kind") != k or o.get("area"): continue
-            txt = " ".join(x for x in (o.get("spot") or o.get("name"), o.get("how")) if x)
+            how = re.sub(r"^General rule( only)?[:;,.]?\s*", "", o.get("how") or "").strip()
+            how = how[:1].upper() + how[1:]
+            head = (o.get("spot") or o.get("name") or "").rstrip(".")
+            txt = f"{head}: {how}" if head and how else (head or how)
             if txt and txt not in tips: tips.append(txt)
         out.append({"kind": k, "group": t["group"], "sub": sub_of[t["group"]], "models": t.get("models") or [],
                     "how": t.get("how") or "", "pinned": len(pins), "tips": tips[:4], "src": N.src_ids(t.get("src"))})

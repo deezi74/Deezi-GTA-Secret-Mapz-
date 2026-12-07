@@ -15,7 +15,7 @@ function extra(S){
   <div class="vh-jump">${GROUPS.filter(([g])=>T.some(t=>t.group===g)).map(([g,l])=>`<a href="#vehicles" data-g="${g}">${esc(l)}</a>`).join('')}</div>
   ${GROUPS.map(([g,l])=>{const rows=T.filter(t=>t.group===g);if(!rows.length)return'';
     return `<h3 class="vh-g" id="vg-${g}">${esc(l)}</h3><div class="tablewrap"><table class="vh-t"><thead><tr><th>Type</th><th>On the map</th><th>Where and how to get one</th></tr></thead><tbody>${rows.map(t=>`<tr style="cursor:default"><td><b>${esc(t.kind)}</b>${t.models.length?`<div class="sub-t">${esc(t.models.slice(0,6).join(', '))}</div>`:''}</td>
-      <td class="mono">${t.pinned?`<button class="btn vh-show" data-kind="${esc(t.kind)}" data-sub="${esc(t.sub)}">Show ${t.pinned} on map</button>`:'<span class="vh-none">No spot published yet</span>'}</td>
+      <td>${t.pinned?`<button class="btn vh-show" data-kind="${esc(t.kind)}" data-sub="${esc(t.sub)}">Show ${t.pinned} on map</button>`:'<span class="vh-none">No spot published yet</span>'}</td>
       <td>${esc(t.how)}${t.tips.length?`<ul class="vh-tips">${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${t.src.length?`<div class="sub-t">Sources: ${srcLinks(S,t.src)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`}).join('')}
   <h2 class="vh-h">Every vehicle model</h2><div id="vh-models"><p class="sub-t">Loading the model list…</p></div>
   <h2 class="vh-h">Pinned vehicles</h2>`;
