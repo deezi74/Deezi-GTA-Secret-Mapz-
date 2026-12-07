@@ -66,3 +66,6 @@ GUIDES = [
   {"h":"Gang operations","p":"Yellow masked icons on the map. Grab every key valuable (unique weapon, luxury watch and cash safe) or the operation doesn't count. They respawn after a while. Most of the unique weapons and several standout cars on this map sit inside one."},
   {"h":"Trophies tied to robberies","list":["Retail Therapy: 3 shops back-to-back with a partner without losing the wanted level.","Sneakthief: a quiet jewelry robbery.","Maximum Withdrawal: 5 vaults.","A Classic Blitz Play: an armored truck with a clean escape.","Pest Control: one operation from each gang.","Hot Together: lose a 4-star wanted level with your partner."]}]},
 ]
+
+from content_levels import LEVELS, SOURCES as LEVEL_SOURCES
+GUIDES.append(LEVELS)

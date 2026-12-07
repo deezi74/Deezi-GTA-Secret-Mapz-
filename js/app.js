@@ -6,7 +6,7 @@ const store={get(k,d){try{const v=localStorage.getItem('la:'+k);return v==null?d
 const S={items:[],byId:{},cats:[],catById:{},enabled:new Set(),found:new Set(store.get('found',[])),hideFound:store.get('hideFound',false),
   exactOnly:store.get('exactOnly',false),labels:store.get('labels',true),mode:'2d',m2:null,m3:null,sel:null};
 const LIST_VIEWS=['missions','side','vehicles','weapons','collectibles','robberies','secrets','places','activities','landmarks'];
-const GUIDE_VIEWS=['story','endings','choices','killspare','profile','stealth','approach'];
+const GUIDE_VIEWS=['story','endings','levels','choices','killspare','profile','stealth','approach'];
 const LM_SUBS={shops:'Shops',nightlife:'Bars and clubs',transport:'Transport and fuel',hotels:'Hotels',public:'Public buildings',leisure:'Leisure and sport',landmark:'Famous landmarks',nature:'Parks and nature',industry:'Industry and docks',homes:'Homes and estates',other:'Other buildings'};
 const PREC={spot:['exact','Exact spot'],area:['area','Approximate area'],estimate:['area','Estimated area']};
 async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
@@ -165,7 +165,7 @@ function near3d(x,y,d){if(S.mode!=='3d')return;nearCheck(d<1300?window.Closeup.n
 function route(){
   let v=location.hash.slice(1)||'map';if(v==='guides')v='endings';
   if(!['map',...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
-  S.view=v;if(v!=='map')hidePeek();const top=v==='story'?'story':GUIDE_VIEWS.includes(v)?'guides':v;
+  S.view=v;if(v!=='map')hidePeek();const top=v==='story'?'story':v==='levels'?'levels':GUIDE_VIEWS.includes(v)?'guides':v;
   $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#v-map').hidden=v!=='map';$('#v-page').hidden=v==='map';$('#chips').hidden=v!=='map';
   root.classList.remove('menu-open');
@@ -215,15 +215,16 @@ function renderView(){
   $('#lb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
 }
 function renderGuide(v,el){
-  const tabs=`<nav class="tabs" aria-label="Guides">${[["story","Story chapters"],["endings","Endings"],["choices","Choices"],["killspare","Kill or spare"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+  const tabs=`<nav class="tabs" aria-label="Guides">${[["story","Story chapters"],["endings","Endings"],["levels","❤️ Hearts & profile"],["choices","Choices"],["killspare","Kill or spare"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
   if(v==='story')return window.Story.render(el,{tabs,byId:S.byId,found:S.found,open:openDetail,goMap});
+  if(v==='levels')return window.Levels.render(el,{tabs,guide:S.guides.find(x=>x.id==='levels'),sources:S.idx.sources,byId:S.byId,goMap});
   if(v==='killspare')return window.KillSpare.render(el,{game:'gta6',tabs,sub:'',byId:S.byId,goMap});
   if(v==='approach'){const ms=S.items.filter(i=>i.cat==='missions'&&i.order!=null).sort((a,b)=>a.order-b.order);let ch='';
     el.innerHTML=`<div class="page guide">${tabs}<h1>Best way to play each mission</h1><p class="lede">Our tips for each story mission, written for a Professional profile and the best ending. Choice notes come from the ending guides. Step-by-step walkthroughs for every mission aren't published yet, so the tips go by mission type.</p>
      ${ms.map(m=>{const h=m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card"><h3>${m.order}. ${esc(m.name)}</h3><div class="meta">${esc(m.who||'')} · ${esc(m.area)} · ${esc(m.type)} mission</div><p style="margin:0">${esc(m.desc)}</p><p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}</div>`;return}
   const g=S.guides.find(x=>x.id===v);
   const blk=b=>`<section><h2>${esc(b.h)}</h2>${b.p?`<p>${esc(b.p)}</p>`:''}${b.list?`<ul>${b.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${b.steps?`<ol>${b.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${b.table?`<div class="tablewrap"><table><thead><tr>${b.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r=>`<tr style="cursor:default">${r.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</section>`;
-  el.innerHTML=`<div class="page guide">${tabs}<h1>${esc(g.title)}</h1><p class="lede">${esc(g.intro)}</p>${g.blocks.map(blk).join('')}
+  el.innerHTML=`<div class="page guide">${tabs}<h1>${esc(g.title)}</h1><p class="lede">${esc(g.intro)}</p>${['endings','profile','choices'].includes(v)?`<p class="lv-link"><a class="btn primary" href="#levels">❤️ Heart levels and 🟨 profile tiers, with the fastest ways to raise hearts and get back to Professional</a></p>`:''}${g.blocks.map(blk).join('')}
    <p class="disclaimer">Written in our own words from: ${g.src.map(k=>S.idx.sources[k]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}. The game came out on November 19, 2026, so details may change as players find more.</p></div>`;
 }
 // ---------- chrome

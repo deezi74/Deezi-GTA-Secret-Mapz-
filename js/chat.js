@@ -188,7 +188,7 @@ async function answer(q){
   const isCount=/\bhow many\b|\bnumber of\b|\bcount\b|\btotal\b/.test(qn);
   const isList=/^(list|show|all|which|what are|name)\b|\ball the\b|\bevery\b|\blist\b/.test(qn);
   const area=areaIn(kb,qq);
-  const isGuide=/\bending|endings|choice|choose|kill or spare|spare|decision|profile|stealth|best way|walkthrough|100 percent|100%|completion|honor\b/.test(norm(q));
+  const isGuide=/\bending|endings|choice|choose|kill or spare|spare|decision|profile|stealth|best way|walkthrough|100 percent|100%|completion|honor|relationship|heart|hearts|romance|hot together|professional|psycho|irredeemable|wanted level|wanted stars|lose the cops|buckme|savings\b/.test(norm(q));
   // counts
   if(isCount){
     const GEN=new Set(['collectible','set','and','all','the','spot','part']);let bs=null,bn=0;

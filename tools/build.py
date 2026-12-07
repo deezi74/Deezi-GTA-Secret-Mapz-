@@ -393,6 +393,8 @@ for c in CATS:
         f.write("[\n"+",\n".join(json.dumps(i,ensure_ascii=False,separators=(",",":")) for i in lst)+"\n]\n")
 json.dump(G, open(os.path.join(DATA,"geo.json"),"w"), ensure_ascii=False, separators=(",",":"))
 SRC.update(N.SOURCES)
+import content_levels as CL
+SRC.update(CL.SOURCES)
 json.dump({"updated":"2026-12-06","categories":CATS,"sources":{k:{"title":t,"url":u} for k,(t,u) in SRC.items()},
            "collectibleSets":sets,"baseWeapons":CI.BASE_WEAPONS,
            "disclaimer":"Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark. Approximate pins sit on a nearby building or place in the town or district guides name, not on the confirmed spot."},
