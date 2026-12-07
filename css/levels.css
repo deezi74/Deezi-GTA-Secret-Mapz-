@@ -37,12 +37,12 @@
 .lv-link{margin:-4px 0 16px}
 @media (max-width:600px){.lv-icon{font-size:24px}.lv-step{padding:10px 11px}.lv h3{font-size:20px}}
 .heart-ic{display:inline-block;vertical-align:-.18em;flex-shrink:0}
-.lv-heart{font-size:52px;line-height:1;padding:4px 10px}
+.lv-heart{font-size:64px;line-height:1;padding:4px 10px}
 .lv-heart .heart-ic{display:block}
 .lv-iccap{margin:0 0 4px!important;color:var(--muted);font-size:13px!important;font-style:italic}
-.lv-ic .heart-ic{font-size:34px;display:block}
+.lv-ic .heart-ic{font-size:42px;display:block}
 .lv-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
 .heart-list{list-style:none;padding-left:0!important}
 .heart-list li{display:flex;gap:10px;align-items:center;margin:8px 0}
-.heart-list .heart-ic{font-size:34px}
-@media (max-width:600px){.lv-heart{font-size:44px}}
+.heart-list .heart-ic{font-size:42px}
+@media (max-width:600px){.lv-heart{font-size:56px}}
