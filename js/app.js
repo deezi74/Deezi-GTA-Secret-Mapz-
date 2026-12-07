@@ -21,6 +21,7 @@ async function boot(){
   S.idx=idx;S.geo=geo;S.guides=guides;S.man=man;S.cats=idx.categories.slice();
   const lists=await Promise.all(S.cats.map(c=>j('data/'+c.id+'.json')));
   S.items=lists.flat();
+  S.items.forEach(i=>{if(i.cat==='vehicles'&&i.kind)i.vkind=i.kind});
   // GTADB landmarks become their own category
   const F=lm.fields,col=k=>F.indexOf(k);const lmItems=lm.rows.map(r=>{const fl=(r[col('flags')]||'').split(',').filter(Boolean);
     return {id:'lm-'+r[col('id')],cat:'landmarks',sub:r[col('sub')],name:r[col('name')],district:r[col('district')],city:r[col('city')],
@@ -81,7 +82,7 @@ function syncChecks(){
     const chip=$(`.chip[data-cat="${c.id}"]`);if(chip)chip.setAttribute('aria-pressed',on>0);
     c.subs.forEach(s=>{const b=$(`#s-${c.id}-${s.id}`);if(b)b.checked=S.enabled.has(c.id+':'+s.id)})});
 }
-const isVisible=i=>S.enabled.has(i.cat+':'+i.sub)&&!(S.hideFound&&S.found.has(i.id))&&!(S.exactOnly&&i.prec!=='spot');
+const isVisible=i=>S.enabled.has(i.cat+':'+i.sub)&&!(S.kindOnly&&i.cat==='vehicles'&&i.kind!==S.kindOnly)&&!(S.hideFound&&S.found.has(i.id))&&!(S.exactOnly&&i.prec!=='spot');
 function applyFilters(){
   store.set('enabled2',[...S.enabled]);syncChecks();
   const vis=S.items.filter(isVisible),ids=vis.map(i=>i.id);S.vis=vis;
@@ -94,7 +95,7 @@ function search(q){
   const ul=$('#results');q=q.trim().toLowerCase();if(q.length<2){ul.innerHTML='';return}
   const words=q.split(/\s+/);
   const score=i=>i.name.toLowerCase().startsWith(q)?0:i.name.toLowerCase().includes(q)?1:2;
-  const hits=S.items.filter(i=>{const h=(i.name+' '+i.area+' '+(i.desc||'')+' '+(i.questline||'')+' '+(i.base||'')+' '+(i.realWorld||'')).toLowerCase();return words.every(w=>h.includes(w))})
+  const hits=S.items.filter(i=>{const h=(i.name+' '+i.area+' '+(i.desc||'')+' '+(i.questline||'')+' '+(i.base||'')+' '+(i.realWorld||'')+(i.cat==='vehicles'?' '+(i.kind||''):'')).toLowerCase();return words.every(w=>h.includes(w))})
     .sort((a,b)=>score(a)-score(b)||(a.cat==='landmarks')-(b.cat==='landmarks')).slice(0,30);
   ul.innerHTML=hits.length?hits.map(i=>{const c=S.catById[i.cat];return `<li><button data-id="${i.id}" role="option"><span class="ic" style="--c:${c.color}">${ico(c.glyph,13)}</span><span><b>${esc(i.name)}</b><small>${esc(c.label)} · ${esc(i.area)}</small></span></button></li>`}).join('')
     :'<li class="disclaimer" style="padding:6px 8px">No matches. Try a town name or a shorter word.</li>';
@@ -116,7 +117,7 @@ async function setMode(m){
 function goMap(id){if(location.hash&&location.hash!=='#map')location.hash='map';setTimeout(()=>{const it=S.byId[id];if(!isVisible(it)){S.enabled.add(it.cat+':'+it.sub);if(S.exactOnly&&it.prec!=='spot'){S.exactOnly=false;$('#sw-exact').checked=false}applyFilters()}
   (S.mode==='2d'?S.m2:S.m3).focus(it,it.prec==='spot'?6:4);openDetail(id)},60)}
 // ---------- detail sheet
-const FIELDS=[["chapter","Chapter"],["leads","Ends the chapter"],["pnr","Point of no return"],["aka","Also called"],["who","Played as"],["questline","Strand"],["part","Part"],["set","Set"],["cardSet","Card set"],["base","Base weapon"],["landmark","Place"],["spot","Spot"],["alt","Other sources say"],["model","Model"],["how","How to get"],["unlock","Unlock"],["reward","Reward"],["value","Value"],["gang","Gang"],["loot","Key loot"],["missable","Missable"],["sfNote","Completion"],["realWorld","Real-world inspiration"]];
+const FIELDS=[["vkind","Vehicle type"],["chapter","Chapter"],["leads","Ends the chapter"],["pnr","Point of no return"],["aka","Also called"],["who","Played as"],["questline","Strand"],["part","Part"],["set","Set"],["cardSet","Card set"],["base","Base weapon"],["landmark","Place"],["spot","Spot"],["alt","Other sources say"],["model","Model"],["how","How to get"],["unlock","Unlock"],["reward","Reward"],["value","Value"],["gang","Gang"],["loot","Key loot"],["missable","Missable"],["sfNote","Completion"],["realWorld","Real-world inspiration"]];
 function openDetail(id){
   const it=S.byId[id];if(!it)return;S.sel=id;const c=S.catById[it.cat];const sub=c.subs.find(s=>s.id===it.sub);
   const d=$('#detail');d.hidden=false;d.style.setProperty('--c',c.color);
@@ -174,7 +175,7 @@ function route(){
 const COLS={
  missions:[["order","#"],["name","Mission"],["chapter","Chapter"],["who","Played as"],["area","Area"]],
  side:[["questline","Strand"],["name","Mission"],["area","Starts in"],["sfNote","Completion"]],
- vehicles:[["name","Vehicle"],["sub","Class"],["area","Area"],["value","Value"]],
+ vehicles:[["name","Vehicle"],["sub","Type"],["area","Area"],["value","Value"]],
  weapons:[["name","Weapon"],["base","Base"],["area","Area"],["how","How to get"]],
  collectibles:[["name","Item"],["set","Set"],["area","Area"],["spot","Spot"]],
  robberies:[["name","Target"],["sub","Type"],["area","Area"],["loot","Key loot"]],
@@ -185,13 +186,13 @@ const COLS={
 };
 const LEDE={missions:"All 91 story missions in order across five chapters, with where each one starts, who you play, and our best-approach tips. Rows marked Last mission end their chapter. Rows with no number are story steps, objectives or optional jobs that only some guides list.",
  side:"Strangers & Freaks and the other side strands, with where they start and how they unlock.",
- vehicles:"Standout cars, bikes, boats and aircraft parked in fixed spots, with conditions and sell values guides have reported.",
+ vehicles:"Every kind of vehicle in Leonida and where to find one: tow trucks, work trucks, buses, taxis, police, fire trucks, ambulances, military, boats and aircraft, plus the standout cars parked in fixed spots with their conditions and sell values.",
  weapons:"Unique weapon variants and where to get them, plus the gun stores and the full base weapon list.",
  collectibles:"Every collectible set with the count needed for 100%, and the specific spots guides have pinned so far.",
  robberies:"Gang illegal operations, banks, vaults, jewelry and payday loan stores, pawn shops and fences.",
  secrets:"Easter eggs, hidden quests and secrets players have found so far.",places:"Safehouses, landmarks and shops.",activities:"Hobbies and activities around Leonida.",
  landmarks:"Every named place on the GTADB community map: shops, bars, hotels, homes, docks and landmarks, with the real-world spot that inspired many of them."};
-const subLabel=(it)=>{const s=S.catById[it.cat].subs.find(x=>x.id===it.sub);return s?s.label:it.sub};
+const subLabel=(it)=>{if(it.cat==='vehicles'&&it.kind)return it.kind;const s=S.catById[it.cat].subs.find(x=>x.id===it.sub);return s?s.label:it.sub};
 function renderView(){
   const v=S.view,el=$('#v-page');if(!v||v==='map')return;
   if(GUIDE_VIEWS.includes(v))return renderGuide(v,el);
@@ -199,6 +200,7 @@ function renderView(){
   const fq=(S.listQ&&S.listQ[v])||'',fs=(S.listS&&S.listS[v])||'';
   let extra='';
   if(v==='collectibles')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Sets and what 100% needs</h2><div class="tablewrap"><table><thead><tr><th>Set</th><th>Total</th><th>On the map</th><th>For 100%</th><th>Where to look</th></tr></thead><tbody>${S.idx.collectibleSets.filter(s=>s.count||s.reward).map(s=>`<tr style="cursor:default"><td><b>${esc(s.name)}</b><div class="sub-t">${esc(s.what||'')}</div></td><td class="mono">${s.count??'?'}</td><td class="mono">${s.pinned==null?'':s.pinned}${s.unlocated?`<div class="sub-t">${s.unlocated} not located yet</div>`:''}</td><td>${esc(s.reward||'')}</td><td>${esc(s.howToFind||'')}</td></tr>`).join('')}</tbody></table></div><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Pinned spots</h2>`;
+  if(v==='vehicles'&&window.Vehicles)extra=window.Vehicles.extra(S);
   if(v==='missions')extra=`<p style="margin:-6px 0 16px"><a class="btn primary" href="#story">Story chapters: what each chapter covers and the mission that ends it</a></p>`;
   if(v==='weapons')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Base weapons</h2><div class="stats">${Object.entries(S.idx.baseWeapons).map(([k,a])=>`<div class="stat" style="max-width:340px"><span>${esc(k)}</span><div style="font-size:13px">${a.map(esc).join(', ')}</div></div>`).join('')}</div><p class="disclaimer">* sold only at Expanded Ammu-Nation stores.</p><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Unique weapons and stores</h2>`;
   el.innerHTML=`<div class="page"><h1>${esc(c.label)}</h1><p class="lede">${LEDE[v]}</p>
@@ -211,6 +213,7 @@ function renderView(){
     $('#lc').textContent=rows.length+' shown'+(rows.length>600?' (first 600 listed, filter to narrow)':'');
     $('#lb').innerHTML=rows.slice(0,600).map(i=>`<tr data-id="${i.id}" tabindex="0"${i.final?' class="fin"':''}>${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>${i.final?'<span class="fin-badge">Last mission</span>':''}${i.cat==='missions'&&i.kind&&i.kind!=='main'?`<span class="x-badge">${esc({story:'Story step',objective:'Objective',optional:'Optional',unclear:'Disputed'}[i.kind])}</span>`:''}`:esc(i[k]??'')}</td>`).join('')}<td>${S.found.has(i.id)?'✓':''}</td></tr>`).join('')};
   draw();$('#lq').oninput=draw;$('#ls').onchange=draw;
+  if(v==='vehicles'&&window.Vehicles)window.Vehicles.wire(el,S,{applyFilters,goMap,openDetail});
   $('#lb').onclick=e=>{const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)};
   $('#lb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
 }

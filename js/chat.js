@@ -98,7 +98,7 @@ async function buildKB(g){
   }
   kb.catById={};kb.cats.forEach(c=>{kb.catById[c.id]=c;c.subById={};(c.subs||[]).forEach(s=>c.subById[s.id]=s);c.count=kb.items.filter(i=>i.cat===c.id).length});
   // documents
-  const W=[['name',4],['anchor',2],['area',2],['district',1],['city',1],['questline',2],['set',2],['cardSet',1],['chapter',1],['who',1],['giver',2],['base',1],['realWorld',1],['spot',1],['how',1],['unlock',1],['reward',1],['desc',1],['gang',1],['loot',1],['choices',1]];
+  const W=[['name',4],['anchor',2],['area',2],['district',1],['city',1],['questline',2],['set',2],['cardSet',1],['chapter',1],['who',1],['giver',2],['base',1],['realWorld',1],['spot',1],['how',1],['unlock',1],['reward',1],['desc',1],['gang',1],['loot',1],['choices',1],['kind',2]];
   for(const it of kb.items){const c=kb.catById[it.cat];if(!c||!it.name)continue;const sub=c.subById[it.sub];
     const bag=[];W.forEach(([k,w])=>{if(it[k]){const t=toks(it[k]);for(let i=0;i<w;i++)bag.push(...t)}});
     toks(c.label).forEach(t=>bag.push(t));if(sub)toks(sub.label).forEach(t=>bag.push(t,t));

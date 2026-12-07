@@ -179,13 +179,13 @@
   },
   {
    "id": "vehicles",
-   "label": "Special vehicles",
+   "label": "Vehicles",
    "color": "#4d7cff",
    "glyph": "car",
    "subs": [
     {
      "id": "car",
-     "label": "Cars",
+     "label": "Standout cars",
      "count": 235
     },
     {
@@ -204,12 +204,37 @@
      "count": 19
     },
     {
+     "id": "tow",
+     "label": "Tow trucks, flatbeds, trailers",
+     "count": 18
+    },
+    {
+     "id": "work",
+     "label": "Work and construction trucks",
+     "count": 15
+    },
+    {
+     "id": "service",
+     "label": "Buses, taxis and vans",
+     "count": 15
+    },
+    {
+     "id": "emergency",
+     "label": "Police, fire and ambulance",
+     "count": 33
+    },
+    {
      "id": "special",
      "label": "Military",
-     "count": 1
+     "count": 14
+    },
+    {
+     "id": "other",
+     "label": "Airboats, buggies and oddities",
+     "count": 10
     }
    ],
-   "count": 333
+   "count": 437
   },
   {
    "id": "weapons",
@@ -1038,6 +1063,326 @@
    "title": "MetaForge: fighter jet and tank location how to steal them from mile zero",
    "url": "https://metaforge.app/gta-6/gta-6-fighter-jet-and-tank-location-how-to-steal-them-from-mile-zero"
   },
+  "alcasthq-e98731": {
+   "title": "AlcastHQ: towing",
+   "url": "https://alcasthq.com/gta-6-towing/"
+  },
+  "magicgamewor-5805ce": {
+   "title": "magicgameworld.com: tow truck locations where to find one and how the hook works",
+   "url": "https://www.magicgameworld.com/gta-6-tow-truck-locations-where-to-find-one-and-how-the-hook-works/"
+  },
+  "gtaxtremecom-8204f2": {
+   "title": "gta-xtreme.com: en  tow truck",
+   "url": "https://www.gta-xtreme.com/en/gta-6-tow-truck"
+  },
+  "gta6house-35ee26": {
+   "title": "gta6.house: library vehicles tow truck",
+   "url": "https://gta6.house/library/vehicles/tow-truck"
+  },
+  "insidergamin-0af0a9": {
+   "title": "insider-gaming.com: how to steal an atm with tow trucks in",
+   "url": "https://insider-gaming.com/how-to-steal-an-atm-with-tow-trucks-in-gta-6/"
+  },
+  "howtovideoga-611e8f": {
+   "title": "howtovideogame.com: tow truck location",
+   "url": "https://howtovideogame.com/gta-6-tow-truck-location/"
+  },
+  "oneeyedwilli-930d2a": {
+   "title": "oneeyedwilliesmodshop.com: blog  tow truck",
+   "url": "https://oneeyedwilliesmodshop.com/blog/gta-6-tow-truck/"
+  },
+  "nerdschalkco-68b613": {
+   "title": "nerdschalk.com: tow truck location",
+   "url": "https://nerdschalk.com/tow-truck-location-gta-6/"
+  },
+  "nerdschalkco-e2903c": {
+   "title": "nerdschalk.com: police impound scissor lift",
+   "url": "https://nerdschalk.com/gta-6-police-impound-scissor-lift/"
+  },
+  "informantgg-ef36c2": {
+   "title": "informant.gg: ask  where to find a tow truck",
+   "url": "https://informant.gg/ask/gta-6-where-to-find-a-tow-truck"
+  },
+  "magicgamewor-731809": {
+   "title": "magicgameworld.com: home 151802",
+   "url": "https://www.magicgameworld.com/?p=151802"
+  },
+  "powerpyx-01bc17": {
+   "title": "PowerPyx: home 373053",
+   "url": "https://www.powerpyx.com/?p=373053"
+  },
+  "leonidatoolk-8fea61": {
+   "title": "leonidatoolkit.com: guides car locations",
+   "url": "https://leonidatoolkit.com/guides/car-locations/"
+  },
+  "iggmcom-c7df46": {
+   "title": "iggm.com: news  how to tow cars boats vehicles",
+   "url": "https://www.iggm.com/news/gta-6-how-to-tow-cars-boats-vehicles"
+  },
+  "wikigtavicom-19188b": {
+   "title": "wikigtavi.com: map vehicle spawns",
+   "url": "https://www.wikigtavi.com/map/vehicle-spawns"
+  },
+  "gta6mapsnet-ecfa19": {
+   "title": "gta6-maps.net: categories vehicle spawns",
+   "url": "https://gta6-maps.net/categories/vehicle-spawns"
+  },
+  "gtabase-89f3fc": {
+   "title": "GTABase: vehicles  hauler",
+   "url": "https://www.gtabase.com/vehicles/gta-6/hauler"
+  },
+  "gamingpromax-6c0f0d": {
+   "title": "gamingpromax.com: how to get excavator destroy cars",
+   "url": "https://gamingpromax.com/gta-6-how-to-get-excavator-destroy-cars/"
+  },
+  "gta6landcom-879447": {
+   "title": "gta6land.com: en news  how to get excavator stack cars",
+   "url": "https://gta6land.com/en/news/gta-6-how-to-get-excavator-stack-cars"
+  },
+  "gtabase-8b9a1d": {
+   "title": "GTABase: vehicles dump",
+   "url": "https://www.gtabase.com/gta-6/vehicles/dump"
+  },
+  "pcgamer-ff5b5c": {
+   "title": "PC Gamer: games grand theft auto  airport location",
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-airport-location/"
+  },
+  "magicgamewor-3498e2": {
+   "title": "magicgameworld.com: home 151078",
+   "url": "https://www.magicgameworld.com/?p=151078"
+  },
+  "theclickgg-35f3be": {
+   "title": "theclick.gg: home 126038",
+   "url": "https://www.theclick.gg/?p=126038"
+  },
+  "insidergamin-624ae1": {
+   "title": "insider-gaming.com: how to find complete tractor revenge encounter in",
+   "url": "https://insider-gaming.com/how-to-find-complete-tractor-revenge-encounter-in-gta-6/"
+  },
+  "gtabossgg-cd6245": {
+   "title": "gtaboss.gg: vehicles brute rental bus",
+   "url": "https://www.gtaboss.gg/gta-6/vehicles/brute-rental-bus"
+  },
+  "libertycityn-994deb": {
+   "title": "libertycity.net: map  3731 brute boxville.html",
+   "url": "https://libertycity.net/map/gta6/3731-brute-boxville.html"
+  },
+  "insidergamin-d79c2a": {
+   "title": "insider-gaming.com: where to find armored trucks  classic blitz",
+   "url": "https://insider-gaming.com/where-to-find-armored-trucks-gta-6-classic-blitz/"
+  },
+  "powerpyx-5ac330": {
+   "title": "PowerPyx: home 381223",
+   "url": "https://www.powerpyx.com/?p=381223"
+  },
+  "thegameswiki-90a81f": {
+   "title": "The Games Wiki: wiki emergency vehicles",
+   "url": "https://thegameswiki.com/gta6/wiki/emergency-vehicles"
+  },
+  "gtabossgg-940faf": {
+   "title": "gtaboss.gg: vehicles service vehicles",
+   "url": "https://www.gtaboss.gg/gta-6/vehicles/service-vehicles"
+  },
+  "magicgamewor-e6b00c": {
+   "title": "magicgameworld.com: the impaler walkthrough steal the police car and lose the cops",
+   "url": "https://www.magicgameworld.com/gta-6-the-impaler-walkthrough-steal-the-police-car-and-lose-the-cops/"
+  },
+  "gta6basenet-258c08": {
+   "title": "gta6base.net: guides  emergency vehicles list",
+   "url": "https://gta6base.net/guides/gta-6-emergency-vehicles-list/"
+  },
+  "pcgamer-69c48a": {
+   "title": "PC Gamer: games grand theft auto  free guns cop cars",
+   "url": "https://pcgamer.com/games/grand-theft-auto/gta-6-free-guns-cop-cars"
+  },
+  "comicbookcom-d4b4c7": {
+   "title": "comicbook.com: gaming news  secret lets you own a police car",
+   "url": "https://comicbook.com/gaming/news/gta-6-secret-lets-you-own-a-police-car/"
+  },
+  "gamerblurbco-8d93c1": {
+   "title": "gamerblurb.com: articles  fire truck location how to get a fire truck",
+   "url": "https://gamerblurb.com/articles/gta-6-fire-truck-location-how-to-get-a-fire-truck"
+  },
+  "heistatlasco-df8e2e": {
+   "title": "heistatlas.com: en database vehicles interstate ambulance",
+   "url": "https://heistatlas.com/en/database/vehicles/interstate-ambulance/"
+  },
+  "gta6creatorl-509e83": {
+   "title": "gta6-creatorlab.com: encyclopedie vehicules ambulance en",
+   "url": "https://www.gta6-creatorlab.com/encyclopedie/vehicules/ambulance?lang=en"
+  },
+  "leonidawaypo-9b5c1b": {
+   "title": "leonidawaypoint.com: guides helicopter locations",
+   "url": "https://leonidawaypoint.com/guides/helicopter-locations"
+  },
+  "vicecom-ac2d7e": {
+   "title": "vice.com: en article  helicopter locations",
+   "url": "https://www.vice.com/en/article/gta-6-helicopter-locations/"
+  },
+  "mapmasterio-f7ca0b": {
+   "title": "mapmaster.io: games grand theft auto 6 guides Watercraft",
+   "url": "https://mapmaster.io/games/grand-theft-auto-6/guides/Watercraft"
+  },
+  "playdayone-a08f23": {
+   "title": "playday.one: 2026 11 18 every service and utility vehicle in",
+   "url": "https://playday.one/2026/11/18/every-service-and-utility-vehicle-in-gta-6/"
+  },
+  "gtabossgg-cbca3a": {
+   "title": "gtaboss.gg: vehicles service vehicles 2",
+   "url": "https://www.gtaboss.gg/gta-6/vehicles/service-vehicles?page=2"
+  },
+  "beebom-cd44e5": {
+   "title": "Beebom: military base location",
+   "url": "https://beebom.com/gta-6-military-base-location/"
+  },
+  "metaforge-330b5b": {
+   "title": "MetaForge: bird in the hand walkthrough",
+   "url": "https://metaforge.app/gta-6/gta-6-bird-in-the-hand-walkthrough"
+  },
+  "magicgamewor-daef7d": {
+   "title": "magicgameworld.com: home 150560",
+   "url": "https://www.magicgameworld.com/?p=150560"
+  },
+  "finalboss-548b74": {
+   "title": "finalboss: boats marinas jet skis",
+   "url": "https://finalboss.io/gta-6-boats-marinas-jet-skis"
+  },
+  "insidergamin-c4862f": {
+   "title": "insider-gaming.com: steal peggys scooter  free car reward",
+   "url": "https://insider-gaming.com/steal-peggys-scooter-gta-6-free-car-reward/"
+  },
+  "libertycityn-8c8096": {
+   "title": "libertycity.net: map  4370 abandoned hovercraft.html",
+   "url": "https://libertycity.net/map/gta6/4370-abandoned-hovercraft.html"
+  },
+  "gtabase-8f0502": {
+   "title": "GTABase: vehicles  tow truck",
+   "url": "https://www.gtabase.com/vehicles/gta-6/tow-truck"
+  },
+  "gtabossgg-ea8873": {
+   "title": "gtaboss.gg: vehicles mtl packer",
+   "url": "https://www.gtaboss.gg/gta-6/vehicles/mtl-packer"
+  },
+  "powerpyx-8dfbb1": {
+   "title": "PowerPyx: home 380550",
+   "url": "https://www.powerpyx.com/?p=380550"
+  },
+  "powerpyx-caa3f9": {
+   "title": "PowerPyx: home 380554",
+   "url": "https://www.powerpyx.com/?p=380554"
+  },
+  "mobalytics-c5cb24": {
+   "title": "Mobalytics: gamebase guides grand theft auto 6 vehicle cheats",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-vehicle-cheats"
+  },
+  "gtabossgg-37c8ae": {
+   "title": "gtaboss.gg: vehicles jobuilt rubble",
+   "url": "https://www.gtaboss.gg/gta-6/vehicles/jobuilt-rubble"
+  },
+  "redbullcom-cd8757": {
+   "title": "redbull.com: int en  driveable vehicles",
+   "url": "https://www.redbull.com/int-en/gta-6-driveable-vehicles"
+  },
+  "powerpyx-7d3e5f": {
+   "title": "PowerPyx: home 380551",
+   "url": "https://www.powerpyx.com/?p=380551"
+  },
+  "meowdb-45da0d": {
+   "title": "meowdb: vehicles mtl cr5013",
+   "url": "https://meowdb.com/gta6/vehicles/mtl-cr5013"
+  },
+  "gtawiki-b95eee": {
+   "title": "GTA Wiki: w Vehicles in GTA VI",
+   "url": "https://gta.wiki/w/Vehicles_in_GTA_VI"
+  },
+  "powerpyx-a97247": {
+   "title": "PowerPyx: home 380555",
+   "url": "https://www.powerpyx.com/?p=380555"
+  },
+  "gtabase-c34a31": {
+   "title": "GTABase: vehicles  bus",
+   "url": "https://www.gtabase.com/vehicles/gta-6/bus"
+  },
+  "gtaboomcom-57757f": {
+   "title": "gtaboom.com: dashound e966",
+   "url": "https://www.gtaboom.com/dashound-e966"
+  },
+  "gtaboomcom-c98762": {
+   "title": "gtaboom.com: all 61  cheat codes have been found 035e",
+   "url": "https://www.gtaboom.com/all-61-gta-6-cheat-codes-have-been-found-035e"
+  },
+  "dexertocom-baee23": {
+   "title": "dexerto.com: wikis  vehicles service transport vehicles taxi",
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/service/transport-vehicles/taxi/"
+  },
+  "timesavergg-13f3db": {
+   "title": "timesaver.gg: tools  cars free cherry popper boxville",
+   "url": "https://timesaver.gg/tools/gta-6/cars/free/cherry-popper-boxville"
+  },
+  "gta6house-89ea8c": {
+   "title": "gta6.house: library vehicles glamor caddy",
+   "url": "https://gta6.house/library/vehicles/glamor-caddy"
+  },
+  "aftermathsit-23af91": {
+   "title": "aftermath.site: take the train in gta vi.md",
+   "url": "https://aftermath.site/take-the-train-in-gta-vi.md"
+  },
+  "dexertocom-1b7f61": {
+   "title": "dexerto.com: wikis  vehicles service",
+   "url": "https://www.dexerto.com/wikis/gta-6/vehicles/service/"
+  },
+  "rankedboostc-5910c7": {
+   "title": "rankedboost.com: gta police cars",
+   "url": "https://rankedboost.com/gta/police-cars/"
+  },
+  "gtawiki-b39607": {
+   "title": "GTA Wiki: w Police Bike",
+   "url": "https://gta.wiki/w/Police_Bike"
+  },
+  "gameshedgeco-01a801": {
+   "title": "gameshedge.com: home 91997",
+   "url": "https://www.gameshedge.com/?p=91997"
+  },
+  "gta6wikieu-5395ee": {
+   "title": "gta6wiki.eu: vehicles all",
+   "url": "https://gta6wiki.eu/vehicles/all/"
+  },
+  "techwisercom-8392b3": {
+   "title": "techwiser.com: cars",
+   "url": "https://techwiser.com/gta-6-cars/"
+  },
+  "gta6autoscom-e2154b": {
+   "title": "gta6autos.com: cars",
+   "url": "https://gta6autos.com/cars/"
+  },
+  "shacknewscom-97acf0": {
+   "title": "shacknews.com: article 151457 all cheat codes",
+   "url": "https://www.shacknews.com/article/151457/all-cheat-codes-gta6"
+  },
+  "damnmodzcom-0b547f": {
+   "title": "damnmodz.com: wiki  vehicles police cars",
+   "url": "https://damnmodz.com/wiki/gta-6/vehicles/police-cars/"
+  },
+  "leonipediaco-e6a02f": {
+   "title": "leonipedia.com: guides aircraft and military vehicles",
+   "url": "https://leonipedia.com/guides/aircraft-and-military-vehicles/"
+  },
+  "gtaintelcom-826910": {
+   "title": "gtaintel.com: games  vehicles tow truck",
+   "url": "https://gtaintel.com/games/gta-6/vehicles/tow-truck"
+  },
+  "gta6motorsco-3961de": {
+   "title": "gta6motors.com: vehicles vapid tow truck",
+   "url": "https://gta6motors.com/vehicles/vapid-tow-truck/"
+  },
+  "timesavergg-75e3c4": {
+   "title": "timesaver.gg: blog  standout vehicles",
+   "url": "https://timesaver.gg/blog/gta-6-standout-vehicles"
+  },
+  "vicecityloot-fb99dd": {
+   "title": "vicecityloot.com: vehicles",
+   "url": "https://vicecityloot.com/vehicles"
+  },
   "meowdb-3d1ae9": {
    "title": "meowdb: easter eggs",
    "url": "https://meowdb.com/gta6/easter-eggs"
@@ -1859,5 +2204,1070 @@
    "Sticky Bomb ($185)"
   ]
  },
+ "vehicleTypes": [
+  {
+   "kind": "Tow truck",
+   "group": "tow",
+   "sub": "tow",
+   "models": [
+    "Vapid Tow Truck",
+    "'80 Interstate Yankee",
+    "Vapid '70 Reclaimer (Towjobs)",
+    "Interstate tow truck (white)"
+   ],
+   "how": "Best bets are police impounds (Key Lento Ch1, Port Gellhorn Ch2, Hamlet in Unwanted Attention), roadworks and traffic. Reverse into a car to hook it; Release Tow Hook at the back drops it.",
+   "pinned": 9,
+   "tips": [
+    "Road construction sites General rule: tow trucks are often parked at roadworks, which are quieter than impounds.",
+    "In traffic General rule: tow trucks drive around Leonida, often with a car already on the hook. Not guaranteed.",
+    "'80 Interstate Yankee Utility truck described as used by Leonida's garages and impound businesses; random spawn. Locked when parked, needs a key cloner, cannot be registered."
+   ],
+   "src": [
+    "alcasthq-e98731",
+    "magicgamewor-5805ce",
+    "gtaxtremecom-8204f2",
+    "howtovideoga-611e8f",
+    "oneeyedwilli-930d2a",
+    "gta6house-35ee26",
+    "informantgg-ef36c2",
+    "nerdschalkco-68b613",
+    "gtabase-8f0502",
+    "playdayone-a08f23"
+   ]
+  },
+  {
+   "kind": "Car trailer",
+   "group": "tow",
+   "sub": "tow",
+   "models": [
+    "Car trailer",
+    "Boat trailer"
+   ],
+   "how": "Port Gellhorn shop beside the mod shop, around Gellhorn International Raceway and Boone Speedway Scrapyard; needs a tow hitch (no sports/super cars).",
+   "pinned": 4,
+   "tips": [],
+   "src": [
+    "alcasthq-e98731",
+    "iggmcom-c7df46",
+    "wikigtavicom-19188b"
+   ]
+  },
+  {
+   "kind": "Boat trailer",
+   "group": "tow",
+   "sub": "tow",
+   "models": [
+    "Boat trailer",
+    "Jet ski trailer"
+   ],
+   "how": "Jet ski trailers at Jason's Key Lento house and in Port Gellhorn; Leonida Keys is the best area for boat trailers.",
+   "pinned": 3,
+   "tips": [],
+   "src": [
+    "alcasthq-e98731",
+    "wikigtavicom-19188b",
+    "iggmcom-c7df46"
+   ]
+  },
+  {
+   "kind": "Flatbed / recovery truck",
+   "group": "tow",
+   "sub": "tow",
+   "models": [
+    "Declasse '86 Rancher",
+    "Recovery truck"
+   ],
+   "how": "Gellhorn International Raceway flatbed with RSX and Yasmani's Rancher in Little Cuba; cars can be unloaded but not reloaded.",
+   "pinned": 2,
+   "tips": [],
+   "src": [
+    "alcasthq-e98731",
+    "gta6house-35ee26",
+    "iggmcom-c7df46"
+   ]
+  },
+  {
+   "kind": "Car carrier",
+   "group": "tow",
+   "sub": "tow",
+   "models": [
+    "MTL Packer"
+   ],
+   "how": "Car carrier truck; no spawn published.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "gtabossgg-ea8873",
+    "powerpyx-8dfbb1"
+   ]
+  },
+  {
+   "kind": "Winch",
+   "group": "tow",
+   "sub": "tow",
+   "models": [
+    "Winch"
+   ],
+   "how": "Pickup-only mod shop part (Bodywork > Towing, $1,595).",
+   "pinned": 0,
+   "tips": [
+    "Winch (mod shop part) Pickups only. Fitted at a mod shop under Bodywork > Towing for $1,595 (one guide also names Wasteland Off-Road). Needed to pull ATMs; the Ball Tow Hitch is for trailers only. Register your truck (Moses, Chapter 2) first."
+   ],
+   "src": [
+    "alcasthq-e98731",
+    "oneeyedwilli-930d2a"
+   ]
+  },
+  {
+   "kind": "Airport vehicles",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "HVY Airtug",
+    "Declasse D7700",
+    "Brute Ripley",
+    "Whiffler Airport Bus"
+   ],
+   "how": "VCIA tarmac; Airtug also outside Kyle's Mallard hangar. No baggage cart or fuel truck spot found.",
+   "pinned": 3,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "pcgamer-ff5b5c",
+    "gtabossgg-940faf"
+   ]
+  },
+  {
+   "kind": "Excavator",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "B3000 Excavator"
+   ],
+   "how": "Balsero vehicle graveyard is the reliable spot; also Port Gellhorn construction site.",
+   "pinned": 3,
+   "tips": [
+    "Construction sites, road maintenance areas, worksites under highways General rule; not every site has the claw model."
+   ],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "gamingpromax-6c0f0d",
+    "gta6landcom-879447",
+    "powerpyx-caa3f9"
+   ]
+  },
+  {
+   "kind": "Dump truck",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "MTL Dumper",
+    "MTL Dump",
+    "JoBuilt Rubble"
+   ],
+   "how": "MTL Dumper parked in Port Gellhorn; MTL Dump heatmap best in Mariana County; Rubble needs key cloner, no spot.",
+   "pinned": 2,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "gtabase-8b9a1d",
+    "gtabossgg-37c8ae"
+   ]
+  },
+  {
+   "kind": "Semi truck / tractor trailer",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Cartright Hauler",
+    "'81 Jobuilt Phantom Custom",
+    "Jobuilt MB2-10"
+   ],
+   "how": "Semi with trailer parked in Key Lento; Hauler most common around Balsero and VCIA. Tanker trailer exists in the vehicle list but no spot was found.",
+   "pinned": 2,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "gtabase-89f3fc",
+    "gtawiki-b95eee",
+    "powerpyx-8dfbb1"
+   ]
+  },
+  {
+   "kind": "Bucket truck",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Bucket truck"
+   ],
+   "how": "One parked spawn in Key Lento.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
+   "kind": "Cement mixer",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Cement truck"
+   ],
+   "how": "One parked spawn in Key Lento near the police station.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
+   "kind": "Grapple truck",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Grapple truck"
+   ],
+   "how": "One parked spawn; maps disagree on Hamlet vs. near Southpoint Airfield.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
+   "kind": "Telehandler",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "HVY TH42 Telehandler"
+   ],
+   "how": "Parked in Port Gellhorn.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
+   "kind": "Tractor / farm vehicle",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Stanley Furrow TC 2350",
+    "'99 Jack Sheepe Fieldmaster"
+   ],
+   "how": "Tractors are seen in fields; a Chapter 2 encounter near the Starlet Motel lets you drive one. No spot for the Fieldmaster.",
+   "pinned": 1,
+   "tips": [
+    "Farm fields General rule: often seen in Leonida's fields."
+   ],
+   "src": [
+    "theclickgg-35f3be",
+    "insidergamin-624ae1",
+    "playdayone-a08f23",
+    "powerpyx-caa3f9"
+   ]
+  },
+  {
+   "kind": "Bulldozer",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "HVY Bulldozer"
+   ],
+   "how": "No fixed spot; construction/roadside sites; cheat after story.",
+   "pinned": 0,
+   "tips": [
+    "Construction sites and roadside worksites General rule only; no fixed spot published. Spawn cheat unlocks after the story once it is discovered in the Progress menu."
+   ],
+   "src": [
+    "gamingpromax-6c0f0d",
+    "gta6landcom-879447",
+    "mobalytics-c5cb24",
+    "powerpyx-caa3f9"
+   ]
+  },
+  {
+   "kind": "Crane",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "MTL CR5013"
+   ],
+   "how": "Crawler crane in the industrial list; no spot published.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "powerpyx-caa3f9",
+    "meowdb-45da0d",
+    "gtabossgg-cbca3a"
+   ]
+  },
+  {
+   "kind": "Forklift",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Lifta"
+   ],
+   "how": "Utility vehicle found at random; no fixed spot published. Locked when parked.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "powerpyx-7d3e5f",
+    "gtabossgg-cbca3a"
+   ]
+  },
+  {
+   "kind": "Garbage truck",
+   "group": "work",
+   "sub": "work",
+   "models": [
+    "Cartright Biff (named a trash truck pre-release by Red Bull; listed only as a truck by other sources)"
+   ],
+   "how": "No location published; no guide confirms a garbage truck spawn.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "redbullcom-cd8757",
+    "gtabossgg-940faf",
+    "powerpyx-8dfbb1"
+   ]
+  },
+  {
+   "kind": "Box truck / delivery van",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Brute Boxville",
+    "Vapid Shifter",
+    "Vapid Rumpo",
+    "'97 Interstate Benson",
+    "Maibatsu Mule",
+    "Maibatsu Iota"
+   ],
+   "how": "Several liveried vans parked in Key Lento, Little Cuba, Port Gellhorn, Waning Sands; service trucks also drive around at random.",
+   "pinned": 7,
+   "tips": [
+    "In traffic Service trucks are found driving around at random; scan with WAiNK or drive once to log them."
+   ],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "powerpyx-8dfbb1",
+    "playdayone-a08f23"
+   ]
+  },
+  {
+   "kind": "Armored van / security truck",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "'99 Interstate Stockade",
+    "Stockade Police '99"
+   ],
+   "how": "Patrol routes inside Vice City and Ocean Beach; Chapter 4 robbery jobs; heatmap Kelly County/Belville.",
+   "pinned": 3,
+   "tips": [],
+   "src": [
+    "insidergamin-d79c2a",
+    "powerpyx-5ac330",
+    "thegameswiki-90a81f",
+    "gtabossgg-940faf"
+   ]
+  },
+  {
+   "kind": "Bus",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Whiffler Bus",
+    "Brute Rental Bus",
+    "Whiffler Airport Bus"
+   ],
+   "how": "City buses run the transit system and are found at random; rental bus always beside a Port Gellhorn church. No party bus found.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "powerpyx-a97247",
+    "gtabossgg-cd6245",
+    "gtabase-c34a31",
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
+   "kind": "Food truck",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Brute Taco Truck / Taco Van"
+   ],
+   "how": "Parked in Key Lento near Cal's House.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "powerpyx-7d3e5f"
+   ]
+  },
+  {
+   "kind": "Golf cart",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Maibatsu Caddy",
+    "'82 Maibatsu Caddy",
+    "Vapid Golfer Infernale"
+   ],
+   "how": "Golfer Infernale at Leaf Links; cheat spawn; named Caddys are standouts.",
+   "pinned": 1,
+   "tips": [
+    "Golf cart A golf cart spawn cheat exists. Named one-off Caddys (e.g. Glamor Caddy at Mount Hailes Country Club) are standouts."
+   ],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "gtaboomcom-c98762",
+    "gta6house-89ea8c",
+    "powerpyx-7d3e5f"
+   ]
+  },
+  {
+   "kind": "School bus",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "School bus"
+   ],
+   "how": "Only a wrecked one in La Perle is mentioned.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b"
+   ]
+  },
+  {
+   "kind": "Taxi",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Stanier G2 taxi",
+    "Karin Vivanite taxi",
+    "Taxi"
+   ],
+   "how": "Taxi lot in Balsero; taxis for hire everywhere; spawn cheat.",
+   "pinned": 1,
+   "tips": [
+    "In traffic Taxis can be hired across Leonida; a taxi spawn cheat also exists."
+   ],
+   "src": [
+    "wikigtavicom-19188b",
+    "playdayone-a08f23",
+    "gtaboomcom-c98762",
+    "dexertocom-baee23"
+   ]
+  },
+  {
+   "kind": "Coach",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Whiffler Dashound"
+   ],
+   "how": "Long-distance coach seen in traffic (Easy Going Coaches branding); no spot.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "playdayone-a08f23",
+    "gtaboomcom-57757f"
+   ]
+  },
+  {
+   "kind": "Ice cream truck",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Brute Cherry Popper Boxville"
+   ],
+   "how": "Outside the Cherry Popper Ice Cream Company in Grassrivers.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "timesavergg-13f3db"
+   ]
+  },
+  {
+   "kind": "Limo",
+   "group": "service",
+   "sub": "service",
+   "models": [],
+   "how": "No source found for a limousine in GTA 6.",
+   "pinned": 0,
+   "tips": [],
+   "src": []
+  },
+  {
+   "kind": "Train / tram",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Freight train",
+    "Amloco regional train",
+    "Vice City Metrotrain"
+   ],
+   "how": "Ride regional trains, rob the freight train; no source says you can drive one.",
+   "pinned": 0,
+   "tips": [
+    "Freight line from Port Gellhorn to Vice City via Ambrosia You can hop on and rob it once you have the right tool. No source says trains can be driven.",
+    "Regional loop with a split between Ambrosia and Millport/Waning Sands Ride as a passenger (about $3 to Port Gellhorn/Capri). Vice City also has an elevated people mover for fast travel."
+   ],
+   "src": [
+    "aftermathsit-23af91",
+    "gtawiki-b95eee"
+   ]
+  },
+  {
+   "kind": "Water taxi",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Hulls Seacab"
+   ],
+   "how": "Listed as a transport vehicle; no location found.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "powerpyx-a97247",
+    "dexertocom-1b7f61"
+   ]
+  },
+  {
+   "kind": "Fire truck",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "MTL Pumper"
+   ],
+   "how": "17 fire stations listed; trucks not guaranteed; cheat after story.",
+   "pinned": 17,
+   "tips": [
+    "MTL Pumper Spawn cheat after the story, once the Pumper is discovered in the Progress menu. No firefighter job confirmed; 911 cannot call one."
+   ],
+   "src": [
+    "gamerblurbco-8d93c1",
+    "mobalytics-c5cb24"
+   ]
+  },
+  {
+   "kind": "Coast guard boat",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Dingus Garda",
+    "Rugger Rhode"
+   ],
+   "how": "Coast Guard station in the Keys / National Coast Guard in Mariana; Bird in the Hand mission scouts a Coast Guard base across the port from Giorgio's penthouse.",
+   "pinned": 3,
+   "tips": [],
+   "src": [
+    "leonidatoolk-8fea61",
+    "mapmasterio-f7ca0b",
+    "thegameswiki-90a81f",
+    "metaforge-330b5b"
+   ]
+  },
+  {
+   "kind": "Police car",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Stanier G2 Police Cruiser",
+    "Buffalo Police Cruiser",
+    "Pegassi Interceptor",
+    "Police Impaler",
+    "Police Ghost",
+    "Montagne Police",
+    "Landstalker XL Police",
+    "Granger Police",
+    "Coquette D10 Pursuit"
+   ],
+   "how": "Parked at stations (2 stars on entry, cannot register); recruitment event in Ocean Beach; Impaler in Ambrosia impound mission.",
+   "pinned": 3,
+   "tips": [
+    "Parked at police stations (Vice City, Port Gellhorn, Leonida Keys) General rule. Police Bison pickups have no trunk alarm and a storage crate in the bed.",
+    "Near police stations Also used in some story missions."
+   ],
+   "src": [
+    "leonidatoolk-8fea61",
+    "pcgamer-69c48a",
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "magicgamewor-e6b00c",
+    "thegameswiki-90a81f",
+    "rankedboostc-5910c7"
+   ]
+  },
+  {
+   "kind": "Ambulance",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Interstate Ambulance",
+    "Declasse Ambulance '90s",
+    "Brute Ambulance"
+   ],
+   "how": "Near hospitals (Peacock Bay, Little Cuba, Hamlet); cheat after story.",
+   "pinned": 2,
+   "tips": [
+    "Ambulance Mission Ambulance Chaser involves chasing and destroying an ambulance."
+   ],
+   "src": [
+    "heistatlasco-df8e2e",
+    "thegameswiki-90a81f",
+    "gtabossgg-940faf",
+    "gta6creatorl-509e83"
+   ]
+  },
+  {
+   "kind": "Coast guard helicopter",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Coast Guard helicopter"
+   ],
+   "how": "Vice-Dale Coast Guard base helipad; Port Gellhorn compound pad.",
+   "pinned": 2,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "leonidawaypo-9b5c1b",
+    "vicecom-ac2d7e"
+   ]
+  },
+  {
+   "kind": "Medical helicopter",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Maverick",
+    "Air Ambulance Maverick"
+   ],
+   "how": "Hospital roofs (Vice Beach, Rockridge, Penmarch Isle).",
+   "pinned": 2,
+   "tips": [
+    "Hospital roof Model varies."
+   ],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "vicecom-ac2d7e",
+    "leonidawaypo-9b5c1b",
+    "thegameswiki-90a81f"
+   ]
+  },
+  {
+   "kind": "Highway patrol",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Buffalo STX Pursuit",
+    "Gauntlet Interceptor",
+    "Bison (police)"
+   ],
+   "how": "Interstates; Bison at Moreau highway patrol station.",
+   "pinned": 1,
+   "tips": [
+    "Interstates Pursuit cars cruise the interstates."
+   ],
+   "src": [
+    "leonidatoolk-8fea61",
+    "rankedboostc-5910c7"
+   ]
+  },
+  {
+   "kind": "Park ranger",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "National Park Rangers Maverick"
+   ],
+   "how": "Ranger helicopter on a Lummox County/Millport helipad; no ranger ground vehicle found.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "vicecom-ac2d7e",
+    "leonidawaypo-9b5c1b"
+   ]
+  },
+  {
+   "kind": "Police SWAT van",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Brute Police Riot",
+    "Hauners Brigade"
+   ],
+   "how": "Riot van at 4+ stars; Brigade in The Cartel Heist.",
+   "pinned": 1,
+   "tips": [
+    "Hauners Brigade Taken from the top of the ramp in The Cartel Heist; advanced tracker."
+   ],
+   "src": [
+    "leonidatoolk-8fea61",
+    "thegameswiki-90a81f"
+   ]
+  },
+  {
+   "kind": "Sheriff",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Bison police / Construction Bison (Sheriff)"
+   ],
+   "how": "Rural areas and Keys; Mariana County Sheriff Bison can be registered via a bug.",
+   "pinned": 1,
+   "tips": [
+    "Rural areas and the Leonida Keys General rule."
+   ],
+   "src": [
+    "leonidatoolk-8fea61",
+    "comicbookcom-d4b4c7"
+   ]
+  },
+  {
+   "kind": "Lifeguard vehicle",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Montagne Pickup (Lifeguard)",
+    "Blazer Lifeguard",
+    "Verus Lifeguard"
+   ],
+   "how": "Models listed only; no location published.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "gta6basenet-258c08",
+    "thegameswiki-90a81f",
+    "rankedboostc-5910c7"
+   ]
+  },
+  {
+   "kind": "Police boat",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Predator L35P Police",
+    "Rhode Police",
+    "Airboat 09 Police"
+   ],
+   "how": "Seen in screenshots; no acquisition spot published.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "gta6basenet-258c08",
+    "thegameswiki-90a81f",
+    "rankedboostc-5910c7"
+   ]
+  },
+  {
+   "kind": "Police helicopter",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Police Maverick",
+    "Police Buzzard",
+    "Crake Police"
+   ],
+   "how": "Responds at 3+ stars; no parked spawn published.",
+   "pinned": 0,
+   "tips": [
+    "Police Maverick / police helicopter No parked spawn published; police helicopters respond at 3+ stars. Police helipads exist at Tesqueta Police Station (Vice City), Vice Beach Police Station (Shorefront Ave, Ocean Beach) and the Mariana Sheriff pad in Watson Bay, but no helicopter is recorded there."
+   ],
+   "src": [
+    "leonidatoolk-8fea61",
+    "thegameswiki-90a81f",
+    "leonidawaypo-9b5c1b"
+   ]
+  },
+  {
+   "kind": "Police motorcycle",
+   "group": "emergency",
+   "sub": "emergency",
+   "models": [
+    "Sovereign 107 Police"
+   ],
+   "how": "No in-game location published; only leaked footage shows a motor officer in Southside.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "gtawiki-b39607",
+    "thegameswiki-90a81f"
+   ]
+  },
+  {
+   "kind": "Military helicopter",
+   "group": "military",
+   "sub": "special",
+   "models": [
+    "Botticher Buzzard",
+    "Buckingham Valkyrie",
+    "Hauners Cargobob"
+   ],
+   "how": "Mile Zero, Wild Hog Airfield, Maroon Key, Watson Bay.",
+   "pinned": 5,
+   "tips": [],
+   "src": [
+    "leonidawaypo-9b5c1b",
+    "vicecom-ac2d7e",
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "beebom-cd44e5"
+   ]
+  },
+  {
+   "kind": "Fighter jet",
+   "group": "military",
+   "sub": "special",
+   "models": [
+    "Hauners P-996 Lazer"
+   ],
+   "how": "Mile Zero Air Station north side; 4-5 stars; cheat after all challenges.",
+   "pinned": 3,
+   "tips": [
+    "Hauners P-996 Lazer Spawn cheat unlocks after completing every challenge."
+   ],
+   "src": [
+    "metaforge-92b7e1",
+    "beebom-cd44e5",
+    "gta6mapsnet-ecfa19",
+    "wikigtavicom-19188b",
+    "gtaboomcom-c98762"
+   ]
+  },
+  {
+   "kind": "Military truck",
+   "group": "military",
+   "sub": "special",
+   "models": [
+    "Hauners APC",
+    "Mammoth Patriot '92",
+    "Hulls Flatdeck"
+   ],
+   "how": "Mile Zero vehicle parking; Patriot near Southpoint Airfield.",
+   "pinned": 3,
+   "tips": [
+    "Military areas One guide says it can be found in military areas; no spot given."
+   ],
+   "src": [
+    "beebom-cd44e5",
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "iggmcom-c7df46"
+   ]
+  },
+  {
+   "kind": "Military aircraft",
+   "group": "military",
+   "sub": "special",
+   "models": [
+    "Botticher 015A"
+   ],
+   "how": "Listed among Mile Zero Air Station vehicles.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "beebom-cd44e5"
+   ]
+  },
+  {
+   "kind": "Tank",
+   "group": "military",
+   "sub": "special",
+   "models": [
+    "Hauners Rhino Tank",
+    "Hauners Ridgway (standout, bunker reward)"
+   ],
+   "how": "Mile Zero Air Station south side; 3 stars; cheat.",
+   "pinned": 1,
+   "tips": [
+    "Hauners Rhino Tank Spawn cheat unlocks after the story once every survival challenge is done."
+   ],
+   "src": [
+    "metaforge-92b7e1",
+    "beebom-cd44e5",
+    "gta6mapsnet-ecfa19",
+    "wikigtavicom-19188b",
+    "gtaboomcom-c98762"
+   ]
+  },
+  {
+   "kind": "Airboat",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Airgator Airboat 09",
+    "Airboat"
+   ],
+   "how": "Grassrivers/Mariana swamps, Watson Bay, Thorpe Adventures (Kirk side story); cheat.",
+   "pinned": 5,
+   "tips": [
+    "Airboat 09 Spawn cheat after the story and five Survival challenges. Sheriff airboats with light bars appear in official Grassrivers images."
+   ],
+   "src": [
+    "magicgamewor-daef7d",
+    "mapmasterio-f7ca0b",
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "leonidatoolk-8fea61",
+    "finalboss-548b74"
+   ]
+  },
+  {
+   "kind": "Cargo ship",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Cargo ship"
+   ],
+   "how": "Drivable cargo ship in Balsero.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b"
+   ]
+  },
+  {
+   "kind": "Hovercraft",
+   "group": "other",
+   "sub": "other",
+   "models": [],
+   "how": "Only a crashed hovercraft map point in Kelly County; not stated drivable.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "libertycityn-8c8096"
+   ]
+  },
+  {
+   "kind": "Mobility scooter",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Peggy's mobility scooter"
+   ],
+   "how": "Key Lento side job for Shirley.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "insidergamin-c4862f"
+   ]
+  },
+  {
+   "kind": "Monster truck",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Vapid Marshall",
+    "Vapid Venomous Marshall"
+   ],
+   "how": "Port Gellhorn spawn; Venomous Marshall in a northern barn (key cloner).",
+   "pinned": 1,
+   "tips": [
+    "Barn on the road leading up from Bret's hunting business, mountain valley at the north edge of the map Needs the Key Cloner (Chapter 3). Locals near the barn can turn hostile."
+   ],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19",
+    "gameshedgeco-01a801"
+   ]
+  },
+  {
+   "kind": "Swamp buggy",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Bravado Swamp Blaster"
+   ],
+   "how": "Watson Bay and Grassrivers.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
+   "kind": "Blimp",
+   "group": "other",
+   "sub": "other",
+   "models": [],
+   "how": "No source found for a blimp.",
+   "pinned": 0,
+   "tips": [],
+   "src": []
+  },
+  {
+   "kind": "Horse / rideable animal",
+   "group": "other",
+   "sub": "other",
+   "models": [],
+   "how": "No source confirms rideable horses or animals in the released game.",
+   "pinned": 0,
+   "tips": [],
+   "src": []
+  },
+  {
+   "kind": "Lawn mower",
+   "group": "other",
+   "sub": "other",
+   "models": [],
+   "how": "No source found for a drivable lawn mower.",
+   "pinned": 0,
+   "tips": [],
+   "src": []
+  },
+  {
+   "kind": "Prison helicopter",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Helicopter"
+   ],
+   "how": "Leonida State Prison helipad.",
+   "pinned": 0,
+   "tips": [
+    "Helipad inside the compound Reported; model not given."
+   ],
+   "src": [
+    "vicecom-ac2d7e"
+   ]
+  },
+  {
+   "kind": "Submarine",
+   "group": "other",
+   "sub": "other",
+   "models": [],
+   "how": "No source found for a drivable submarine.",
+   "pinned": 0,
+   "tips": [],
+   "src": [
+    "redbullcom-cd8757"
+   ]
+  }
+ ],
  "disclaimer": "Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark. Approximate pins sit on a nearby building or place in the town or district guides name, not on the confirmed spot."
 }

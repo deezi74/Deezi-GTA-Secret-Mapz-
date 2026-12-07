@@ -184,7 +184,7 @@ for o in WU:
 for name,area in CI.STORES:
     add("weapons","store",name,area,"Gun store. Expanded stores carry the full range.",src=["keengamer-weapons"])
 # ---- vehicles
-VN = [o for o in NEW if o["set"].startswith("Vehicles: ")]
+VN = [o for o in NEW if o["set"].startswith("Vehicles: ") and not o.get("kind")]   # kind = everyday vehicle types (below)
 for name,cls,area,spot,cond,val in CI.V:
     o = find_new(VN, name)
     if o: USED.add(id(o))
@@ -197,6 +197,28 @@ for o in VN:
     how = " ".join(x for x in (o.get("how"), o.get("chapter")) if x)
     add("vehicles", o["set"].split(": ")[1], o["name"], o.get("area") or "", o["spot"], spot=o["spot"], how=how or "No conditions listed",
         model=o.get("class"), landmark=o.get("landmark"), alt=o.get("alt"), src=N.src_ids(o["src"]))
+# ---- everyday vehicle types (tow trucks, work trucks, buses, police, fire...) from research/new/vehicle_types.jsonl
+import content_vehicles as CV
+VT_SUB = {"tow":"tow","work":"work","service":"service","emergency":"emergency","military":"special","other":"other"}
+VT = [o for o in NEW if o.get("kind") and o["set"].startswith("Vehicles: ")]
+have = {(N.norm(i["name"]), N.norm(i["area"])) for i in items.values() if i["cat"]=="vehicles"}
+from collections import Counter as _C
+dupe = _C((o["kind"], N.norm(o["name"])) for o in VT if o.get("area"))
+for o in VT:
+    if not o.get("area") or (N.norm(o["name"]), N.norm(o["area"])) in have: continue   # general rules stay in the type table
+    g = o["set"].split(": ")[1]
+    lm = CV.LM_ALIAS.get(o.get("landmark") or "", o.get("landmark") or "")
+    near = bool(re.search(r"\bm from\b", o.get("spot") or ""))      # "about 200 m from X": X is only a reference point
+    where = (o.get("landmark") if not near else "") or o["area"]
+    nm = o["name"]
+    if N.norm(nm) == N.norm(o["kind"]) or dupe[(o["kind"], N.norm(nm))] > 1: nm = f"{nm}: {where}"
+    sp = o.get("spot") or "No exact spot published yet; look around this area."
+    it = add("vehicles", VT_SUB[g], nm, o["area"], sp, kind=o["kind"], spot=sp, how=o.get("how") or None,
+             landmark=(None if near else lm), alt=o.get("alt"), src=N.src_ids(o["src"]))
+    # Exact only when a guide names the place and the pin sits on that same named place.
+    if it["prec"] == "spot" and not (o.get("exact") and lm and it["anchor"] in lm.lower()): it["prec"] = "estimate"
+VTYPES = CV.types(items, N, VT_SUB)
+VMODELS = CV.models(N)
 # ---- robberies / heists
 ROB = [
  ("Lombank Bayside","bank","Bayside","Small bank, one of the top three: about $15k to $45k. Needs the Dye Pack Jammer to fence marked bills."),
@@ -370,7 +392,7 @@ CATS = [
  {"id":"side","label":"Side missions and people","color":"#ff8a3d","glyph":"quest","subs":[{"id":"sf","label":"Strangers & Freaks"},{"id":"unconfirmed","label":"Counts unclear"},{"id":"other","label":"Other strands"},{"id":"encounter","label":"Random encounters"}]},
  {"id":"activities","label":"Activities","color":"#ffd23f","glyph":"flag","subs":[{"id":"activity","label":"Activities and hobbies"}]},
  {"id":"collectibles","label":"Collectibles","color":"#22d3ee","glyph":"card","subs":[{"id":k,"label":l} for k,l in [("cards","Trading cards"),("magazines","Magazines, books, comics"),("flamingos","Cocaine flamingos"),("wainks","WAiNK scans"),("meteorites","Meteorite chunks"),("underwater","Underwater discoveries"),("hoops","Basketball hoops"),("stunts","Stunt jumps"),("bridges","Under the bridge"),("knifeflights","Knife flights"),("basejumps","BASE jumps"),("animals","Animals studied"),("styles","Styles and tattoos"),("watches","Luxury watches"),("meditation","Meditation spots"),("cash","Cash stashes"),("decks","Target decks"),("other","Other")]]},
- {"id":"vehicles","label":"Special vehicles","color":"#4d7cff","glyph":"car","subs":[{"id":"car","label":"Cars"},{"id":"bike","label":"Bikes and ATVs"},{"id":"boat","label":"Boats"},{"id":"air","label":"Planes and helicopters"},{"id":"special","label":"Military"}]},
+ {"id":"vehicles","label":"Vehicles","color":"#4d7cff","glyph":"car","subs":[{"id":"car","label":"Standout cars"},{"id":"bike","label":"Bikes and ATVs"},{"id":"boat","label":"Boats"},{"id":"air","label":"Planes and helicopters"},{"id":"tow","label":"Tow trucks, flatbeds, trailers"},{"id":"work","label":"Work and construction trucks"},{"id":"service","label":"Buses, taxis and vans"},{"id":"emergency","label":"Police, fire and ambulance"},{"id":"special","label":"Military"},{"id":"other","label":"Airboats, buggies and oddities"}]},
  {"id":"weapons","label":"Weapons","color":"#ff4d4d","glyph":"gun","subs":[{"id":"unique-free","label":"Unique (free pickup)"},{"id":"unique-buy","label":"Unique (buy)"},{"id":"unique-mission","label":"Unique (mission, missable)"},{"id":"pickup","label":"Free pickups"},{"id":"store","label":"Gun stores"}]},
  {"id":"robberies","label":"Robberies and heists","color":"#b6f23b","glyph":"cash","subs":[{"id":"gangop","label":"Gang illegal operations"},{"id":"bank","label":"Small banks"},{"id":"vault","label":"Large vaults"},{"id":"jewelry","label":"Jewelry stores"},{"id":"payday","label":"Payday loan stores"},{"id":"pawn","label":"Pawn shops"},{"id":"fence","label":"Fences"}]},
  {"id":"secrets","label":"Secrets and easter eggs","color":"#c26bff","glyph":"eye","subs":[{"id":"secret","label":"Secrets and hidden quests"},{"id":"egg","label":"Easter eggs"}]},
@@ -392,11 +414,12 @@ for c in CATS:
     with open(os.path.join(DATA, c["id"]+".json"),"w") as f:
         f.write("[\n"+",\n".join(json.dumps(i,ensure_ascii=False,separators=(",",":")) for i in lst)+"\n]\n")
 json.dump(G, open(os.path.join(DATA,"geo.json"),"w"), ensure_ascii=False, separators=(",",":"))
+json.dump(VMODELS, open(os.path.join(DATA,"vehicle_models.json"),"w"), ensure_ascii=False, separators=(",",":"))
 SRC.update(N.SOURCES)
 import content_levels as CL
 SRC.update(CL.SOURCES)
 json.dump({"updated":"2026-12-06","categories":CATS,"sources":{k:{"title":t,"url":u} for k,(t,u) in SRC.items()},
-           "collectibleSets":sets,"baseWeapons":CI.BASE_WEAPONS,
+           "collectibleSets":sets,"baseWeapons":CI.BASE_WEAPONS,"vehicleTypes":VTYPES,
            "disclaimer":"Fan-made. Not affiliated with Rockstar Games or Take-Two. Map tiles and landmark data: gtadb.org and contributors, CC BY 4.0. Pins marked Exact sit on a named landmark. Approximate pins sit on a nearby building or place in the town or district guides name, not on the confirmed spot."},
           open(os.path.join(DATA,"index.json"),"w"), ensure_ascii=False, indent=1)
 print(json.dumps(counts), "total", len(items))

@@ -1,0 +1,22 @@
+/* Vehicles page: vehicle-type tables, model list, and the "showing only" pill on the map */
+.vh-h{font:700 18px var(--font-display);margin:22px 0 8px}
+.vh-g{font:600 16px var(--font-body);margin:18px 0 6px;scroll-margin-top:calc(var(--top) + 12px)}
+.vh-jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.vh-jump a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--fg);font-weight:600;font-size:13px;background:var(--panel)}
+.vh-jump a:hover{border-color:var(--accent)}
+.vh-t td{vertical-align:top}
+.vh-t td:first-child{min-width:150px}
+.vh-t td:nth-child(2){white-space:nowrap}
+.vh-show{padding:6px 10px;font-size:13px}
+.vh-none{color:var(--muted);font-size:12.5px;font-style:italic}
+.vh-tips{margin:6px 0 4px;padding-left:18px;font-size:13px;color:var(--muted)}
+.vh-mwrap{max-height:520px;overflow:auto}
+.vh-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:900;display:flex;align-items:center;gap:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 6px 6px 14px;box-shadow:var(--shadow);max-width:calc(100% - 24px);font-size:14px}
+.vh-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vh-pill .btn{padding:6px 12px;border-radius:99px;flex:none}
+@media (max-width:640px){
+  .vh-t td:nth-child(2){white-space:normal}
+  .vh-t td:first-child{min-width:110px}
+  .vh-pill{bottom:84px;font-size:13px}
+}
