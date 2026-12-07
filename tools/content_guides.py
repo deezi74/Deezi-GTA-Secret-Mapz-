@@ -24,7 +24,7 @@ GUIDES = [
    "Keep Jason and Lucia together going into Protective Custody.",
    "At the end of Protective Custody do not press Shoot. Wait (GTABase says about a minute, Beebom says a few seconds) until Take Deal (X/A) appears.",
    "Press Take Deal. Mendez arrests them at the tower and the ending finishes in the swamp."]},
-  {"h":"Relationship levels","list":["Running on Empty","Not So Hot (Beebom calls level 2 Partners in Crime)","Crazy in Love","Hot Together (needed for endings 7 and 8)"]},
+  {"h":"Relationship levels","hearts":[1,2,3,4],"list":["Running on Empty (1/4): broken purple heart","Not So Hot (2/4): half-broken purple-to-pink heart. Beebom calls level 2 Partners in Crime","Crazy in Love (3/4): whole pink heart","Hot Together (4/4): pink heart in flames. Needed for endings 7 and 8"],"more":"levels"},
   {"h":"BuckMe Family Savings","p":"Savings goals are $5k, $15k, $100k and $2M. Money in the fund is locked. $2M is the line that matters for the best ending and the bonus epilogues. Robberies and vault heists are the fastest money, but loud jobs that kill people cost you the Professional profile, so rob quietly."},
   {"h":"Where the sources disagree","list":["Defend Jason and Stay Down: GTABase says the relationship must be bad; Beebom says level 3 or 4.","Mendez's Deal: GTABase says the couple must be together; Beebom says there's no requirement.","Jason Escapes with Rocco: GTABase wants the breakup, $500k and both Professional; Beebom says any money and Jason at Professional or Hardened.","Beebom sets some scenes on a penthouse rooftop instead of the tower, and lists extra variants it marks as not seen on video yet."]}]},
 {"id":"choices","title":"Every choice that matters","src":["gtabase-endings","metaforge-endings"],
