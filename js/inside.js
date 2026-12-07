@@ -93,13 +93,14 @@
     scene.add(new THREE.HemisphereLight(dark?'#e9d8ff':'#ffffff',dark?'#1c1230':'#c9bde0',dark?1.1:1.25));const sun=new THREE.DirectionalLight('#ffffff',dark?1.1:1.3);sun.position.set(-20,40,25);scene.add(sun);
     const cam=new THREE.PerspectiveCamera(45,1,.1,2000);const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=1.45;
     const floors=L.floors.map((f,i)=>({f,i})).filter(o=>st.floor==='all'||o.i===st.floor).sort((a,b)=>a.f.level-b.f.level);
-    const minL=Math.min(...floors.map(o=>o.f.level));const FH=st.floor==='all'?6:0,WH=2.4,TH=.18;
+    const minL=Math.min(...floors.map(o=>o.f.level));const multi=st.floor==='all'&&floors.length>1,FH=multi?7:0,WH=2.4,TH=.18;
     const wallMat=new THREE.MeshLambertMaterial({color:dark?'#4a3670':'#d8cdea',transparent:true,opacity:.92});
     const sprites=[],labels=[];let maxW=0,maxD=0;
     for(const {f,i} of floors){const g=new THREE.Group();g.position.y=(f.level-minL)*FH;scene.add(g);maxW=Math.max(maxW,f.w);maxD=Math.max(maxD,f.d);
       const ox=-f.w/2,oz=-f.d/2;const P=(x,y)=>[ox+x,oz+y];
-      const slab=new THREE.Mesh(new THREE.BoxGeometry(f.w+.6,.2,f.d+.6),new THREE.MeshLambertMaterial({color:dark?'#24173b':'#fbf8ff'}));slab.position.y=-.1;g.add(slab);
-      for(const r of f.rooms){const c=(ROOM[r.type]||ROOM.storage)[0];const m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.1,r.w-.1),.05,Math.max(.1,r.d-.1)),new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:r.type==='outside'?.35:.62}));
+      const slab=new THREE.Mesh(new THREE.BoxGeometry(f.w+.6,.2,f.d+.6),new THREE.MeshLambertMaterial({color:dark?'#24173b':'#fbf8ff',transparent:multi,opacity:multi?.3:1,depthWrite:!multi}));slab.position.y=-.1;g.add(slab);
+      if(multi){const d=document.createElement('div');d.className='in-lbl in-flbl';d.textContent=f.name;const o=new CSS2DObject(d);o.position.set(ox-.6,.4,oz+f.d/2);g.add(o)}
+      for(const r of f.rooms){const c=(ROOM[r.type]||ROOM.storage)[0];const m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.1,r.w-.1),.05,Math.max(.1,r.d-.1)),new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:r.type==='outside'?(multi?.18:.35):(multi?.5:.62),depthWrite:!multi}));
         const [x,z]=P(r.x+r.w/2,r.y+r.d/2);m.position.set(x,.03,z);g.add(m);
         if(r.w>=2&&r.d>=1.5){const d=document.createElement('div');d.className='in-lbl';d.textContent=r.name;const o=new CSS2DObject(d);o.position.set(x,WH+.35,z);g.add(o);labels.push(o)}}
       const segs=wallSegs(f);
@@ -112,7 +113,7 @@
         const [x,z]=P(mk.x,mk.y);sp.position.set(x,1.5,z);sp.scale.setScalar(1.25);sp.renderOrder=5;sp.userData={fi:i,mi:j,base:1.25};g.add(sp);sprites.push(sp);
         const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.2,6),new THREE.MeshBasicMaterial({color:c}));pole.position.set(x,.6,z);g.add(pole)})}
     const span=Math.max(maxW,maxD,(floors.length-1)*FH*1.4,10),topY=(floors.length-1)*FH;
-    const home=()=>{ctl.target.set(0,topY/2,0);cam.position.set(span*.15,topY/2+span*.95,span*.95);ctl.update()};home();
+    const home=()=>{ctl.target.set(0,topY/2,0);if(multi)cam.position.set(span*.55,topY/2+span*.75,span*1.15);else cam.position.set(span*.15,span*.95,span*.95);ctl.update()};home();
     const setLabels=v=>labels.forEach(o=>o.visible=v);setLabels(st.labels);
     const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);lab.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};size();
     const ro=new ResizeObserver(size);ro.observe(stage);
