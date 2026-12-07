@@ -23,7 +23,13 @@
 .mlbtn .ml-n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--lime);color:#14200a;font:700 12px/20px var(--font-mono);text-align:center}
 .mlbtn .ml-n[hidden]{display:none}
 @media (max-width:1100px){.mlbtn .ml-lbl{display:none}}
-@media (max-width:860px){.mlbtn{height:34px;min-width:34px;padding:0 8px}.mlbtn .ml-n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 4px}}
+/* phones: My list sits on the second header row, beside the search box and the Ask button */
+@media (max-width:860px){
+  .mlbtn{order:7;height:42px;width:40px;min-width:40px;padding:0}
+  .mlbtn .ml-n{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 4px}
+  .top:has(#mlbtn) .search{flex-basis:calc(100% - 104px)}
+  .top:has(#mlbtn):not(:has(.askbtn)) .search{flex-basis:calc(100% - 52px)}
+}
 
 /* pin cards */
 .peek .pk-acts{display:flex;gap:8px;flex-wrap:wrap}

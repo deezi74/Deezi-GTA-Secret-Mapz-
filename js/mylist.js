@@ -89,7 +89,9 @@ function render(el,o){
     const pool=items.concat(st.models?st.models[1]:[]);
     const recent=pool.filter(i=>isOn(i.id)&&at[i.id]).sort((a,b)=>at[b.id]-at[a.id]).slice(0,8);
     const ms=(byCat.missions||[]).filter(i=>i.order!=null).sort((a,b)=>(a.seq??a.order)-(b.seq??b.order));
-    const next=ms.find(i=>!isOn(i.id));
+    // next = first unticked mission after the furthest one ticked (players go in order), else the first unticked
+    let last=-1;ms.forEach((m,k)=>{if(isOn(m.id))last=k});
+    const next=ms.slice(last+1).find(i=>!isOn(i.id))||ms.find(i=>!isOn(i.id));
     const catLabel=i=>i.cat==='models'&&st.models?st.models[0].label:(o.cats.find(c=>c.id===i.cat)||{}).label||'';
     return `<div class="ml-top">
       <div class="ml-big"><b>${dn.toLocaleString()}</b><span>of ${tot.toLocaleString()} map items ticked off · ${pct(dn,tot)}%</span><div class="ml-bar big"><i style="width:${pct(dn,tot)}%"></i></div></div>
