@@ -2644,6 +2644,20 @@
    ]
   },
   {
+   "kind": "Ice cream truck",
+   "group": "service",
+   "sub": "service",
+   "models": [
+    "Brute Cherry Popper Boxville"
+   ],
+   "how": "Outside the Cherry Popper Ice Cream Company in Grassrivers.",
+   "pinned": 1,
+   "tips": [],
+   "src": [
+    "timesavergg-13f3db"
+   ]
+  },
+  {
    "kind": "School bus",
    "group": "service",
    "sub": "service",
@@ -2691,20 +2705,6 @@
    "src": [
     "playdayone-a08f23",
     "gtaboomcom-57757f"
-   ]
-  },
-  {
-   "kind": "Ice cream truck",
-   "group": "service",
-   "sub": "service",
-   "models": [
-    "Brute Cherry Popper Boxville"
-   ],
-   "how": "Outside the Cherry Popper Ice Cream Company in Grassrivers.",
-   "pinned": 0,
-   "tips": [],
-   "src": [
-    "timesavergg-13f3db"
    ]
   },
   {
@@ -3137,6 +3137,21 @@
    ]
   },
   {
+   "kind": "Swamp buggy",
+   "group": "other",
+   "sub": "other",
+   "models": [
+    "Bravado Swamp Blaster"
+   ],
+   "how": "Watson Bay and Grassrivers.",
+   "pinned": 2,
+   "tips": [],
+   "src": [
+    "wikigtavicom-19188b",
+    "gta6mapsnet-ecfa19"
+   ]
+  },
+  {
    "kind": "Cargo ship",
    "group": "other",
    "sub": "other",
@@ -3193,21 +3208,6 @@
     "wikigtavicom-19188b",
     "gta6mapsnet-ecfa19",
     "gameshedgeco-01a801"
-   ]
-  },
-  {
-   "kind": "Swamp buggy",
-   "group": "other",
-   "sub": "other",
-   "models": [
-    "Bravado Swamp Blaster"
-   ],
-   "how": "Watson Bay and Grassrivers.",
-   "pinned": 1,
-   "tips": [],
-   "src": [
-    "wikigtavicom-19188b",
-    "gta6mapsnet-ecfa19"
    ]
   },
   {

@@ -42,7 +42,7 @@ function pill(S,h){
 }
 function showKind(S,h,kind,sub){
   if(!S.kindOnly)saved=[...S.enabled];
-  S.kindOnly=kind;S.enabled=new Set(['vehicles:'+sub]);h.applyFilters();pill(S,h);
+  S.kindOnly=kind;S.enabled=new Set(['vehicles:'+sub,...S.items.filter(i=>i.kind===kind).map(i=>'vehicles:'+i.sub)]);h.applyFilters();pill(S,h);
   const pins=S.items.filter(i=>i.kind===kind);location.hash='map';
   setTimeout(()=>{if(pins.length===1)h.goMap(pins[0].id);else if(pins.length&&S.mode==='2d'&&S.m2&&window.LeonidaTiles){const ll=window.LeonidaTiles.ll,b=L.latLngBounds(pins.map(i=>ll(i.x,i.y)));S.m2.invalidate();S.m2.map.fitBounds(b.pad(.25),{maxZoom:5})}},120);
 }

@@ -201,11 +201,14 @@ for o in VN:
 import content_vehicles as CV
 VT_SUB = {"tow":"tow","work":"work","service":"service","emergency":"emergency","military":"special","other":"other"}
 VT = [o for o in NEW if o.get("kind") and o["set"].startswith("Vehicles: ")]
-have = {(N.norm(i["name"]), N.norm(i["area"])) for i in items.values() if i["cat"]=="vehicles"}
+have = {(N.norm(i["name"]), N.norm(i["area"])): i for i in items.values() if i["cat"]=="vehicles"}
 from collections import Counter as _C
 dupe = _C((o["kind"], N.norm(o["name"])) for o in VT if o.get("area"))
 for o in VT:
-    if not o.get("area") or (N.norm(o["name"]), N.norm(o["area"])) in have: continue   # general rules stay in the type table
+    if not o.get("area"): continue   # general rules stay in the type table
+    same = have.get((N.norm(o["name"]), N.norm(o["area"])))
+    if same:   # already pinned as a standout: tag it with its type so the type filter finds it
+        same.setdefault("kind", o["kind"]); continue
     g = o["set"].split(": ")[1]
     lm = CV.LM_ALIAS.get(o.get("landmark") or "", o.get("landmark") or "")
     near = bool(re.search(r"\bm from\b", o.get("spot") or ""))      # "about 200 m from X": X is only a reference point
