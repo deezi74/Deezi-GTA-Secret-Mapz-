@@ -1,0 +1,182 @@
+{
+ "id": "gta6-pawn-bucks",
+ "game": "gta6",
+ "name": "Buck's Jewelry & Pawn (storeroom and shutter entry)",
+ "kind": "pawn",
+ "applies_to": [
+  "Buck's Jewelry & Pawn"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Nerdschalk: Hit Buck's pawn shop walkthrough",
+   "url": "https://nerdschalk.com/hit-bucks-pawn-shop-walkthrough-gta-6/"
+  },
+  {
+   "title": "Bloxodes: GTA 6 pawn shops",
+   "url": "https://bloxodes.com/wiki/gta-6/pawn-shops"
+  },
+  {
+   "title": "FinalBoss: Smash n Grab and Stick Up locations",
+   "url": "https://finalboss.io/gta-6-smash-n-grab-locations"
+  }
+ ],
+ "summary": "Kelly County pawn shop on US-9. A roll-up loading shutter in the rear alley opens into a shelved storeroom; an office hallway and storage rooms lead to red double doors onto the shop floor, where an armed clerk stands behind the counter beside registers and glass cases.",
+ "payout": "$1,000 to $10,000 free roam; the story job paid $1,650 at Dunk's",
+ "unlock": "Story robbery with Lucia (Chapter 2), free roam after Coffee Break",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "storeroom",
+     "name": "Storeroom",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Office hallway",
+     "type": "hall",
+     "x": 7,
+     "y": 0,
+     "w": 3,
+     "d": 6
+    },
+    {
+     "id": "storage",
+     "name": "Storage room",
+     "type": "storage",
+     "x": 10,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "floor",
+     "name": "Shop floor",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 16,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 2,
+     "y": 0,
+     "len": 3,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 7.5,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 7,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 3,
+     "kind": "staff",
+     "label": "Storeroom employee"
+    },
+    {
+     "x": 6.5,
+     "y": 1,
+     "kind": "loot",
+     "label": "Collectible card on the right-hand shelves (story job)"
+    },
+    {
+     "x": 8.5,
+     "y": 8,
+     "kind": "staff",
+     "label": "Armed clerk behind the counter (reaches for a shotgun)"
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "kind": "cash",
+     "label": "Register"
+    },
+    {
+     "x": 11,
+     "y": 8,
+     "kind": "cash",
+     "label": "Register"
+    },
+    {
+     "x": 2,
+     "y": 10,
+     "kind": "cases",
+     "label": "Glass cases"
+    },
+    {
+     "x": 14,
+     "y": 10,
+     "kind": "cases",
+     "label": "Side-counter cases"
+    },
+    {
+     "x": 8,
+     "y": 11,
+     "kind": "cases",
+     "label": "Glass cases"
+    },
+    {
+     "x": 3.5,
+     "y": 0,
+     "kind": "exit",
+     "label": "Rear loading shutter (picked open; also the escape)"
+    },
+    {
+     "x": 8,
+     "y": 14,
+     "kind": "exit",
+     "label": "Front door (police arrive here)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Go round to the rear alley and pick the shutter lock.",
+  "Knock out the employee in the storeroom (they may get back up).",
+  "Move through the hallway to the red double doors.",
+  "Take down the armed clerk before the shotgun comes out.",
+  "Smash the cases and empty both registers.",
+  "Run back out through the shutter when police reach the front."
+ ],
+ "uncertain": "The walkthrough is the scripted story job; it mentions no safe, alarm or cameras, though free-roam pawn shops need the back safe looted. That Buck's Pawn Shop on US-9 is the map's Buck's Jewelry & Pawn is assumed."
+}

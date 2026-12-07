@@ -1,0 +1,287 @@
+{
+ "id": "gta6-jewelry-large",
+ "game": "gta6",
+ "name": "Large jewelry store (big floor, office with small and large safes)",
+ "kind": "jewelry",
+ "applies_to": [
+  "Icegem Diamonds & Watches",
+  "Roval Jewelry",
+  "Akoya Jewelers",
+  "Kowalski",
+  "Skala",
+  "Rococo Rich"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Mobalytics: GTA 6 large jewelry store heist",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-large-jewelry-store-heist"
+  },
+  {
+   "title": "TechWiser: GTA 6 jewelry store robbery guide and locations",
+   "url": "https://techwiser.com/gta-6-jewelry-store-robbery-guide-locations/"
+  },
+  {
+   "title": "KeenGamer: All 20 jewelry store locations in GTA 6",
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/"
+  },
+  {
+   "title": "Beebom: How to rob jewelry stores in GTA 6",
+   "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 robberies",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  }
+ ],
+ "summary": "A wide sales floor with cases in the middle, along both sides and behind the rear counter, watched by many ceiling cameras. Behind it a corridor links a back room with the camera system, an office that always has a small safe and sometimes a large one, and a side room where the code note often turns up. Icegem (Downtown), Roval (Decor District), Akoya (Ocean Beach / Vice Beach), Rococo Rich (Ocean Beach), Kowalski and Skala (Evergreen Shopping Mall, Leonard County).",
+ "payout": "$14,000 to $25,000",
+ "unlock": "After Yasmani's Jewelry Jobs (Chapter 3)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 26,
+   "d": 18,
+   "rooms": [
+    {
+     "id": "backroom",
+     "name": "Back room (camera system)",
+     "type": "security",
+     "x": 0,
+     "y": 0,
+     "w": 9,
+     "d": 5
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 9,
+     "y": 0,
+     "w": 8,
+     "d": 5
+    },
+    {
+     "id": "side",
+     "name": "Side room",
+     "type": "storage",
+     "x": 17,
+     "y": 0,
+     "w": 9,
+     "d": 5
+    },
+    {
+     "id": "hall",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 5,
+     "w": 26,
+     "d": 2
+    },
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 7,
+     "w": 26,
+     "d": 11
+    }
+   ],
+   "doors": [
+    {
+     "x": 26,
+     "y": 5.2,
+     "len": 1.6,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 12.5,
+     "y": 5,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 21,
+     "y": 5,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 12,
+     "y": 18,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 10,
+     "y": 1,
+     "kind": "safe",
+     "label": "Small office safe (opens without tools)"
+    },
+    {
+     "x": 15.5,
+     "y": 1,
+     "kind": "safe",
+     "label": "Large safe (code or sticky bomb)"
+    },
+    {
+     "x": 21,
+     "y": 2,
+     "kind": "loot",
+     "label": "Code sticky note, often in this adjacent room (not always)"
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "kind": "tapes",
+     "label": "Camera system box on a table (destroy footage)"
+    },
+    {
+     "x": 14.4,
+     "y": 6.6,
+     "kind": "alarm",
+     "label": "Alarm touchpad next to the doorway"
+    },
+    {
+     "x": 13,
+     "y": 3,
+     "kind": "guard",
+     "label": "Guard in the back office"
+    },
+    {
+     "x": 20,
+     "y": 6,
+     "kind": "guard",
+     "label": "Second guard (larger stores have two)"
+    },
+    {
+     "x": 4,
+     "y": 9,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 13,
+     "y": 9,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 22,
+     "y": 9,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 8,
+     "y": 15,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 18,
+     "y": 15,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 13,
+     "y": 12,
+     "kind": "cases",
+     "label": "Centre cases"
+    },
+    {
+     "x": 8,
+     "y": 12,
+     "kind": "cases",
+     "label": "Centre cases"
+    },
+    {
+     "x": 18,
+     "y": 12,
+     "kind": "cases",
+     "label": "Centre cases"
+    },
+    {
+     "x": 0.5,
+     "y": 12,
+     "kind": "cases",
+     "label": "Left wall cases"
+    },
+    {
+     "x": 25.5,
+     "y": 12,
+     "kind": "cases",
+     "label": "Right wall cases"
+    },
+    {
+     "x": 6,
+     "y": 7.8,
+     "kind": "cases",
+     "label": "Cases behind the rear counter"
+    },
+    {
+     "x": 20,
+     "y": 7.8,
+     "kind": "cases",
+     "label": "Cases behind the rear counter"
+    },
+    {
+     "x": 13,
+     "y": 9.5,
+     "kind": "staff",
+     "label": "Sales staff"
+    },
+    {
+     "x": 26,
+     "y": 6,
+     "kind": "exit",
+     "label": "Rear door (not every large store has a usable one)"
+    },
+    {
+     "x": 13,
+     "y": 18,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Check on the map that the store has a usable rear entrance; some large stores must be entered from the front.",
+  "Enter quietly with the Snap Gun and switch off the alarm touchpad and camera box before anything else; done this way, police are not called.",
+  "Deal with the back-office guards quietly.",
+  "Empty the small office safe, then open the large safe with the code note or a sticky bomb.",
+  "Work through the cases (centre, sides, behind the counter) holding the button to bag loot; you will rarely clear them all.",
+  "Leave before the timer runs out. Sell the bagged jewelry to a fence (Yasmani in Little Cuba pays best once unlocked)."
+ ],
+ "uncertain": "Guides say every large store differs, and they disagree on which stores are 'large' (one list calls Covgari and Legendary Custom Jewelry small). Room order, camera count and where the rear door sits are estimates."
+}

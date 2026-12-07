@@ -1,0 +1,186 @@
+{
+ "id": "gta6-store-convenience-small",
+ "game": "gta6",
+ "name": "Small convenience, 24/7 and liquor store",
+ "kind": "store",
+ "applies_to": [
+  "247 - Port Gellhorn",
+  "247 - Hamlet",
+  "247 - Belville",
+  "Ramon's Groceries",
+  "Leonida Key Lento Mini Mart",
+  "Uncle Jack's Liquor - Bayside",
+  "Uncle Jack's Liquor - Port Gellhorn",
+  "Uncle Jack's Liquor - Tequesta",
+  "Three Sheets Liquor",
+  "Dutch Courage",
+  "Zak's Liquor",
+  "Discount Liquors",
+  "Dale's Shopwell",
+  "Eager Beaver Express",
+  "Righto Cash & Carry",
+  "Tucker's Citrus Farms",
+  "Ma Tucker's Marmalades & Jams",
+  "Vetiver Minimarket",
+  "Sarena's Bargain Store",
+  "Randy's Big Gas Mart",
+  "Poppers Convenience Store",
+  "Hugo's Quick-Mart",
+  "XYZ Market",
+  "Wells Rosa"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "MeowDB: GTA 6 stick-ups",
+   "url": "https://meowdb.com/gta6/stick-ups"
+  },
+  {
+   "title": "MetaForge: Stick-ups, how to rob stores",
+   "url": "https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores"
+  },
+  {
+   "title": "Nerdschalk: How to rob a convenience store",
+   "url": "https://nerdschalk.com/how-to-rob-convenience-store-gta-6/"
+  },
+  {
+   "title": "GamesFuze: Best and safest way to rob stores",
+   "url": "https://gamesfuze.com/guides/gta-6-best-and-safest-way-to-rob-stores/"
+  },
+  {
+   "title": "Stealthy Gaming: GTA 6 robberies",
+   "url": "https://stealthygaming.com/?p=37561"
+  },
+  {
+   "title": "TheClick: GTA 6 stick-ups",
+   "url": "https://www.theclick.gg/?p=119044"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  }
+ ],
+ "summary": "A one-room shop with a checkout counter and register, often a locked back room with the alarm panel, a footage computer in a back office, and in some stores a safe whose code a staff member knows or is written down in back.",
+ "payout": "$50 to $3,000 take value; registers usually $40 to $300",
+ "unlock": "Stick-ups available from the start",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 12,
+   "d": 10,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back room",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "d": 3
+    },
+    {
+     "id": "office",
+     "name": "Back office",
+     "type": "office",
+     "x": 7,
+     "y": 0,
+     "w": 5,
+     "d": 3
+    },
+    {
+     "id": "floor",
+     "name": "Shop floor",
+     "type": "public",
+     "x": 0,
+     "y": 3,
+     "w": 12,
+     "d": 7
+    }
+   ],
+   "doors": [
+    {
+     "x": 5,
+     "y": 10,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 5,
+     "kind": "staff",
+     "label": "Clerk at the counter (some stores keep the clerk at the back)"
+    },
+    {
+     "x": 8,
+     "y": 5.8,
+     "kind": "cash",
+     "label": "Register"
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe (some stores; code from staff or a note in back)"
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "kind": "loot",
+     "label": "Written safe code, sometimes kept here"
+    },
+    {
+     "x": 6.6,
+     "y": 0.5,
+     "kind": "alarm",
+     "label": "White alarm panel"
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "kind": "tapes",
+     "label": "Footage computer"
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 6,
+     "y": 10,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Check security and take value on the map; start with low-security shops.",
+  "Mask up and aim at the clerk until the register is empty.",
+  "Use Focus to see which staff know the safe code, then threaten them.",
+  "Get into the back room (Snap Gun keeps it quiet) and open the safe.",
+  "Destroy the footage at the back-office computer.",
+  "Leave and lie low; the store closes for a while after a robbery."
+ ],
+ "uncertain": "Guides give only general notes for these shops; one roadside jam shop walkthrough shows just a counter and register. Rooms, alarm and safe positions are typical-for-type and many stores may lack a back room."
+}

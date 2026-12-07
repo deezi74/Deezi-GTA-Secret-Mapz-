@@ -1,0 +1,327 @@
+{
+ "id": "gta6-vault-fleeca-vcia",
+ "game": "gta6",
+ "name": "Fleeca VCIA airport branch (vault bank)",
+ "kind": "vault",
+ "applies_to": [
+  "Fleeca - VCIA"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Of Zen and Computing: How to rob a bank and vault in GTA 6 (Fleeca VCIA)",
+   "url": "https://www.ofzenandcomputing.com/how-to-rob-a-bank-vault-gta-6-easy-money-fleeca-vcia-guide/"
+  },
+  {
+   "title": "MetaForge: GTA 6 Fleeca VCIA airport bank job",
+   "url": "https://metaforge.app/gta-6/gta-6-fleeca-vcia-airport-bank-job"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "NoobFeed: GTA 6 all large bank locations",
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations"
+  }
+ ],
+ "summary": "Fleeca branch by Vice City International Airport, next to the X Hotel: a side exterior door into a back section with a guard room, security room and offices, a back corridor ending at the vault, and a green door onto the tellers. You take the vault trolley and boxes, two office safes and the drawers.",
+ "payout": "$100k to $150k",
+ "unlock": "Vault: end of Chapter 4, after the optional mission That's Where The Money Is... (drawer and safe open after Credit Check)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 34,
+   "d": 26,
+   "rooms": [
+    {
+     "id": "entry",
+     "name": "Back entry room",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "security",
+     "name": "Security room",
+     "type": "security",
+     "x": 8,
+     "y": 0,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "backoffice",
+     "name": "Back office (tall black safe)",
+     "type": "office",
+     "x": 16,
+     "y": 0,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 28,
+     "y": 0,
+     "w": 6,
+     "d": 11
+    },
+    {
+     "id": "sideoffice",
+     "name": "Side office (grey safe, copier)",
+     "type": "office",
+     "x": 0,
+     "y": 8,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "corridor",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 8,
+     "y": 8,
+     "w": 20,
+     "d": 3
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 8,
+     "y": 11,
+     "w": 26,
+     "d": 5
+    },
+    {
+     "id": "lobby",
+     "name": "Banking floor",
+     "type": "public",
+     "x": 0,
+     "y": 16,
+     "w": 34,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 3,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 12,
+     "y": 8,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 8,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 28,
+     "y": 9,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 8,
+     "y": 9,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 11,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 16,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 16,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 15,
+     "y": 26,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 31,
+     "y": 8,
+     "kind": "vault",
+     "label": "Vault at the end of the back corridor; open only while the van guard is inside"
+    },
+    {
+     "x": 31,
+     "y": 5,
+     "kind": "loot",
+     "label": "Trolley of marked bills"
+    },
+    {
+     "x": 33.5,
+     "y": 2,
+     "kind": "loot",
+     "label": "Deposit boxes along the walls"
+    },
+    {
+     "x": 26.5,
+     "y": 1,
+     "kind": "safe",
+     "label": "Tall black safe (about $16k in one run). Office safe code is random and changes each run (read it on site); guides saw different codes; a sticky bomb also works"
+    },
+    {
+     "x": 1,
+     "y": 9.5,
+     "kind": "safe",
+     "label": "Small grey safe on the cabinet by the photocopier"
+    },
+    {
+     "x": 14,
+     "y": 2,
+     "kind": "loot",
+     "label": "Office computer whose inbox can show the safe code"
+    },
+    {
+     "x": 10,
+     "y": 6.5,
+     "kind": "tapes",
+     "label": "CCTV recorder"
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "kind": "alarm",
+     "label": "Alarm panel area; the alarm rises fast at this branch"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "guard",
+     "label": "Guard who may wait in the first room"
+    },
+    {
+     "x": 30,
+     "y": 10,
+     "kind": "guard",
+     "label": "Guards to clear before the vault"
+    },
+    {
+     "x": 1,
+     "y": 17,
+     "kind": "camera",
+     "label": "Banking-floor camera (cloud icon cameras must be shot)"
+    },
+    {
+     "x": 27,
+     "y": 9.5,
+     "kind": "camera",
+     "label": "Corridor camera"
+    },
+    {
+     "x": 18,
+     "y": 11.5,
+     "kind": "staff",
+     "label": "Green door onto the tellers"
+    },
+    {
+     "x": 14,
+     "y": 14,
+     "kind": "cash",
+     "label": "Teller drawers"
+    },
+    {
+     "x": 26,
+     "y": 14,
+     "kind": "cash",
+     "label": "Teller drawers"
+    },
+    {
+     "x": 17,
+     "y": 25.5,
+     "kind": "van",
+     "label": "Van parks outside the front doors under the canopy by the X Hotel"
+    },
+    {
+     "x": 0.5,
+     "y": 4,
+     "kind": "exit",
+     "label": "Side exterior door into the back section (quiet route)"
+    },
+    {
+     "x": 17,
+     "y": 25.5,
+     "kind": "exit",
+     "label": "Front doors up the steps from the car park"
+    },
+    {
+     "x": 30,
+     "y": 25,
+     "kind": "getaway",
+     "label": "Swap cars in the airport car parks"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Follow the van to the airport branch and let it park under the canopy.",
+  "Use the side exterior door into the back section and knock out the first guard.",
+  "Read the code on the office PC or take it from a guard or note.",
+  "Open the grey side-office safe and the tall black back-office safe.",
+  "Clear the corridor guards and loot the vault trolley and boxes during the window.",
+  "Step through the green door for the teller drawers if time allows.",
+  "Drive off and change cars in the airport car parks."
+ ],
+ "uncertain": "The two main guides describe different routes (side door into the back section vs front steps and a Staff Only door) and neither places the vault exactly beyond the end of the corridor. One reported code is said to be random per save, so none is given. Sizes are estimates."
+}

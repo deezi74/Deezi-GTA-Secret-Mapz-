@@ -1,0 +1,191 @@
+{
+ "id": "gtao-fleeca-job",
+ "game": "gtao",
+ "name": "Fleeca branch, Great Ocean Highway (The Fleeca Job)",
+ "kind": "heist",
+ "applies_to": [
+  "Fleeca, Great Ocean Highway, Banham Canyon"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "gta.wiki: The Fleeca Job",
+   "url": "https://gta.wiki/w/The_Fleeca_Job"
+  },
+  {
+   "title": "GTA BOOM: The Fleeca Job",
+   "url": "https://www.gtaboom.com/GTA_Online_Heist:_The_Fleeca_Job"
+  },
+  {
+   "title": "gta.wiki: Fleeca",
+   "url": "https://gta.wiki/w/Fleeca"
+  }
+ ],
+ "summary": "The two-player heist: hack the branch security, shoot out four ceiling cameras, keep the teller cowed and drill safe deposit box 167 at the back of the vault.",
+ "payout": "$100,625 / $201,250 / $251,563 (Easy/Normal/Hard repeat); up to $377,344 first time in a week",
+ "unlock": "Finale after the Scope Out and Kuruma setups",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 20,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 14,
+     "d": 8
+    },
+    {
+     "id": "counter",
+     "name": "Teller counter",
+     "type": "staff",
+     "x": 0,
+     "y": 2,
+     "w": 14,
+     "d": 4
+    },
+    {
+     "id": "hall",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "d": 2
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 14,
+     "y": 6,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "vault",
+     "name": "Vault and deposit boxes",
+     "type": "vault",
+     "x": 14,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 0.2,
+     "len": 1.6,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 14,
+     "y": 9,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.5,
+     "y": 6.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 13.5,
+     "y": 6.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 0.5,
+     "y": 13.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 13.5,
+     "y": 13.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "staff",
+     "label": "Teller (trips the alarm if intimidation drops)"
+    },
+    {
+     "x": 16,
+     "y": 2,
+     "kind": "vault",
+     "label": "Round vault door"
+    },
+    {
+     "x": 18,
+     "y": 3,
+     "kind": "drill",
+     "label": "Deposit box 167 (drilled in the Fleeca Job)"
+    },
+    {
+     "x": 7,
+     "y": 13.5,
+     "kind": "exit",
+     "label": "Front doors"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "kind": "panel",
+     "label": "Security system hacked by the driller"
+    },
+    {
+     "x": 7,
+     "y": 14,
+     "kind": "van",
+     "label": "Armored Kuruma parked out front"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Drive the armored Kuruma to the branch.",
+  "Driller hacks the security system and opens the vault from a phone.",
+  "Driver shoots out the four ceiling cameras and keeps the witnesses down; killing one fails the job.",
+  "Driller walks to the deposit boxes at the back and drills box 167, easing off when the drill overheats.",
+  "The alarm sounds when the box is out: both get in the Kuruma with three stars.",
+  "Drive to the bridge near Fort Zancudo for the Cargobob pickup."
+ ],
+ "uncertain": "Guides do not draw the branch; the vault sits at the back but its exact side is assumed. Sizes are estimates."
+}

@@ -1,0 +1,208 @@
+{
+ "id": "gta6-payday-little-cuba",
+ "game": "gta6",
+ "name": "Payday Loans Store, Little Cuba (high security)",
+ "kind": "payday",
+ "applies_to": [
+  "Payday Loans Store (Little Cuba)"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "KeenGamer: All 7 Payday Loan locations and payouts",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/"
+  },
+  {
+   "title": "AltChar: All Payday Loan store locations",
+   "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU"
+  },
+  {
+   "title": "PowerPyx: Yasmani's Payday Loan jobs",
+   "url": "https://www.powerpyx.com/?p=381220"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  }
+ ],
+ "summary": "The richest of the seven loan stores and the only high-security one: armed guards in the lobby open fire once you draw on the teller and must be cleared before the back-room safe; otherwise it follows the teller-counter and back-room pattern.",
+ "payout": "$15,000 to $25,000",
+ "unlock": "After Credit Check (Chapter 3)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back room (safe)",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "d": 4
+    },
+    {
+     "id": "sec",
+     "name": "Security room",
+     "type": "security",
+     "x": 7,
+     "y": 0,
+     "w": 4,
+     "d": 4
+    },
+    {
+     "id": "hall",
+     "name": "Rear hall",
+     "type": "hall",
+     "x": 11,
+     "y": 0,
+     "w": 5,
+     "d": 4
+    },
+    {
+     "id": "teller",
+     "name": "Behind the teller counter",
+     "type": "staff",
+     "x": 0,
+     "y": 4,
+     "w": 16,
+     "d": 2
+    },
+    {
+     "id": "lobby",
+     "name": "Customer lobby",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 16,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 8.5,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 13,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 16,
+     "y": 1,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "keycard"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 5,
+     "kind": "staff",
+     "label": "Teller"
+    },
+    {
+     "x": 8,
+     "y": 6,
+     "kind": "cash",
+     "label": "Counter cash"
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "kind": "guard",
+     "label": "Armed guard"
+    },
+    {
+     "x": 13,
+     "y": 9,
+     "kind": "guard",
+     "label": "Armed guard"
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "kind": "safe",
+     "label": "Back-room safe with marked bills"
+    },
+    {
+     "x": 6.4,
+     "y": 1,
+     "kind": "alarm",
+     "label": "White alarm panel"
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "kind": "tapes",
+     "label": "Recorder (destroy footage)"
+    },
+    {
+     "x": 4,
+     "y": 10,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 12,
+     "y": 10,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 16,
+     "y": 1.6,
+     "kind": "exit",
+     "label": "Rear door (may be keypad-locked; blowing it trips the alarm)"
+    },
+    {
+     "x": 8,
+     "y": 14,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Bring a partner and armor; guards start shooting when you threaten the teller.",
+  "Hold the guards at gunpoint until they kneel, or take them out first.",
+  "Take the counter cash from the teller.",
+  "Disable the alarm panel and destroy the footage.",
+  "Open the back-room safe once the guards are cleared.",
+  "Escape and fence the marked bills with Yasmani."
+ ],
+ "uncertain": "Guides give only the payout, security level and the guards; rooms, guard count and positions and the door type are typical-for-type guesses."
+}

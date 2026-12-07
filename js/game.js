@@ -42,7 +42,7 @@ async function boot(){
 const listCats=()=>S.cats.filter(c=>c.list!==false);
 function renderNav(){
   const g=S.cfg.guides||[];
-  $('#nav').innerHTML=`<a href="#map">Map</a><a href="#mylist">My list</a>`+listCats().map(c=>`<a href="#${c.id}">${esc(c.nav||c.label)}</a>`).join('')+(g.length||S.cfg.approach||S.ksOn?`<a href="#guides">Guides</a>`:'');
+  $('#nav').innerHTML=`<a href="#map">Map</a><a href="#mylist">My list</a>`+listCats().map(c=>`<a href="#${c.id}">${esc(c.nav||c.label)}</a>`).join('')+(g.length||S.cfg.approach||S.ksOn?`<a href="#guides">Guides</a>`:'')+(({gtav:1,gtao:1,rdr2:1})[GID]?`<a href="index.html#inside?game=${GID}">Inside 3D</a>`:'');
 }
 function renderChips(){
   const el=$('#chips');

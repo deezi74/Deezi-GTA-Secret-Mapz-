@@ -1,0 +1,146 @@
+{
+ "id": "gtav-ltd-store",
+ "game": "gtav",
+ "name": "LTD gas station store (hold-up)",
+ "kind": "gas",
+ "applies_to": [
+  "LTD, Grapeseed Main Street, Grapeseed",
+  "LTD, North Rockford Drive and Banham Canyon Drive, Richman Glen",
+  "LTD, West Mirror Drive and Mirror Park Boulevard, Mirror Park",
+  "LTD, Ginger Street and Lindsay Circus, Little Seoul",
+  "LTD, Grove Street and Davis Avenue, Davis"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "GTABase: Store Robberies",
+   "url": "https://www.gtabase.com/gta-online/jobs/store-robberies"
+  }
+ ],
+ "summary": "A LTD gas-station shop with aisles, one counter with two registers, and staff-only rooms at the back. You hold up the clerk for the register cash.",
+ "payout": "$1,000 to $3,000, plus up to $500 from the second register",
+ "unlock": "Available from the start",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 18,
+   "d": 13,
+   "rooms": [
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 13,
+     "d": 9
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "type": "staff",
+     "x": 13,
+     "y": 4,
+     "w": 5,
+     "d": 9
+    },
+    {
+     "id": "back",
+     "name": "Back stock room",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 4
+    },
+    {
+     "id": "office",
+     "name": "Staff room",
+     "type": "office",
+     "x": 12,
+     "y": 0,
+     "w": 6,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 4,
+     "y": 13,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 15,
+     "y": 4,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 15.5,
+     "y": 10,
+     "kind": "cash",
+     "label": "Main register"
+    },
+    {
+     "x": 15.5,
+     "y": 6,
+     "kind": "cash",
+     "label": "Second register (shoot it for up to $500 more)"
+    },
+    {
+     "x": 16.5,
+     "y": 4.5,
+     "kind": "staff",
+     "label": "Clerk behind the counter; may refuse or pull a gun"
+    },
+    {
+     "x": 17.5,
+     "y": 12.5,
+     "kind": "camera",
+     "label": "Camera above the counter (not described by guides)"
+    },
+    {
+     "x": 5,
+     "y": 12.5,
+     "kind": "exit",
+     "label": "Front door"
+    },
+    {
+     "x": 1.5,
+     "y": 0.5,
+     "kind": "exit",
+     "label": "Rear stock door (not used in robberies)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Put on a mask and walk in.",
+  "Aim at the clerk; shout or shoot shelves to speed up the bagging.",
+  "Watch for customers or the clerk fighting back.",
+  "Optionally shoot open the second register.",
+  "Leave with a two-star wanted level; repeated jobs in the same mask raise it."
+ ],
+ "uncertain": "Guides list locations and mechanics only. Back rooms, back-room safes and camera positions are not described; the layout is typical-for-type. The payout figures come from a GTA Online page and may differ in story mode. Sizes are estimates."
+}

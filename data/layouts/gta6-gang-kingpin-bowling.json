@@ -1,0 +1,188 @@
+{
+ "id": "gta6-gang-kingpin-bowling",
+ "game": "gta6",
+ "name": "Kingpin Bowling",
+ "kind": "gang",
+ "applies_to": [
+  "Kingpin Bowling"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "PowerPyx: Hit Kingpin Bowling walkthrough",
+   "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough"
+  },
+  {
+   "title": "Playnews: Kingpin Bowling safe code",
+   "url": "https://www.playnews.gg/en/guides/kingpin-bowling-safe-code-in-gta-6-where-to-find-it-and-what-s-inside"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A Kolt & Associates bowling alley in south Port Gellhorn; the east side holds a shotgun, a watch and an office safe.",
+ "payout": "$15,100 to $25,600 (map card range)",
+ "unlock": "Chapter 2 story job Hit Kingpin Bowling after Coffee Break; later a repeatable operation",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 50,
+   "d": 34,
+   "rooms": [
+    {
+     "id": "lanes",
+     "name": "Bowling lanes",
+     "type": "public",
+     "x": 0,
+     "y": 0,
+     "w": 34,
+     "d": 20
+    },
+    {
+     "id": "conc",
+     "name": "Concourse",
+     "type": "public",
+     "x": 0,
+     "y": 20,
+     "w": 34,
+     "d": 14
+    },
+    {
+     "id": "pool",
+     "name": "Pool room",
+     "type": "public",
+     "x": 34,
+     "y": 0,
+     "w": 16,
+     "d": 8
+    },
+    {
+     "id": "store",
+     "name": "Shoe and stock room",
+     "type": "storage",
+     "x": 34,
+     "y": 8,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "safe",
+     "name": "Small office",
+     "type": "office",
+     "x": 40,
+     "y": 8,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "bh",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 34,
+     "y": 16,
+     "w": 16,
+     "d": 8
+    },
+    {
+     "id": "se",
+     "name": "Southeast room",
+     "type": "staff",
+     "x": 34,
+     "y": 24,
+     "w": 16,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 14,
+     "y": 34,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 34,
+     "y": 22,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 44,
+     "y": 16,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 42,
+     "y": 8,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 42,
+     "y": 24,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 42,
+     "y": 4,
+     "kind": "loot",
+     "label": "Gutterball Moreland 850 shotgun on the pool table"
+    },
+    {
+     "x": 46,
+     "y": 12,
+     "kind": "safe",
+     "label": "Office safe (code 0300 from the Brooks Boatworks note, or sticky bombs)"
+    },
+    {
+     "x": 46,
+     "y": 32,
+     "kind": "loot",
+     "label": "Crowex Octane watch on a small corner table"
+    },
+    {
+     "x": 15,
+     "y": 25,
+     "kind": "guard",
+     "label": "Kolt gang members throughout"
+    },
+    {
+     "x": 16,
+     "y": 33.5,
+     "kind": "exit",
+     "label": "Front entrance"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Buy sticky bombs or get the code 0300 from the Brooks Boatworks note.",
+  "Stock up on armor and Zombix.",
+  "Fight or sneak into the alley.",
+  "Take the watch from the southeast room.",
+  "Take the shotgun from the pool table.",
+  "Open the office safe.",
+  "Escape the two-star wanted level."
+ ],
+ "uncertain": "Interior beyond the east rooms is not described; lanes and concourse are typical-for-type."
+}

@@ -1,0 +1,122 @@
+{
+ "id": "gta6-fastfood-hanks-waffles",
+ "game": "gta6",
+ "name": "Hank's Waffles diner",
+ "kind": "fastfood",
+ "applies_to": [
+  "Hank's Waffles"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Nerdschalk: Rob the diner",
+   "url": "https://nerdschalk.com/rob-diner-gta-6/"
+  },
+  {
+   "title": "All Things How: How store, diner and jewelry heists work",
+   "url": "https://allthings.how/gta-6-robberies-how-store-diner-and-jewelry-heists-work/"
+  },
+  {
+   "title": "MeowDB: GTA 6 stick-ups",
+   "url": "https://meowdb.com/gta6/stick-ups"
+  },
+  {
+   "title": "MetaForge: Stick-ups, how to rob stores",
+   "url": "https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores"
+  }
+ ],
+ "summary": "A diner with booths along the room, a pay counter with a register under a 'PAY HERE' sign, and a second register by the kitchen window; you take both registers and their drawers on a short timer and leave by the front door.",
+ "payout": "Roughly $500 across both registers and drawers in the story robbery",
+ "unlock": "Story robbery (flashback with Jason and Lucia); listed as a stick-up afterwards",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 18,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "kitchen",
+     "name": "Kitchen",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 18,
+     "d": 4
+    },
+    {
+     "id": "diner",
+     "name": "Dining room",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 18,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 8,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 15,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "cash",
+     "label": "Register under the 'PAY HERE' sign, with cash on the counter"
+    },
+    {
+     "x": 9,
+     "y": 4.4,
+     "kind": "cash",
+     "label": "Second register by the kitchen window, with a cash drawer"
+    },
+    {
+     "x": 6,
+     "y": 5.5,
+     "kind": "staff",
+     "label": "Counter staff"
+    },
+    {
+     "x": 1,
+     "y": 9,
+     "kind": "loot",
+     "label": "Booths along the wall"
+    },
+    {
+     "x": 17,
+     "y": 9,
+     "kind": "loot",
+     "label": "Booths along the wall"
+    },
+    {
+     "x": 9,
+     "y": 12,
+     "kind": "exit",
+     "label": "Front door to the car"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Cover your face before going in.",
+  "Have one partner keep the customers down while the other collects.",
+  "Walk past the booths to the 'PAY HERE' register and take it and the counter cash.",
+  "Move to the register by the kitchen window and empty its drawer.",
+  "Grab any loose cash and get out before the minute-long timer runs out; expect a shootout at the door."
+ ],
+ "uncertain": "No guide describes the kitchen, back room, safe, alarm or cameras; the kitchen strip and booth spots are estimates. Other restaurant stick-ups (Marbles in Key Lento) have no described interior."
+}

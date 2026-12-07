@@ -1,0 +1,253 @@
+{
+ "id": "gta6-jewelry-blanc-giroux",
+ "game": "gta6",
+ "name": "Blanc & Giroux (two-floor store)",
+ "kind": "jewelry",
+ "applies_to": [
+  "Blanc & Giroux"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GamesFuze: How to rob the Blanc & Giroux jewelry store",
+   "url": "https://gamesfuze.com/guides/gta-6-how-to-rob-the-blanc-giroux-jewelry-store/"
+  },
+  {
+   "title": "KeenGamer: All 20 jewelry store locations in GTA 6",
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/"
+  },
+  {
+   "title": "TechWiser: GTA 6 jewelry store robbery guide and locations",
+   "url": "https://techwiser.com/gta-6-jewelry-store-robbery-guide-locations/"
+  },
+  {
+   "title": "Beebom: How to rob jewelry stores in GTA 6",
+   "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/"
+  }
+ ],
+ "summary": "Decor District store on two floors. The ground floor is a sales floor with a clerk and a guard by the stairs; upstairs has more cases, another guard, and a locked rear door to the back office with the alarm panel and safe, and a CCTV room at the very back where the code note sits.",
+ "payout": "$14,000 to $25,000",
+ "unlock": "After Yasmani's Jewelry Jobs (Chapter 3); Snap Gun for the upstairs door",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 16,
+     "d": 10
+    },
+    {
+     "id": "stairs",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 12,
+     "y": 1,
+     "w": 4,
+     "d": 3
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 12.5,
+     "y": 4,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 8,
+     "kind": "staff",
+     "label": "Clerk"
+    },
+    {
+     "x": 11,
+     "y": 5,
+     "kind": "guard",
+     "label": "Guard by the stairs"
+    },
+    {
+     "x": 14,
+     "y": 2.5,
+     "kind": "stairs",
+     "label": "Stairs up"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "kind": "cases",
+     "label": "Display cases"
+    },
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "cases",
+     "label": "Display cases"
+    },
+    {
+     "x": 13,
+     "y": 9,
+     "kind": "cases",
+     "label": "Display cases"
+    },
+    {
+     "x": 8,
+     "y": 14,
+     "kind": "exit",
+     "label": "Front door (entry and exit)"
+    }
+   ]
+  },
+  {
+   "name": "Upper floor",
+   "level": 1,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "cctv",
+     "name": "CCTV room",
+     "type": "security",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "d": 4
+    },
+    {
+     "id": "office",
+     "name": "Back office",
+     "type": "office",
+     "x": 4,
+     "y": 0,
+     "w": 8,
+     "d": 4
+    },
+    {
+     "id": "stairs",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 12,
+     "y": 1,
+     "w": 4,
+     "d": 3
+    },
+    {
+     "id": "upper",
+     "name": "Upper sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 16,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 12.5,
+     "y": 4,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 4,
+     "y": 1.5,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 11.5,
+     "y": 5.5,
+     "kind": "guard",
+     "label": "Guard at the top of the stairs"
+    },
+    {
+     "x": 14,
+     "y": 2.5,
+     "kind": "stairs",
+     "label": "Stairs down"
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "kind": "staff",
+     "label": "Worker just behind the back door, usually on a phone"
+    },
+    {
+     "x": 11.6,
+     "y": 2.5,
+     "kind": "alarm",
+     "label": "Security system on the right-hand wall as you enter"
+    },
+    {
+     "x": 6,
+     "y": 1,
+     "kind": "safe",
+     "label": "Back-office safe (code varies per player and repeat)"
+    },
+    {
+     "x": 1.2,
+     "y": 1,
+     "kind": "tapes",
+     "label": "CCTV system (destroy footage)"
+    },
+    {
+     "x": 2.6,
+     "y": 1,
+     "kind": "loot",
+     "label": "Safe-code note next to the CCTV"
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "kind": "cases",
+     "label": "Upstairs cases"
+    },
+    {
+     "x": 9,
+     "y": 10,
+     "kind": "cases",
+     "label": "Upstairs cases"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Enter through the front door; deal with the clerk and the guard beside the stairs.",
+  "Head upstairs and take out the guard waiting at the top.",
+  "Open the rear door with the Snap Gun and subdue the distracted worker behind it.",
+  "Disarm the security system on the right wall of the back office.",
+  "Walk past the safe to the CCTV room at the back, destroy the footage and read the code note.",
+  "Return and open the safe.",
+  "Smash the cases on both floors (Focus shows which still hold items) and leave by the front. Sell the bagged jewelry to a fence (Yasmani in Little Cuba pays best once unlocked)."
+ ],
+ "uncertain": "Only one guide describes the interior; it gives no back exit, ceiling cameras or ground-floor back room. One list calls the store small, which does not match the two floors. Sizes are estimates."
+}

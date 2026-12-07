@@ -1,0 +1,281 @@
+{
+ "id": "gta6-large-vault-bank",
+ "game": "gta6",
+ "name": "Big vault bank (typical plan)",
+ "kind": "vault",
+ "applies_to": [
+  "Fleeca - Downtown",
+  "Fleeca - Ocean Beach",
+  "Lombank - Ocean Beach (second vault)",
+  "Other big bank jobs (Ocean Beach, Downtown, Tequesta)"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "MagicGameWorld: That's Where the Money Is walkthrough",
+   "url": "https://www.magicgameworld.com/gta-6-thats-where-the-money-is-walkthrough-how-to-unlock-bank-vault-robberies/"
+  },
+  {
+   "title": "PC Gamer: GTA 6 vault, how to open them",
+   "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-vault-how-to-open/"
+  },
+  {
+   "title": "Of Zen and Computing: How to rob a bank and vault in GTA 6",
+   "url": "https://www.ofzenandcomputing.com/how-to-rob-a-bank-vault-gta-6-easy-money-fleeca-vcia-guide/"
+  },
+  {
+   "title": "GameLeap: GTA 6 Robberies guide",
+   "url": "https://www.gameleap.com/articles/gta-6-robberies-bank-jobs"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "NoobFeed: GTA 6 all large bank locations",
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations"
+  },
+  {
+   "title": "MetaForge: GTA 6 bank robbery locations, every bank job and vault",
+   "url": "https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault"
+  },
+  {
+   "title": "Bloxodes: GTA 6 bank jobs",
+   "url": "https://bloxodes.com/wiki/gta-6/bank-jobs"
+  },
+  {
+   "title": "KeenGamer: GTA 6 best bank robbery guide",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-best-bank-robbery-guide/"
+  },
+  {
+   "title": "GamesRadar: GTA 6 vaults",
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-vaults/"
+  },
+  {
+   "title": "XboxPlay: GTA 6 how to stealth rob banks",
+   "url": "https://xboxplay.games/gta-6/gta-6-how-to-stealth-rob-banks-no-alarm-guide-77617"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 Robberies guide",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 Robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "Wikily: GTA 6 how to rob banks and stores",
+   "url": "https://wikily.gg/gta-6/guides/how-to-rob-banks-and-stores"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  }
+ ],
+ "summary": "A big branch with drawers, an office safe and a vault that only opens while an armored-van guard is delivering; the vault holds a cash cart and deposit boxes. Used for the vault banks no guide maps room by room: Fleeca - Downtown, Fleeca - Ocean Beach, Lombank - Ocean Beach (second vault).",
+ "payout": "About $80,000 in the mission; vault banks $65,000 to $205,000",
+ "unlock": "Chapter 4, That's Where The Money Is (after VCIA Takedown)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 34,
+   "d": 26,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Banking hall",
+     "type": "public",
+     "x": 0,
+     "y": 12,
+     "w": 20,
+     "d": 14
+    },
+    {
+     "id": "counter",
+     "name": "Teller counter",
+     "type": "staff",
+     "x": 20,
+     "y": 12,
+     "w": 14,
+     "d": 14
+    },
+    {
+     "id": "rest",
+     "name": "Restricted back hall",
+     "type": "hall",
+     "x": 0,
+     "y": 8,
+     "w": 34,
+     "d": 4
+    },
+    {
+     "id": "offices",
+     "name": "Offices",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "sec",
+     "name": "Security room",
+     "type": "security",
+     "x": 12,
+     "y": 0,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "vault",
+     "name": "Vault room",
+     "type": "vault",
+     "x": 20,
+     "y": 0,
+     "w": 14,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 8,
+     "y": 26,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 22,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 15,
+     "y": 8,
+     "len": 2,
+     "axis": "x",
+     "kind": "keycard"
+    },
+    {
+     "x": 25,
+     "y": 8,
+     "len": 4,
+     "axis": "x",
+     "kind": "vault"
+    },
+    {
+     "x": 34,
+     "y": 9,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 2,
+     "kind": "safe",
+     "label": "Office safe with keypad; code in the office computer inbox"
+    },
+    {
+     "x": 16,
+     "y": 2,
+     "kind": "guard",
+     "label": "Security room guards; clear before reading the computer"
+    },
+    {
+     "x": 17,
+     "y": 4,
+     "kind": "tapes",
+     "label": "Camera recorder"
+    },
+    {
+     "x": 30,
+     "y": 2,
+     "kind": "cash",
+     "label": "Cash cart of marked bills"
+    },
+    {
+     "x": 24,
+     "y": 1,
+     "kind": "loot",
+     "label": "Safe deposit boxes and lockboxes; shoot or blow open"
+    },
+    {
+     "x": 26,
+     "y": 5,
+     "kind": "guard",
+     "label": "Armored-car guard who opens the vault; subdue him inside"
+    },
+    {
+     "x": 27,
+     "y": 7,
+     "kind": "vault",
+     "label": "Vault door: only opens while the van guard delivers"
+    },
+    {
+     "x": 24,
+     "y": 20,
+     "kind": "cash",
+     "label": "Cash drawers"
+    },
+    {
+     "x": 10,
+     "y": 20,
+     "kind": "guard",
+     "label": "Lobby guards"
+    },
+    {
+     "x": 20,
+     "y": 13,
+     "kind": "camera",
+     "label": "Cloud cameras"
+    },
+    {
+     "x": 1,
+     "y": 12,
+     "kind": "alarm",
+     "label": "Alarm gives an instant four-star wanted level"
+    },
+    {
+     "x": 33.5,
+     "y": 10,
+     "kind": "exit",
+     "label": "Side door into the back hall (Snap Gun); some branches have a roll-up door"
+    },
+    {
+     "x": 10,
+     "y": 25.5,
+     "kind": "van",
+     "label": "Armored van parked out front; second guard watches it; sticky bomb its rear door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Wait at Cafe Orquidea in Ocean Beach (mission) or buy a van tip from Yasmani.",
+  "Tail the armored van at a distance until it parks at the bank.",
+  "Follow the guard in while he takes the case to the vault.",
+  "Mask up and start; enter through the side or roll-up door if possible.",
+  "Blow the back doorway, subdue the van guard and take the cart of marked bills.",
+  "Loot deposit boxes, drawers, the office safe and the van's rear door if time allows.",
+  "Leave by the front with a four-star wanted level; break line of sight and swap cars."
+ ],
+ "uncertain": "The mission's bank is not named in the guide; the large-bank list does not give names for most branches. Positions of offices and the security room are estimates."
+}

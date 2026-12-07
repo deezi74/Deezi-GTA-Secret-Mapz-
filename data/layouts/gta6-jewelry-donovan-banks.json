@@ -1,0 +1,249 @@
+{
+ "id": "gta6-jewelry-donovan-banks",
+ "game": "gta6",
+ "name": "Donovan Banks & Co.",
+ "kind": "jewelry",
+ "applies_to": [
+  "Donovan Banks & Co."
+ ],
+ "basis": "guide",
+ "confidence": "high",
+ "sources": [
+  {
+   "title": "Mobalytics: GTA 6 Donovan Banks & Co jewelry store heist",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-donovan-banks-co-jewelry-store-heist"
+  },
+  {
+   "title": "GamesFuze: How to rob Donovan Banks and get the Amethyst Necklace",
+   "url": "https://gamesfuze.com/guides/gta-6-how-to-rob-donovan-banks-and-get-amethyst-necklace/"
+  },
+  {
+   "title": "KeenGamer: Yasmani's Jewelry Jobs safe codes and Snap Gun walkthrough",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-yasmanis-jewelry-jobs-all-3-safe-codes-and-snap-gun-walkthrough/"
+  },
+  {
+   "title": "KeenGamer: All 20 jewelry store locations in GTA 6",
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/"
+  },
+  {
+   "title": "TechWiser: GTA 6 jewelry store robbery guide and locations",
+   "url": "https://techwiser.com/gta-6-jewelry-store-robbery-guide-locations/"
+  }
+ ],
+ "summary": "Peacock Bay store, reached from a rear parking lot off the Interstate 97 exit. A back area with an assistant and a guard leads to a small office with the security panel and CCTV desk, and a long back hallway with a large safe halfway down; the sales floor has cases on both sides, a guard, an employee and a register. In Yasmani's Jewelry Jobs the safe holds an amethyst necklace.",
+ "payout": "$14,000 to $25,000 in free roam; the mission necklace sells to Yasmani for $4,700",
+ "unlock": "Third store in Yasmani's Jewelry Jobs (Chapter 3); free-roam robbery afterwards",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 22,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back area",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 7
+    },
+    {
+     "id": "office",
+     "name": "Security office",
+     "type": "office",
+     "x": 8,
+     "y": 0,
+     "w": 6,
+     "d": 4
+    },
+    {
+     "id": "store",
+     "name": "Back storage",
+     "type": "storage",
+     "x": 14,
+     "y": 0,
+     "w": 8,
+     "d": 4
+    },
+    {
+     "id": "hall",
+     "name": "Long back hallway",
+     "type": "hall",
+     "x": 8,
+     "y": 4,
+     "w": 14,
+     "d": 3
+    },
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 7,
+     "w": 22,
+     "d": 9
+    }
+   ],
+   "doors": [
+    {
+     "x": 2,
+     "y": 0,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 8,
+     "y": 5,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 17,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 19.5,
+     "y": 7,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 16,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 2,
+     "y": 1.5,
+     "kind": "staff",
+     "label": "Assistant near the first door"
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "kind": "guard",
+     "label": "Guard in the back area"
+    },
+    {
+     "x": 11.2,
+     "y": 3.5,
+     "kind": "alarm",
+     "label": "Security panel by the office door (turn right on entering)"
+    },
+    {
+     "x": 12,
+     "y": 1.5,
+     "kind": "tapes",
+     "label": "CCTV recorder on the desk"
+    },
+    {
+     "x": 13.5,
+     "y": 0.5,
+     "kind": "camera",
+     "label": "Office camera"
+    },
+    {
+     "x": 15,
+     "y": 6.6,
+     "kind": "safe",
+     "label": "Large safe halfway down the hallway, opposite the office; code per guides (Yasmani's Jewelry Jobs mission): 0104"
+    },
+    {
+     "x": 6,
+     "y": 10,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 16,
+     "y": 10,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 11,
+     "y": 12,
+     "kind": "guard",
+     "label": "Sales-floor guard"
+    },
+    {
+     "x": 14,
+     "y": 9,
+     "kind": "staff",
+     "label": "Last employee"
+    },
+    {
+     "x": 1,
+     "y": 10,
+     "kind": "cases",
+     "label": "Left wall cases"
+    },
+    {
+     "x": 1,
+     "y": 13,
+     "kind": "cases",
+     "label": "Left wall cases"
+    },
+    {
+     "x": 21,
+     "y": 10,
+     "kind": "cases",
+     "label": "Right wall cases"
+    },
+    {
+     "x": 21,
+     "y": 13,
+     "kind": "cases",
+     "label": "Right wall cases"
+    },
+    {
+     "x": 11,
+     "y": 8,
+     "kind": "cash",
+     "label": "Register"
+    },
+    {
+     "x": 2.7,
+     "y": 0,
+     "kind": "exit",
+     "label": "Rear door to the parking lot"
+    },
+    {
+     "x": 11,
+     "y": 16,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Park in the rear lot and open the back door with the Snap Gun (forcing it is loud).",
+  "Quietly take down the assistant by the door, then the guard in the back area.",
+  "Turn right into the office, disarm the panel by the door and destroy the footage on the desk.",
+  "Go into the hallway and open the safe halfway along (mission code 0104, else note, clerk or sticky bomb).",
+  "Headshot or subdue the sales-floor guard so no gunfire draws police; put the employee on the ground.",
+  "Smash the cases on both sides and empty the register.",
+  "Slip out the back before police arrive. Sell the bagged jewelry to a fence (Yasmani in Little Cuba pays best once unlocked)."
+ ],
+ "uncertain": "One guide says the 0104 code is mission-only and free-roam codes can differ. One list calls the store small. Room sizes are estimates."
+}

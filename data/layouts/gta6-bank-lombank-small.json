@@ -1,0 +1,315 @@
+{
+ "id": "gta6-bank-lombank-small",
+ "game": "gta6",
+ "name": "Lombank small branch",
+ "kind": "bank",
+ "applies_to": [
+  "Lombank - Bayside",
+  "Lombank - Peacock Bay",
+  "Lombank - Ocean Beach"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Bank Job Locations, all 14 small banks and 8 vaults",
+   "url": "https://finalboss.io/gta-6-bank-jobs-vaults"
+  },
+  {
+   "title": "Timesaver: GTA 6 small banks",
+   "url": "https://timesaver.gg/tools/gta-6/money/small-banks"
+  },
+  {
+   "title": "Bloxodes: GTA 6 bank jobs",
+   "url": "https://bloxodes.com/wiki/gta-6/bank-jobs"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "MetaForge: GTA 6 bank robbery locations, every bank job and vault",
+   "url": "https://metaforge.app/gta-6/gta-6-bank-robbery-locations-every-bank-job-and-vault"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "LibertyCity map: Lombank Bayside",
+   "url": "https://libertycity.net/map/gta6/587-lombank-bayside.html"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 Robberies guide",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 Robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "Wikily: GTA 6 how to rob banks and stores",
+   "url": "https://wikily.gg/gta-6/guides/how-to-rob-banks-and-stores"
+  }
+ ],
+ "summary": "Small Lombank branch with a lobby and teller counter up front, and behind it a staff room (where guides found the safe code on a pinboard at Bayside), a manager office with the safe, a security room for the cameras and alarm, a kitchen and a garage-style rear entrance. You take the drawers and the safe. Areas: Bayside, Peacock Bay and Ocean Beach, all in Vice City (Vice-Dale County).",
+ "payout": "$5k to $45k (Bayside and Ocean Beach $15k-$45k, Peacock Bay $5k-$20k)",
+ "unlock": "Chapter 3, after Credit Check",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 26,
+   "d": 18,
+   "rooms": [
+    {
+     "id": "garage",
+     "name": "Rear garage entrance",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "d": 6
+    },
+    {
+     "id": "staffroom",
+     "name": "Staff room and kitchen (pinboard)",
+     "type": "staff",
+     "x": 7,
+     "y": 0,
+     "w": 8,
+     "d": 6
+    },
+    {
+     "id": "security",
+     "name": "Security room",
+     "type": "security",
+     "x": 15,
+     "y": 0,
+     "w": 5,
+     "d": 6
+    },
+    {
+     "id": "office",
+     "name": "Manager office (safe)",
+     "type": "office",
+     "x": 20,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Connecting hallway",
+     "type": "hall",
+     "x": 0,
+     "y": 6,
+     "w": 26,
+     "d": 3
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 9,
+     "w": 16,
+     "d": 9
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 16,
+     "y": 9,
+     "w": 10,
+     "d": 9
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 18,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 16,
+     "y": 14,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 21,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 17,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 22,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "len": 4,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "len": 1,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 17,
+     "y": 11,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 17,
+     "y": 13.5,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 17,
+     "y": 16,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 24.5,
+     "y": 1.5,
+     "kind": "safe",
+     "label": "Office safe (about $21k in one Bayside run). Safe code is random per robbery (guides): look for a sticky note, office PC email, a guard or a staff member; small safes can be picked, bigger ones blown with a sticky bomb"
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "kind": "loot",
+     "label": "Pinboard: at Bayside one guide found the safe combination pinned here; it changes per robbery"
+    },
+    {
+     "x": 16,
+     "y": 1,
+     "kind": "alarm",
+     "label": "Alarm panel"
+    },
+    {
+     "x": 18,
+     "y": 3,
+     "kind": "tapes",
+     "label": "Camera recorder"
+    },
+    {
+     "x": 1,
+     "y": 10,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 25,
+     "y": 10,
+     "kind": "camera",
+     "label": "Teller camera"
+    },
+    {
+     "x": 3.5,
+     "y": 0.5,
+     "kind": "camera",
+     "label": "Camera over the rear entrance"
+    },
+    {
+     "x": 8,
+     "y": 13,
+     "kind": "guard",
+     "label": "Lobby guard"
+    },
+    {
+     "x": 12,
+     "y": 3,
+     "kind": "staff",
+     "label": "Staff on break (guards may also patrol here and the hallway)"
+    },
+    {
+     "x": 21,
+     "y": 13,
+     "kind": "staff",
+     "label": "Teller"
+    },
+    {
+     "x": 8,
+     "y": 17.5,
+     "kind": "exit",
+     "label": "Front door"
+    },
+    {
+     "x": 3,
+     "y": 0.5,
+     "kind": "exit",
+     "label": "Garage door at the rear"
+    },
+    {
+     "x": 0.5,
+     "y": 7.5,
+     "kind": "exit",
+     "label": "Side door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Scout for the side door or rear garage before entering the lobby.",
+  "Deal with the outside and lobby cameras.",
+  "Mask up, threaten the guard and teller, and let your partner hold the lobby.",
+  "Take the teller drawers.",
+  "Pick the staff door and check the staff-room pinboard or PC for the code.",
+  "Kill the alarm and wipe the recorder in the security room.",
+  "Open the office safe, then leave by the rear and fence the marked bills."
+ ],
+ "uncertain": "Only one detail is branch-specific (the code on a staff-room pinboard at Bayside). The rest follows general bank notes: kitchens and connecting halls with staff, side or garage entrances, a back-room alarm and safe. Lombank - Ocean Beach is listed both as a small bank and as two vault jobs; how they relate to buildings is unclear. One guide classed Bayside as a large bank, but its payout matches the small tier."
+}

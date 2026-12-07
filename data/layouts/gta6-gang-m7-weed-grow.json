@@ -1,0 +1,215 @@
+{
+ "id": "gta6-gang-m7-weed-grow",
+ "game": "gta6",
+ "name": "M7 Weed Grow",
+ "kind": "gang",
+ "applies_to": [
+  "Weed Grow",
+  "M7 Weed Grow"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: M7 Weed Grow robbery",
+   "url": "https://www.gtaboom.com/gta-6-m7-weed-grow-robbery-2132"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A high-security M7 farm by Lake Tallaloko: outdoor plots, a green warehouse with two offices and a safe, a trailer of explosives and a car out front.",
+ "payout": "$17,600 to $36,200 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Compound",
+   "level": 0,
+   "w": 70,
+   "d": 60,
+   "rooms": [
+    {
+     "id": "plots",
+     "name": "Grow plots",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "d": 30
+    },
+    {
+     "id": "shed",
+     "name": "Shed by the van",
+     "type": "storage",
+     "x": 30,
+     "y": 34,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "floor",
+     "name": "Warehouse floor",
+     "type": "storage",
+     "x": 44,
+     "y": 28,
+     "w": 18,
+     "d": 14
+    },
+    {
+     "id": "loff",
+     "name": "Office left of the entrance",
+     "type": "office",
+     "x": 62,
+     "y": 28,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "roff",
+     "name": "Office by the back door",
+     "type": "office",
+     "x": 44,
+     "y": 42,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "bback",
+     "name": "Back bay",
+     "type": "storage",
+     "x": 52,
+     "y": 42,
+     "w": 18,
+     "d": 8
+    },
+    {
+     "id": "trailer",
+     "name": "Green trailer",
+     "type": "storage",
+     "x": 58,
+     "y": 52,
+     "w": 10,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 55,
+     "y": 28,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 62,
+     "y": 32,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 48,
+     "y": 42,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 60,
+     "y": 50,
+     "len": 3,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 0,
+     "y": 40,
+     "len": 6,
+     "axis": "y",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 46,
+     "y": 46,
+     "kind": "loot",
+     "label": "Type 9 SMG above the blueprint; grenades on the table"
+    },
+    {
+     "x": 68,
+     "y": 30,
+     "kind": "safe",
+     "label": "Safe under the desk fan (Break Open, about $3,500)"
+    },
+    {
+     "x": 66,
+     "y": 34,
+     "kind": "cash",
+     "label": "Table cash and money counter"
+    },
+    {
+     "x": 48,
+     "y": 32,
+     "kind": "loot",
+     "label": "Weed on tables right of the entrance"
+    },
+    {
+     "x": 33,
+     "y": 37,
+     "kind": "loot",
+     "label": "Weed in the shed"
+    },
+    {
+     "x": 62,
+     "y": 55,
+     "kind": "loot",
+     "label": "Ammo, explosives and a grenade launcher"
+    },
+    {
+     "x": 50,
+     "y": 30,
+     "kind": "guard",
+     "label": "Guards inside the entrance"
+    },
+    {
+     "x": 52,
+     "y": 24,
+     "kind": "getaway",
+     "label": "Albany Buccaneer out front"
+    },
+    {
+     "x": 56,
+     "y": 20,
+     "kind": "exit",
+     "label": "Dirt mound ramp out of the compound"
+    },
+    {
+     "x": 4,
+     "y": 40,
+     "kind": "exit",
+     "label": "Main gate; climb the fence where the spikes end"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Optionally ambush the biker leaving with a stash bag.",
+  "Climb the fence left of the gate and head for the green M7 warehouse.",
+  "Clear the guards inside the entrance.",
+  "Take weed, the SMG and grenades from the back office.",
+  "Break open the safe in the other office and take the table cash.",
+  "Check the truck and green trailer behind.",
+  "Drive the Buccaneer over the dirt ramp."
+ ],
+ "uncertain": "Another guide mentions two safes; only one is described. Office sides are estimates."
+}

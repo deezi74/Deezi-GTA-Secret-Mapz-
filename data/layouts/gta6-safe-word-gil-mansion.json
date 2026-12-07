@@ -1,0 +1,176 @@
+{
+ "id": "gta6-safe-word-gil-mansion",
+ "game": "gta6",
+ "name": "Gil's mansion (Safe Word)",
+ "kind": "heist",
+ "applies_to": [
+  "Gil's mansion, Peacock Estates"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "VGC: Safe Word mission walkthrough",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough/"
+  },
+  {
+   "title": "Skycoach: GTA 6 Heists and Robberies guide",
+   "url": "https://skycoach.gg/blog/gta-6/articles/heists-guide"
+  }
+ ],
+ "summary": "A Peacock Estates mansion where a shoot is going on; the crew pulls a practice safe out of the office window with a truck winch.",
+ "payout": "",
+ "unlock": "Chapter 3, a prep job for The Cartel Heist",
+ "floors": [
+  {
+   "name": "Estate",
+   "level": 0,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "pool",
+     "name": "Backyard pool and film set",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "d": 10
+    },
+    {
+     "id": "living",
+     "name": "Living rooms",
+     "type": "public",
+     "x": 0,
+     "y": 10,
+     "w": 20,
+     "d": 16
+    },
+    {
+     "id": "hallm",
+     "name": "Entry hall",
+     "type": "hall",
+     "x": 20,
+     "y": 10,
+     "w": 10,
+     "d": 16
+    },
+    {
+     "id": "office",
+     "name": "Gil's office",
+     "type": "office",
+     "x": 30,
+     "y": 10,
+     "w": 12,
+     "d": 10
+    },
+    {
+     "id": "side",
+     "name": "Right-hand side yard",
+     "type": "outside",
+     "x": 42,
+     "y": 10,
+     "w": 8,
+     "d": 30
+    },
+    {
+     "id": "front",
+     "name": "Front drive",
+     "type": "outside",
+     "x": 0,
+     "y": 26,
+     "w": 42,
+     "d": 10
+    },
+    {
+     "id": "gatea",
+     "name": "Island barrier and gate",
+     "type": "outside",
+     "x": 0,
+     "y": 36,
+     "w": 42,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 36,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 24,
+     "y": 26,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 42,
+     "y": 14,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 24,
+     "y": 10,
+     "len": 3,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 30,
+     "y": 14,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 12,
+     "y": 38,
+     "kind": "guard",
+     "label": "Guard at the island barrier; slow down, do not ramp it"
+    },
+    {
+     "x": 36,
+     "y": 11,
+     "kind": "safe",
+     "label": "Safe hidden behind a large picture"
+    },
+    {
+     "x": 32,
+     "y": 18,
+     "kind": "panel",
+     "label": "Remote in the left desk drawer reveals the safe"
+    },
+    {
+     "x": 46,
+     "y": 14,
+     "kind": "van",
+     "label": "Truck winch hooked through the office window"
+    },
+    {
+     "x": 46,
+     "y": 36,
+     "kind": "getaway",
+     "label": "Drag the safe on the winch to the garage"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Drive the truck to the estate and slow down at the barrier.",
+  "Sneak through the front gate and round the right-hand side of the house.",
+  "Play along at the pool and film set out back.",
+  "Re-enter from the side and find Gil's office.",
+  "Take the remote from the left desk drawer to reveal the safe.",
+  "Open the window, attach the winch and pull the safe out as Lucia.",
+  "Drive to the garage with the safe swinging behind."
+ ],
+ "uncertain": "Only one guide describes the house. Room positions, floor count and the office's side are estimates."
+}

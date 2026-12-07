@@ -1,0 +1,357 @@
+{
+ "id": "gta6-gang-industrial-weed-grow",
+ "game": "gta6",
+ "name": "Industrial Weed Grow",
+ "kind": "gang",
+ "applies_to": [
+  "Industrial Weed Grow"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: Industrial Weed Grow robbery",
+   "url": "https://www.gtaboom.com/gta-6-industrial-weed-grow-robbery-chronic-vatra-sandking-092d"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A walled warehouse grow near Capri with grow rows, a packing room, a catwalk and an upstairs office safe; leave in a Sandking.",
+ "payout": "$17,600 to $36,200 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground level",
+   "level": 0,
+   "w": 80,
+   "d": 60,
+   "rooms": [
+    {
+     "id": "silos",
+     "name": "Silo cluster",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 20,
+     "d": 20
+    },
+    {
+     "id": "lane",
+     "name": "Lane by the warehouse",
+     "type": "outside",
+     "x": 20,
+     "y": 0,
+     "w": 10,
+     "d": 40
+    },
+    {
+     "id": "green",
+     "name": "Green container building",
+     "type": "storage",
+     "x": 0,
+     "y": 24,
+     "w": 12,
+     "d": 10
+    },
+    {
+     "id": "fence",
+     "name": "Fenced room",
+     "type": "secure",
+     "x": 30,
+     "y": 0,
+     "w": 12,
+     "d": 14
+    },
+    {
+     "id": "rows",
+     "name": "Grow rows",
+     "type": "storage",
+     "x": 30,
+     "y": 14,
+     "w": 24,
+     "d": 26
+    },
+    {
+     "id": "nst",
+     "name": "North stairs",
+     "type": "stairs",
+     "x": 54,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "aisle",
+     "name": "Central aisle",
+     "type": "hall",
+     "x": 54,
+     "y": 6,
+     "w": 6,
+     "d": 28
+    },
+    {
+     "id": "sst",
+     "name": "Entry metal stairs",
+     "type": "stairs",
+     "x": 54,
+     "y": 34,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "gbay",
+     "name": "Garage bay",
+     "type": "storage",
+     "x": 60,
+     "y": 0,
+     "w": 20,
+     "d": 12
+    },
+    {
+     "id": "pack",
+     "name": "Central packing room",
+     "type": "storage",
+     "x": 60,
+     "y": 12,
+     "w": 20,
+     "d": 16
+    },
+    {
+     "id": "cage",
+     "name": "Southern cage",
+     "type": "storage",
+     "x": 60,
+     "y": 28,
+     "w": 20,
+     "d": 12
+    },
+    {
+     "id": "yard",
+     "name": "South yard",
+     "type": "outside",
+     "x": 12,
+     "y": 44,
+     "w": 48,
+     "d": 16
+    },
+    {
+     "id": "booth",
+     "name": "Guard booth",
+     "type": "security",
+     "x": 60,
+     "y": 52,
+     "w": 4,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 50,
+     "y": 40,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 42,
+     "y": 4,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 60,
+     "y": 18,
+     "len": 3,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 66,
+     "y": 12,
+     "len": 4,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 80,
+     "y": 4,
+     "len": 4,
+     "axis": "y",
+     "kind": "main"
+    },
+    {
+     "x": 64,
+     "y": 60,
+     "len": 8,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 10,
+     "y": 30,
+     "kind": "guard",
+     "label": "Guard leaning on the green building"
+    },
+    {
+     "x": 52,
+     "y": 38,
+     "kind": "guard",
+     "label": "Two entrance guards and one among the crates"
+    },
+    {
+     "x": 36,
+     "y": 6,
+     "kind": "loot",
+     "label": "Chronic Vatra on the middle tables; explosives behind the gun case"
+    },
+    {
+     "x": 70,
+     "y": 34,
+     "kind": "loot",
+     "label": "Heavy SMG in the southern cage"
+    },
+    {
+     "x": 70,
+     "y": 20,
+     "kind": "loot",
+     "label": "Weed parcels on the packing tables"
+    },
+    {
+     "x": 48,
+     "y": 28,
+     "kind": "loot",
+     "label": "Weed bags on carts by the delivery truck"
+    },
+    {
+     "x": 76,
+     "y": 6,
+     "kind": "getaway",
+     "label": "Vapid Sandking at the north garage door"
+    },
+    {
+     "x": 62,
+     "y": 54,
+     "kind": "panel",
+     "label": "Gate switch by the blue barrel"
+    },
+    {
+     "x": 78,
+     "y": 58,
+     "kind": "exit",
+     "label": "Sand mound entry, southeast wall"
+    }
+   ]
+  },
+  {
+   "name": "Upper level",
+   "level": 1,
+   "w": 80,
+   "d": 60,
+   "rooms": [
+    {
+     "id": "cat",
+     "name": "Upper catwalk",
+     "type": "hall",
+     "x": 30,
+     "y": 14,
+     "w": 24,
+     "d": 4
+    },
+    {
+     "id": "nst1",
+     "name": "North stairs",
+     "type": "stairs",
+     "x": 54,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "conn",
+     "name": "Catwalk link",
+     "type": "hall",
+     "x": 54,
+     "y": 6,
+     "w": 6,
+     "d": 28
+    },
+    {
+     "id": "sst1",
+     "name": "Entry stairs top",
+     "type": "stairs",
+     "x": 54,
+     "y": 34,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "off",
+     "name": "Northern office",
+     "type": "office",
+     "x": 60,
+     "y": 0,
+     "w": 20,
+     "d": 12
+    }
+   ],
+   "doors": [
+    {
+     "x": 60,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 40,
+     "y": 16,
+     "kind": "guard",
+     "label": "Catwalk guards"
+    },
+    {
+     "x": 70,
+     "y": 6,
+     "kind": "guard",
+     "label": "Two guards in the office, one below"
+    },
+    {
+     "x": 66,
+     "y": 2,
+     "kind": "cash",
+     "label": "Loose cash under the monitors"
+    },
+    {
+     "x": 62,
+     "y": 4,
+     "kind": "safe",
+     "label": "Safe beside a tall filing cabinet (dial, about $5,000)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Climb the sand mound on the southeast wall.",
+  "Clear the yard guard and enter by the blue dumpsters.",
+  "Take out the entrance guards and clear the catwalk.",
+  "Take the SMG from the fenced room and the heavy SMG from the cage.",
+  "Collect weed from the carts, truck and packing tables.",
+  "Climb to the north office, take the cash and crack the dial safe.",
+  "Drive the Sandking out through the vehicle gate after flipping the switch."
+ ],
+ "uncertain": "The guide also calls a lifted pickup the getaway; sizes and room positions are estimates."
+}

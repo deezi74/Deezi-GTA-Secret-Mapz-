@@ -1,0 +1,402 @@
+{
+ "id": "gta6-vault-lombank-downtown",
+ "game": "gta6",
+ "name": "Lombank Downtown (vault bank)",
+ "kind": "vault",
+ "applies_to": [
+  "Lombank - Downtown"
+ ],
+ "basis": "guide",
+ "confidence": "high",
+ "sources": [
+  {
+   "title": "GTA6Heists: Lombank Downtown",
+   "url": "https://www.gta6heists.com/robberies/lombank-downtown"
+  },
+  {
+   "title": "Sunset Codex: Lombank Downtown bank vault",
+   "url": "https://sunsetcodex.com/en/bank-vaults/lombank-downtown/"
+  },
+  {
+   "title": "MetaForge: GTA 6 Lombank Downtown bank job",
+   "url": "https://metaforge.app/gta-6/gta-6-lombank-downtown-bank-job"
+  },
+  {
+   "title": "Insider Gaming: easiest bank to rob in GTA 6",
+   "url": "https://insider-gaming.com/whats-the-easiest-bank-to-rob-in-gta-6/"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 Robberies guide",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "NoobFeed: GTA 6 all large bank locations",
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations"
+  }
+ ],
+ "summary": "Top-tier Downtown Vice City Lombank among the towers: a lobby with a round reception desk and teller counter, a staff corridor from the back alley to the vault, a security room with the safe code on its PC, offices with a safe, and a shuttered loading bay in the alley. You take the vault trolleys and deposit boxes, the office safe and the drawers.",
+ "payout": "$135k to $205k ($126k-$180k shown while the vault is closed)",
+ "unlock": "Vault: end of Chapter 4, after the optional mission That's Where The Money Is... (drawer and safe open after Credit Check)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "bay",
+     "name": "Loading bay (alley shutter)",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 10
+    },
+    {
+     "id": "security",
+     "name": "Security room",
+     "type": "security",
+     "x": 10,
+     "y": 0,
+     "w": 8,
+     "d": 10
+    },
+    {
+     "id": "office1",
+     "name": "Office with photocopiers",
+     "type": "office",
+     "x": 18,
+     "y": 0,
+     "w": 6,
+     "d": 10
+    },
+    {
+     "id": "office2",
+     "name": "Back office (safe)",
+     "type": "office",
+     "x": 24,
+     "y": 0,
+     "w": 6,
+     "d": 10
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 30,
+     "y": 0,
+     "w": 10,
+     "d": 13
+    },
+    {
+     "id": "corridor",
+     "name": "Staff corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 10,
+     "w": 30,
+     "d": 3
+    },
+    {
+     "id": "mgr",
+     "name": "Manager office",
+     "type": "office",
+     "x": 0,
+     "y": 13,
+     "w": 8,
+     "d": 6
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 8,
+     "y": 13,
+     "w": 26,
+     "d": 6
+    },
+    {
+     "id": "store",
+     "name": "Cash storage",
+     "type": "storage",
+     "x": 34,
+     "y": 13,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 19,
+     "w": 40,
+     "d": 11
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 2,
+     "len": 6,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 0,
+     "y": 11,
+     "len": 1,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 3,
+     "y": 10,
+     "len": 4,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 13,
+     "y": 10,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 10,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 10,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 30,
+     "y": 10.5,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 6,
+     "y": 13,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 13,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 34,
+     "y": 15,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 19,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 19,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 30,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 35,
+     "y": 6,
+     "kind": "vault",
+     "label": "Vault door: opens only while the security van guard delivers; no code, drill or explosive opens it"
+    },
+    {
+     "x": 35,
+     "y": 4,
+     "kind": "loot",
+     "label": "Trolleys of marked bills (about $8k-$20k per grab, roughly four bags)"
+    },
+    {
+     "x": 38.5,
+     "y": 2,
+     "kind": "loot",
+     "label": "Deposit-box wall: a grenade or sticky bomb opens boxes (jewelry about $1.2k-$2.4k each)"
+    },
+    {
+     "x": 37,
+     "y": 10,
+     "kind": "guard",
+     "label": "Guard inside the open vault"
+    },
+    {
+     "x": 33,
+     "y": 11.5,
+     "kind": "guard",
+     "label": "One or two guards watching the vault"
+    },
+    {
+     "x": 28.5,
+     "y": 1.5,
+     "kind": "safe",
+     "label": "Black office safe in the corner by a filing cabinet. Office safe code is random and changes each run (read it on site); guides saw different codes"
+    },
+    {
+     "x": 20,
+     "y": 2,
+     "kind": "loot",
+     "label": "Photocopiers"
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "kind": "loot",
+     "label": "Security PC: an email from the bank's security officer shows the current safe code"
+    },
+    {
+     "x": 16,
+     "y": 2,
+     "kind": "tapes",
+     "label": "Camera monitors; cameras here are cloud-linked, so footage cannot be wiped"
+    },
+    {
+     "x": 17,
+     "y": 9,
+     "kind": "guard",
+     "label": "Guard at the security-room door"
+    },
+    {
+     "x": 0.5,
+     "y": 5,
+     "kind": "camera",
+     "label": "Camera above the alley shutter (shoot it with one silenced round)"
+    },
+    {
+     "x": 15,
+     "y": 11.5,
+     "kind": "camera",
+     "label": "Corridor camera (cloud)"
+    },
+    {
+     "x": 2,
+     "y": 21,
+     "kind": "camera",
+     "label": "Lobby camera (cloud)"
+    },
+    {
+     "x": 11,
+     "y": 6,
+     "kind": "alarm",
+     "label": "Alarm: bagging vault cash triggers 4 stars at once; no wall panel is described for this bank"
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "van",
+     "label": "Armored van guard brings cash in through the bay; driving a car in may trip the alarm"
+    },
+    {
+     "x": 20,
+     "y": 24,
+     "kind": "staff",
+     "label": "Round reception desk"
+    },
+    {
+     "x": 10,
+     "y": 22,
+     "kind": "guard",
+     "label": "Lobby guard"
+    },
+    {
+     "x": 30,
+     "y": 22,
+     "kind": "guard",
+     "label": "Lobby guard"
+    },
+    {
+     "x": 12,
+     "y": 18,
+     "kind": "cash",
+     "label": "Teller drawers (a few thousand in marked bills)"
+    },
+    {
+     "x": 26,
+     "y": 18,
+     "kind": "cash",
+     "label": "Teller drawers"
+    },
+    {
+     "x": 0.5,
+     "y": 4,
+     "kind": "exit",
+     "label": "Alley shutter, lifted by hand"
+    },
+    {
+     "x": 0.5,
+     "y": 11.5,
+     "kind": "exit",
+     "label": "Business Access Only side door (lockpick or Snap Gun)"
+    },
+    {
+     "x": 20,
+     "y": 29.5,
+     "kind": "exit",
+     "label": "Front door"
+    },
+    {
+     "x": 0.5,
+     "y": 1,
+     "kind": "getaway",
+     "label": "Paint shop across the alley; park a car or bike by the shutter"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Pay Yasmani $10k for a van tip and tail the green-and-white van at a distance.",
+  "Park by the alley shutter and shoot the camera above it.",
+  "Enter through the shutter or the Business Access Only door while the guard delivers.",
+  "Deal with the guards in the corridor and at the vault.",
+  "Empty the trolleys first, then blow the deposit boxes.",
+  "Read the code on the security PC and open the back-office safe.",
+  "Grab the teller drawers if time allows; pass full bags to your partner.",
+  "Leave by the alley before the vault shuts and lose the 4 stars."
+ ],
+ "uncertain": "Guides agree on the alley shutter, side door, staff corridor, security PC, office safe and vault contents, but the order of rooms along the corridor and which side the vault sits on are inferred. One guide called its seen code fixed; others saw different codes on different runs, so no code is given. No alarm panel or keycard is described. Sizes are estimates."
+}

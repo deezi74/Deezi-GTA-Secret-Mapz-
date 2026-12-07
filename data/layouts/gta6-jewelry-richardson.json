@@ -1,0 +1,202 @@
+{
+ "id": "gta6-jewelry-richardson",
+ "game": "gta6",
+ "name": "Richardson Jewelry & Diamonds",
+ "kind": "jewelry",
+ "applies_to": [
+  "Richardson Jewelry & Diamonds"
+ ],
+ "basis": "guide",
+ "confidence": "high",
+ "sources": [
+  {
+   "title": "Mobalytics: GTA 6 Richardson jewelry store heist",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-richardson-jewelry-store-heist"
+  },
+  {
+   "title": "KeenGamer: Yasmani's Jewelry Jobs safe codes and Snap Gun walkthrough",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-yasmanis-jewelry-jobs-all-3-safe-codes-and-snap-gun-walkthrough/"
+  },
+  {
+   "title": "KeenGamer: All 20 jewelry store locations in GTA 6",
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/"
+  }
+ ],
+ "summary": "Downtown store (south-west Downtown, north of Interstate 397, north-west of Icegem). The rear door opens into a central back room holding the alarm panel, camera monitor and the safe; a small side room has a desk with the code note; the sales floor has a centre aisle between two rows of cases and a long counter with the register. In Yasmani's Jewelry Jobs the safe holds a diamond ring.",
+ "payout": "$4,500 to $12,000 in free roam; the mission ring sells to Yasmani for $9,000",
+ "unlock": "Second store in Yasmani's Jewelry Jobs (Chapter 3); free-roam robbery afterwards",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 20,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "entry",
+     "name": "Rear entry",
+     "type": "hall",
+     "x": 0,
+     "y": 0,
+     "w": 5,
+     "d": 6
+    },
+    {
+     "id": "central",
+     "name": "Central back room",
+     "type": "security",
+     "x": 5,
+     "y": 0,
+     "w": 11,
+     "d": 6
+    },
+    {
+     "id": "note",
+     "name": "Back room with desk",
+     "type": "staff",
+     "x": 16,
+     "y": 0,
+     "w": 4,
+     "d": 6
+    },
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 20,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 1.5,
+     "y": 0,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 16,
+     "y": 3,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 9,
+     "y": 16,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 5.6,
+     "y": 3.6,
+     "kind": "alarm",
+     "label": "Security panel just right of the doorway into the central room"
+    },
+    {
+     "x": 6,
+     "y": 0.6,
+     "kind": "tapes",
+     "label": "Camera monitor with footage box underneath, beside the door you came in"
+    },
+    {
+     "x": 15.4,
+     "y": 0.6,
+     "kind": "safe",
+     "label": "Safe in the north-east corner; code per guides (Yasmani's Jewelry Jobs mission): 6815"
+    },
+    {
+     "x": 18,
+     "y": 2,
+     "kind": "loot",
+     "label": "Desk with the safe-code sticky note"
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "kind": "staff",
+     "label": "Owner, who walks in through the next door"
+    },
+    {
+     "x": 12,
+     "y": 11,
+     "kind": "staff",
+     "label": "Last employee on the floor"
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "kind": "cases",
+     "label": "Left row of cases"
+    },
+    {
+     "x": 3,
+     "y": 13,
+     "kind": "cases",
+     "label": "Left row of cases"
+    },
+    {
+     "x": 17,
+     "y": 9,
+     "kind": "cases",
+     "label": "Right row of cases"
+    },
+    {
+     "x": 17,
+     "y": 13,
+     "kind": "cases",
+     "label": "Right row of cases"
+    },
+    {
+     "x": 10,
+     "y": 8,
+     "kind": "cash",
+     "label": "Register behind the long counter"
+    },
+    {
+     "x": 2.2,
+     "y": 0,
+     "kind": "exit",
+     "label": "Rear door (also the way out)"
+    },
+    {
+     "x": 10,
+     "y": 16,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Go to the rear door; the Snap Gun opens it silently, forcing it sets off the alarm.",
+  "Step in and switch off the security panel to the right of the doorway.",
+  "Knock out the owner as they come through the next door.",
+  "Kill the footage at the monitor beside the entrance.",
+  "Read the code on the desk note (or sticky-bomb the safe) and empty the safe in the north-east corner.",
+  "Make the last employee lie down or knock them out.",
+  "Smash the cases on both sides of the centre aisle and take the register cash.",
+  "Leave through the rear door. Sell the bagged jewelry to a fence (Yasmani in Little Cuba pays best once unlocked)."
+ ],
+ "uncertain": "The two guides differ on order (panel first vs owner first). The 6815 code is given for the mission; free-roam codes may be different. Sizes are estimates."
+}

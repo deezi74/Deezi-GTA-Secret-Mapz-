@@ -1,0 +1,324 @@
+{
+ "id": "gtao-pacific-standard-job",
+ "game": "gtao",
+ "name": "Pacific Standard Public Deposit Bank (The Pacific Standard Job)",
+ "kind": "heist",
+ "applies_to": [
+  "Pacific Standard Public Deposit Bank, Alta Street and Vinewood Boulevard, Downtown Vinewood"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "gta.wiki: The Pacific Standard Job",
+   "url": "https://gta.wiki/w/The_Pacific_Standard_Job"
+  },
+  {
+   "title": "gta.wiki: Pacific Standard Public Deposit Bank",
+   "url": "https://gta.wiki/w/Pacific_Standard_Public_Deposit_Bank"
+  },
+  {
+   "title": "GTA BOOM: The Pacific Standard Job",
+   "url": "https://www.gtaboom.com/gta-online-heist-the-pacific-standard-job-0652"
+  }
+ ],
+ "summary": "A grand corner bank with two street entrances, a teller hall, staff rooms and stairs. The crew burns through two gates with thermite, hacks a control panel and torches the vault gate to empty two cash carts.",
+ "payout": "$750,000 / $1,500,000 / $1,875,000 (Easy/Normal/Hard); more on the first weekly run",
+ "unlock": "Finale after the Hack, Convoy and Bikes setups; $25,000 buy-in",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 30,
+   "d": 22,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Banking hall",
+     "type": "public",
+     "x": 0,
+     "y": 8,
+     "w": 30,
+     "d": 14
+    },
+    {
+     "id": "counter",
+     "name": "Teller counter",
+     "type": "staff",
+     "x": 0,
+     "y": 4,
+     "w": 20,
+     "d": 4
+    },
+    {
+     "id": "stair",
+     "name": "Stairwell",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 4
+    },
+    {
+     "id": "mgr",
+     "name": "Manager's office",
+     "type": "office",
+     "x": 8,
+     "y": 0,
+     "w": 12,
+     "d": 4
+    },
+    {
+     "id": "tellerback",
+     "name": "Staff back room",
+     "type": "staff",
+     "x": 20,
+     "y": 0,
+     "w": 10,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 2,
+     "y": 22,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 30,
+     "y": 16,
+     "len": 2,
+     "axis": "y",
+     "kind": "main"
+    },
+    {
+     "x": 10,
+     "y": 8,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 20,
+     "y": 5,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 12,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 20,
+     "kind": "cash",
+     "label": "ATMs inside the corner entrance"
+    },
+    {
+     "x": 28,
+     "y": 16,
+     "kind": "cash",
+     "label": "ATMs inside the east entrance"
+    },
+    {
+     "x": 15,
+     "y": 14,
+     "kind": "guard",
+     "label": "Lobby guards; more arrive as the crew goes deeper"
+    },
+    {
+     "x": 15,
+     "y": 6,
+     "kind": "staff",
+     "label": "Tellers"
+    },
+    {
+     "x": 10,
+     "y": 8,
+     "kind": "drill",
+     "label": "First teller gate, thermite charge"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "drill",
+     "label": "Door to the stairs, second thermite charge"
+    },
+    {
+     "x": 25,
+     "y": 4,
+     "kind": "staff",
+     "label": "Tellers held in the back room by Crowd Control"
+    },
+    {
+     "x": 2,
+     "y": 21.5,
+     "kind": "exit",
+     "label": "Corner doors, regroup and exit here"
+    },
+    {
+     "x": 29.5,
+     "y": 17,
+     "kind": "exit",
+     "label": "East doors to Vinewood Boulevard"
+    }
+   ]
+  },
+  {
+   "name": "Vault level",
+   "level": -1,
+   "w": 24,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "stairv",
+     "name": "Stair landing",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "guardv",
+     "name": "Side passage",
+     "type": "security",
+     "x": 0,
+     "y": 6,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "ante",
+     "name": "Vault anteroom",
+     "type": "secure",
+     "x": 6,
+     "y": 0,
+     "w": 8,
+     "d": 12
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 14,
+     "y": 0,
+     "w": 10,
+     "d": 12
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 14,
+     "y": 5,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 1,
+     "kind": "panel",
+     "label": "Vault control panel (hacking minigame)"
+    },
+    {
+     "x": 14,
+     "y": 6,
+     "kind": "drill",
+     "label": "Vault gate, third thermite charge"
+    },
+    {
+     "x": 18,
+     "y": 4,
+     "kind": "cash",
+     "label": "Cash cart"
+    },
+    {
+     "x": 18,
+     "y": 9,
+     "kind": "cash",
+     "label": "Cash cart"
+    },
+    {
+     "x": 22,
+     "y": 6,
+     "kind": "cases",
+     "label": "Deposit boxes"
+    },
+    {
+     "x": 10,
+     "y": 10,
+     "kind": "guard",
+     "label": "Guards may arrive during the grab"
+    }
+   ]
+  },
+  {
+   "name": "Upper floor",
+   "level": 1,
+   "w": 30,
+   "d": 22,
+   "rooms": [
+    {
+     "id": "up",
+     "name": "Upper offices",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 22
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 2,
+     "y": 2,
+     "kind": "stairs",
+     "label": "Stairs from the ground floor (not used in the heist)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Enter and lock the doors; masks on.",
+  "Crowd Control keeps everyone in the hall without killing civilians.",
+  "Hacker and Demolition drop the guards; thermite on the first teller gate.",
+  "Thermite the door to the stairs; one Crowd Control player holds the tellers in the back room.",
+  "Hacker beats the panel minigame, Demolition burns the vault gate.",
+  "Grab both cash carts and give all the money to one player.",
+  "Regroup at the exit, fight to the bikes, then to the cliff, parachute to the dinghy."
+ ],
+ "uncertain": "Guides agree on the order of gates but not on whether the stairs lead down or up to the vault; a basement vault is assumed. The upper floor exists but is not described. Sizes are estimates."
+}

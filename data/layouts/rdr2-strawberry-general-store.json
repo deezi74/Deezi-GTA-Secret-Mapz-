@@ -1,0 +1,121 @@
+{
+ "id": "rdr2-strawberry-general-store",
+ "game": "rdr2",
+ "name": "Strawberry general store basement",
+ "kind": "store",
+ "applies_to": [
+  "General Store, Strawberry"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "Gamepressure: Store robbery",
+   "url": "https://www.gamepressure.com/red-dead-redemption-2/store-robbery/z3b8d5"
+  },
+  {
+   "title": "PowerPyx: How to rob shops",
+   "url": "https://www.powerpyx.com/red-dead-redemption-2-how-to-rob-shops/"
+  }
+ ],
+ "summary": "A country store whose owner keeps a cash stash in the basement; after peeking through a window, you threaten him into leading you down.",
+ "payout": "",
+ "unlock": "Look through the marked window first",
+ "floors": [
+  {
+   "name": "Shop floor",
+   "level": 0,
+   "w": 12,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "shop",
+     "name": "Store",
+     "type": "public",
+     "x": 0,
+     "y": 5,
+     "w": 12,
+     "d": 7
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 5
+    }
+   ],
+   "doors": [
+    {
+     "x": 5,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 4,
+     "y": 2,
+     "kind": "staff",
+     "label": "Store owner"
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "kind": "stairs",
+     "label": "Way down to the basement"
+    },
+    {
+     "x": 0.5,
+     "y": 8,
+     "kind": "loot",
+     "label": "Window to look through before robbing"
+    }
+   ]
+  },
+  {
+   "name": "Basement",
+   "level": -1,
+   "w": 12,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "base",
+     "name": "Basement",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 12
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 10,
+     "y": 2,
+     "kind": "stairs",
+     "label": "Stairs"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "kind": "cash",
+     "label": "Hidden stash of cash"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Look through the marked window.",
+  "Mask up and threaten the owner.",
+  "Follow him to the basement.",
+  "Threaten him again to learn where the money is.",
+  "Search the stash."
+ ],
+ "uncertain": "Stair, window and stash positions are not given; sizes are estimates."
+}

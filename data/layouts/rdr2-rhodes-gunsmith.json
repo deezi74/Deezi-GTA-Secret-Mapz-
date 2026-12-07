@@ -1,0 +1,133 @@
+{
+ "id": "rdr2-rhodes-gunsmith",
+ "game": "rdr2",
+ "name": "Rhodes gunsmith basement",
+ "kind": "store",
+ "applies_to": [
+  "Gunsmith, Rhodes"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "PowerPyx: How to rob shops",
+   "url": "https://www.powerpyx.com/red-dead-redemption-2-how-to-rob-shops/"
+  },
+  {
+   "title": "Gamepressure: Store robbery",
+   "url": "https://www.gamepressure.com/red-dead-redemption-2/store-robbery/z3b8d5"
+  }
+ ],
+ "summary": "A gun shop with a hatch to a cellar where a boy is held in chains; threatening the gunsmith opens the hatch, and the cellar holds a locker with a shotgun and a lock box of money.",
+ "payout": "",
+ "unlock": "Talk to the captive at the cellar window first",
+ "floors": [
+  {
+   "name": "Shop floor",
+   "level": 0,
+   "w": 12,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "shop",
+     "name": "Shop",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 5,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 3,
+     "kind": "staff",
+     "label": "Gunsmith"
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "kind": "stairs",
+     "label": "Floor hatch down to the cellar"
+    },
+    {
+     "x": 11.5,
+     "y": 10,
+     "kind": "loot",
+     "label": "Cellar window on the building's right side"
+    }
+   ]
+  },
+  {
+   "name": "Cellar",
+   "level": -1,
+   "w": 12,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "cellar",
+     "name": "Cellar",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 14
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 10,
+     "y": 2,
+     "kind": "stairs",
+     "label": "Hatch ladder"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "kind": "staff",
+     "label": "Boy chained up; shoot the chain"
+    },
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "loot",
+     "label": "Locker with a shotgun"
+    },
+    {
+     "x": 4,
+     "y": 11,
+     "kind": "cash",
+     "label": "Lock box of money"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Go to the cellar window on the right side and talk to the boy.",
+  "Enter, mask up and threaten the gunsmith.",
+  "Make him open the floor hatch and follow him down.",
+  "Shoot through the chain to free the boy.",
+  "Take the shotgun and the lock-box cash."
+ ],
+ "uncertain": "Hatch and locker positions are not given; sizes are estimates. One player reported the boy already dead, which blocks the cellar."
+}

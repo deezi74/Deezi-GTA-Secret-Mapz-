@@ -1,0 +1,222 @@
+{
+ "id": "gta6-gang-saber-shipping-yard",
+ "game": "gta6",
+ "name": "Saber Shipping Yard",
+ "kind": "gang",
+ "applies_to": [
+  "Saber Shipping Yard"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Insider Gaming: Saber Shipping Yard all key valuables",
+   "url": "https://insider-gaming.com/gta-6-saber-shipping-yard-all-key-valuables/"
+  },
+  {
+   "title": "XboxPlay: Saber Shipping Facility robbery guide",
+   "url": "https://xboxplay.games/gta-6/gta-6-saber-shipping-facility-robbery-guide-valuables-77517"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A Guardia Brothers cocaine front by the water: a big safe in one building, a lower room with a pistol and cocaine in the other, and a car in the front compound.",
+ "payout": "$11,200 to $16,600 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Lower level",
+   "level": -1,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "stairsb",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 20,
+     "y": 6,
+     "w": 4,
+     "d": 4
+    },
+    {
+     "id": "corr",
+     "name": "Lower corridor",
+     "type": "hall",
+     "x": 24,
+     "y": 6,
+     "w": 10,
+     "d": 4
+    },
+    {
+     "id": "lower",
+     "name": "Lower room",
+     "type": "storage",
+     "x": 24,
+     "y": 10,
+     "w": 10,
+     "d": 12
+    }
+   ],
+   "doors": [
+    {
+     "x": 30,
+     "y": 10,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 32,
+     "y": 14,
+     "kind": "loot",
+     "label": "Weapon case: Guardian ES18 pistol"
+    },
+    {
+     "x": 27,
+     "y": 18,
+     "kind": "loot",
+     "label": "Cocaine bricks"
+    }
+   ]
+  },
+  {
+   "name": "Ground level",
+   "level": 0,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "water",
+     "name": "Waterfront",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "d": 6
+    },
+    {
+     "id": "left",
+     "name": "Left-side building",
+     "type": "storage",
+     "x": 0,
+     "y": 6,
+     "w": 14,
+     "d": 16
+    },
+    {
+     "id": "lane",
+     "name": "Yard lane",
+     "type": "outside",
+     "x": 14,
+     "y": 6,
+     "w": 6,
+     "d": 16
+    },
+    {
+     "id": "other",
+     "name": "Second building",
+     "type": "storage",
+     "x": 20,
+     "y": 6,
+     "w": 14,
+     "d": 16
+    },
+    {
+     "id": "cont",
+     "name": "Container stacks",
+     "type": "outside",
+     "x": 34,
+     "y": 6,
+     "w": 16,
+     "d": 16
+    },
+    {
+     "id": "front",
+     "name": "Front compound",
+     "type": "outside",
+     "x": 0,
+     "y": 22,
+     "w": 50,
+     "d": 18
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 22,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 28,
+     "y": 22,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 40,
+     "len": 10,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 4,
+     "y": 8,
+     "kind": "safe",
+     "label": "Big safe behind the first door (code 8046, from the Facility map board)"
+    },
+    {
+     "x": 25,
+     "y": 10,
+     "kind": "stairs",
+     "label": "Stairs down"
+    },
+    {
+     "x": 25,
+     "y": 3,
+     "kind": "exit",
+     "label": "Swim in from the water side: fewest guards"
+    },
+    {
+     "x": 20,
+     "y": 30,
+     "kind": "guard",
+     "label": "Heavy guard presence in the front compound"
+    },
+    {
+     "x": 36,
+     "y": 32,
+     "kind": "getaway",
+     "label": "Dundreary Cherry Bomb Chino"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Get the code (8046) from the Saber Shipping Facility first.",
+  "Come in from the water.",
+  "Open the big safe in the left-side building.",
+  "Enter the second building's second door, go downstairs and right.",
+  "Take the pistol and the cocaine.",
+  "Clear the front compound fast and drive off in the Chino."
+ ],
+ "uncertain": "Guide gives East Salton while a list gives western Little Cuba; positions are estimates."
+}

@@ -1,0 +1,160 @@
+{
+ "id": "gta6-jewelry-small",
+ "game": "gta6",
+ "name": "Small jewelry store (single-room shop)",
+ "kind": "jewelry",
+ "applies_to": [
+  "The Siren's Chest",
+  "The Jewelry Place",
+  "Crown Jewels"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "Mobalytics: GTA 6 small jewelry store heist",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-small-jewelry-store-heist"
+  },
+  {
+   "title": "KeenGamer: All 20 jewelry store locations in GTA 6",
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/"
+  },
+  {
+   "title": "TechWiser: GTA 6 jewelry store robbery guide and locations",
+   "url": "https://techwiser.com/gta-6-jewelry-store-robbery-guide-locations/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  }
+ ],
+ "summary": "One open sales room with glass cases in the middle and along the walls and a cashier behind the counter; the security switch sits on the wall behind that counter. The three low-security stores (The Siren's Chest in Key Lento, The Jewelry Place and Crown Jewels in Balsero) are the likeliest users of this plan.",
+ "payout": "$1,000 to $10,000 (low-security tier)",
+ "unlock": "Store heists open in Chapter 2; jewelry Smash 'N' Grabs fully open after Yasmani's Jewelry Jobs (Chapter 3)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 12,
+   "d": 10,
+   "rooms": [
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 3,
+     "w": 12,
+     "d": 7
+    },
+    {
+     "id": "counter",
+     "name": "Behind the counter",
+     "type": "staff",
+     "x": 5,
+     "y": 0,
+     "w": 7,
+     "d": 3
+    },
+    {
+     "id": "store",
+     "name": "Small stockroom",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 5,
+     "d": 3
+    }
+   ],
+   "doors": [
+    {
+     "x": 5,
+     "y": 10,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 8,
+     "y": 3,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 10.5,
+     "y": 0.4,
+     "kind": "alarm",
+     "label": "Security system switch on the wall behind the counter"
+    },
+    {
+     "x": 8,
+     "y": 1.6,
+     "kind": "staff",
+     "label": "Cashier"
+    },
+    {
+     "x": 7,
+     "y": 1.4,
+     "kind": "cash",
+     "label": "Register on the counter"
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 10,
+     "y": 5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 6,
+     "y": 6.5,
+     "kind": "cases",
+     "label": "Centre display cases"
+    },
+    {
+     "x": 0.5,
+     "y": 6.5,
+     "kind": "cases",
+     "label": "Wall cases, left side"
+    },
+    {
+     "x": 11.5,
+     "y": 6.5,
+     "kind": "cases",
+     "label": "Wall cases, right side"
+    },
+    {
+     "x": 6,
+     "y": 10,
+     "kind": "exit",
+     "label": "Front door (only exit described)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Bring your partner so they can carry a second bag and give cover.",
+  "Walk in through the front and deal with the cashier: make them hand over the till or knock them out before they flee or call it in.",
+  "Go behind the counter and flip off the security switch on the back wall.",
+  "Shoot out any ceiling cameras that are still recording.",
+  "Smash the centre and wall cases, holding the button to keep filling the bag.",
+  "Leave by the front before the timer runs out and police arrive.",
+  "Sell the bagged jewelry to a fence (Yasmani in Little Cuba pays best once unlocked)."
+ ],
+ "uncertain": "Only one guide walks through a small store (in Port Gellhorn, unnamed) and it does not mention a safe, back room, guard or rear door. Which named stores use this plan is inferred from their low security rating, not stated. The small stockroom is a placeholder; sizes are estimates."
+}

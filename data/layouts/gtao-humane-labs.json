@@ -1,0 +1,220 @@
+{
+ "id": "gtao-humane-labs",
+ "game": "gtao",
+ "name": "Humane Labs and Research (The Humane Labs Raid)",
+ "kind": "heist",
+ "applies_to": [
+  "Humane Labs and Research, Tataviam Mountains"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "gta.wiki: The Humane Labs Raid",
+   "url": "https://gta.wiki/w/The_Humane_Labs_Raid"
+  }
+ ],
+ "summary": "A guarded research plant: the ground team blows a garage door, fights through to a lab opened by two keycards at once, pulls data from a computer, then takes a lift down to a flooded cooling tunnel and swims out to the beach.",
+ "payout": "$472,500 / $945,000 / $1,181,250 (Easy/Normal/Hard); more on the first weekly run",
+ "unlock": "After Humane Raid - Valkyrie and Humane Raid - Deliver EMP; $25,000 buy-in",
+ "floors": [
+  {
+   "name": "Ground level",
+   "level": 0,
+   "w": 50,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "lot",
+     "name": "Parking lot",
+     "type": "outside",
+     "x": 0,
+     "y": 18,
+     "w": 50,
+     "d": 12
+    },
+    {
+     "id": "garage",
+     "name": "Garage bay",
+     "type": "staff",
+     "x": 0,
+     "y": 6,
+     "w": 16,
+     "d": 12
+    },
+    {
+     "id": "corr",
+     "name": "Facility corridors",
+     "type": "hall",
+     "x": 16,
+     "y": 6,
+     "w": 20,
+     "d": 12
+    },
+    {
+     "id": "lab",
+     "name": "Lab",
+     "type": "secure",
+     "x": 36,
+     "y": 6,
+     "w": 14,
+     "d": 12
+    },
+    {
+     "id": "liftl",
+     "name": "Lift lobby",
+     "type": "stairs",
+     "x": 16,
+     "y": 0,
+     "w": 20,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 4,
+     "y": 18,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 16,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 36,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 24,
+     "y": 6,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 19,
+     "kind": "panel",
+     "label": "Control panel blown to open the garage door"
+    },
+    {
+     "x": 25,
+     "y": 12,
+     "kind": "guard",
+     "label": "Merryweather guards, some taking cover"
+    },
+    {
+     "x": 35,
+     "y": 8,
+     "kind": "keycard",
+     "label": "Lab keypad (two players swipe together)"
+    },
+    {
+     "x": 35,
+     "y": 16,
+     "kind": "keycard",
+     "label": "Second lab keypad"
+    },
+    {
+     "x": 44,
+     "y": 12,
+     "kind": "loot",
+     "label": "Computer: insert the USB and pull the data"
+    },
+    {
+     "x": 25,
+     "y": 2,
+     "kind": "elevator",
+     "label": "Lift down to the cooling tunnel"
+    },
+    {
+     "x": 25,
+     "y": 28,
+     "kind": "getaway",
+     "label": "Ground team lands here by parachute"
+    }
+   ]
+  },
+  {
+   "name": "Cooling tunnel level",
+   "level": -1,
+   "w": 60,
+   "d": 10,
+   "rooms": [
+    {
+     "id": "liftb",
+     "name": "Lift lobby",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 10
+    },
+    {
+     "id": "tunnel",
+     "name": "Flooded cooling tunnel",
+     "type": "hall",
+     "x": 10,
+     "y": 0,
+     "w": 50,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 4,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 60,
+     "y": 4,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 5,
+     "y": 5,
+     "kind": "guard",
+     "label": "More guards on the way out"
+    },
+    {
+     "x": 35,
+     "y": 5,
+     "kind": "loot",
+     "label": "Rebreathers needed to swim the tunnel"
+    },
+    {
+     "x": 59,
+     "y": 5,
+     "kind": "exit",
+     "label": "Tunnel mouth at the beach; fire a flare for the Valkyrie"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "The pilot flies over and fires the EMP; the ground team parachutes into the parking lot.",
+  "Blow the control panel to open the garage door.",
+  "Fight through the corridors to the lab.",
+  "Two players swipe keycards together to open the lab.",
+  "Use the computer and USB device to take the data.",
+  "Take the lift down, swim the cooling tunnel with rebreathers, flare the Valkyrie at the beach."
+ ],
+ "uncertain": "Only one guide was readable and it gives the order of events, not the plan; room sizes, the lab's position and the tunnel length are estimates."
+}

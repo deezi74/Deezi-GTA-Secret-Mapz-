@@ -1,0 +1,791 @@
+{
+ "id": "gtao-diamond-casino-vault",
+ "game": "gtao",
+ "name": "Diamond Casino and Resort vault (The Diamond Casino Heist)",
+ "kind": "heist",
+ "applies_to": [
+  "The Diamond Casino & Resort, Vinewood Park Drive"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTA BOOM: Diamond Casino Heist access points and points of interest",
+   "url": "https://www.gtaboom.com/diamond-casino-heist-access-points-pois-guide/"
+  },
+  {
+   "title": "GTA BOOM: Silent & Sneaky finale walkthrough",
+   "url": "https://www.gtaboom.com/Silent_&_Sneaky_Heist_Finale:_Complete_Walkthrough_&_Escape_Guide"
+  },
+  {
+   "title": "GTA BOOM: Big Con finale walkthrough",
+   "url": "https://www.gtaboom.com/Big_Con_Heist_Finale:_Complete_Walkthrough_and_Escape_Guide"
+  },
+  {
+   "title": "GTA BOOM: Aggressive finale walkthrough",
+   "url": "https://www.gtaboom.com/diamond-casino-aggressive-heist-finale-walkthrough-6d88"
+  },
+  {
+   "title": "GTABase: The Diamond Casino Heist",
+   "url": "https://www.gtabase.com/gta-online/jobs/heists/the-diamond-casino-heist"
+  }
+ ],
+ "summary": "Entry points on the street, roof and underground all lead to a basement vault level: a guarded security lobby, a two-keycard mantrap and a round vault door, with locked side rooms inside. The vault holds cash, art, gold or diamonds.",
+ "payout": "Cash $2,326,000; artwork $2,585,000; gold $2,843,000; diamonds $3,619,000 (base vault values)",
+ "unlock": "Own an Arcade, be a CEO/VIP/MC President, finish the Arcade setup; $25,000 setup",
+ "floors": [
+  {
+   "name": "Roof and roof terrace",
+   "level": 1,
+   "w": 60,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "hutW",
+     "name": "West roof stair hut",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "roofW",
+     "name": "Roof edge",
+     "type": "outside",
+     "x": 0,
+     "y": 8,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "heli",
+     "name": "Helipad",
+     "type": "outside",
+     "x": 6,
+     "y": 0,
+     "w": 24,
+     "d": 16
+    },
+    {
+     "id": "hutE",
+     "name": "East roof stair hut",
+     "type": "stairs",
+     "x": 30,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "roofE2",
+     "name": "Roof edge",
+     "type": "outside",
+     "x": 30,
+     "y": 8,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "roofE",
+     "name": "Upper roof",
+     "type": "outside",
+     "x": 36,
+     "y": 0,
+     "w": 24,
+     "d": 16
+    },
+    {
+     "id": "terrace",
+     "name": "Roof terrace, pool and bar",
+     "type": "outside",
+     "x": 0,
+     "y": 16,
+     "w": 44,
+     "d": 24
+    },
+    {
+     "id": "core",
+     "name": "Terrace stair core",
+     "type": "stairs",
+     "x": 44,
+     "y": 16,
+     "w": 16,
+     "d": 24
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 3,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 30,
+     "y": 3,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 44,
+     "y": 18,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 44,
+     "y": 24,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 44,
+     "y": 30,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 44,
+     "y": 36,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 4,
+     "kind": "panel",
+     "label": "Helipad keypad door"
+    },
+    {
+     "x": 30,
+     "y": 4,
+     "kind": "panel",
+     "label": "Helipad keypad door (opposite side)"
+    },
+    {
+     "x": 43,
+     "y": 19,
+     "kind": "panel",
+     "label": "Keypad door down steps behind the outdoor bar"
+    },
+    {
+     "x": 43,
+     "y": 25,
+     "kind": "panel",
+     "label": "Keypad door beside the pool"
+    },
+    {
+     "x": 43,
+     "y": 31,
+     "kind": "panel",
+     "label": "Lower rear terrace keypad door"
+    },
+    {
+     "x": 43,
+     "y": 37,
+     "kind": "panel",
+     "label": "Second rear keypad door"
+    },
+    {
+     "x": 42,
+     "y": 37,
+     "kind": "guard",
+     "label": "Guard usually posted by the rear door"
+    },
+    {
+     "x": 10,
+     "y": 30,
+     "kind": "camera",
+     "label": "Older rectangular cameras on the roof and terrace"
+    },
+    {
+     "x": 18,
+     "y": 8,
+     "kind": "elevator",
+     "label": "Elevator shaft crews rappel down to reach the basement"
+    },
+    {
+     "x": 18,
+     "y": 2,
+     "kind": "getaway",
+     "label": "Helipad, roof entry or exit"
+    }
+   ]
+  },
+  {
+   "name": "Street level staff areas",
+   "level": 0,
+   "w": 50,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "floor",
+     "name": "Casino floor",
+     "type": "public",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 14
+    },
+    {
+     "id": "cage",
+     "name": "Chips exchange counter",
+     "type": "staff",
+     "x": 30,
+     "y": 0,
+     "w": 10,
+     "d": 14
+    },
+    {
+     "id": "restr",
+     "name": "Restricted staff corridor",
+     "type": "secure",
+     "x": 40,
+     "y": 0,
+     "w": 10,
+     "d": 14
+    },
+    {
+     "id": "slobby",
+     "name": "Staff lobby (front desk and metal detectors)",
+     "type": "security",
+     "x": 0,
+     "y": 14,
+     "w": 16,
+     "d": 16
+    },
+    {
+     "id": "scorr",
+     "name": "Staff corridor",
+     "type": "hall",
+     "x": 16,
+     "y": 14,
+     "w": 24,
+     "d": 6
+    },
+    {
+     "id": "laundry",
+     "name": "Laundry room (disguises)",
+     "type": "staff",
+     "x": 16,
+     "y": 20,
+     "w": 10,
+     "d": 10
+    },
+    {
+     "id": "lock",
+     "name": "Staff rooms",
+     "type": "staff",
+     "x": 26,
+     "y": 20,
+     "w": 14,
+     "d": 10
+    },
+    {
+     "id": "lifts",
+     "name": "Staff lifts and stairwell",
+     "type": "stairs",
+     "x": 40,
+     "y": 14,
+     "w": 10,
+     "d": 16
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 6,
+     "len": 3,
+     "axis": "y",
+     "kind": "main"
+    },
+    {
+     "x": 40,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 6,
+     "y": 30,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 16,
+     "y": 16,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 40,
+     "y": 16,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 44,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 39,
+     "y": 10,
+     "kind": "panel",
+     "label": "Purple keypad by the Restricted Access door near the chips counter"
+    },
+    {
+     "x": 25,
+     "y": 7,
+     "kind": "camera",
+     "label": "Dome camera over the casino floor"
+    },
+    {
+     "x": 45,
+     "y": 7,
+     "kind": "guard",
+     "label": "Guard by the casino lift"
+    },
+    {
+     "x": 7,
+     "y": 29,
+     "kind": "panel",
+     "label": "Staff Lobby side door keypad (camera above it)"
+    },
+    {
+     "x": 8,
+     "y": 18,
+     "kind": "guard",
+     "label": "Front desk guard"
+    },
+    {
+     "x": 12,
+     "y": 26,
+     "kind": "panel",
+     "label": "Metal detector fuse box"
+    },
+    {
+     "x": 14,
+     "y": 22,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 20,
+     "y": 17,
+     "kind": "guard",
+     "label": "Two guards chatting in the corridor"
+    },
+    {
+     "x": 30,
+     "y": 17,
+     "kind": "camera",
+     "label": "Corridor camera"
+    },
+    {
+     "x": 21,
+     "y": 25,
+     "kind": "loot",
+     "label": "NOOSE / disguise outfits"
+    },
+    {
+     "x": 45,
+     "y": 22,
+     "kind": "keycard",
+     "label": "Stairwell door needs a keycard (Level 2 pass for the Big Con exit)"
+    },
+    {
+     "x": 0.5,
+     "y": 7,
+     "kind": "exit",
+     "label": "Main entrance"
+    },
+    {
+     "x": 7,
+     "y": 29.5,
+     "kind": "exit",
+     "label": "Staff Lobby exit"
+    },
+    {
+     "x": 49,
+     "y": 29,
+     "kind": "exit",
+     "label": "Waste Disposal side door (left side of the building)"
+    }
+   ]
+  },
+  {
+   "name": "Security tunnel garage",
+   "level": -1,
+   "w": 50,
+   "d": 24,
+   "rooms": [
+    {
+     "id": "tunnel",
+     "name": "Security tunnel from under the racetrack",
+     "type": "hall",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 8
+    },
+    {
+     "id": "check",
+     "name": "Security checkpoint",
+     "type": "security",
+     "x": 30,
+     "y": 0,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "park",
+     "name": "Armored van parking",
+     "type": "staff",
+     "x": 0,
+     "y": 8,
+     "w": 40,
+     "d": 16
+    },
+    {
+     "id": "liftg",
+     "name": "Lift lobby",
+     "type": "stairs",
+     "x": 40,
+     "y": 0,
+     "w": 10,
+     "d": 24
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 3,
+     "len": 3,
+     "axis": "y",
+     "kind": "main"
+    },
+    {
+     "x": 30,
+     "y": 3,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 34,
+     "y": 8,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 40,
+     "y": 14,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 1,
+     "y": 4,
+     "kind": "getaway",
+     "label": "Garage door at the end of the tunnel driveway"
+    },
+    {
+     "x": 35,
+     "y": 4,
+     "kind": "guard",
+     "label": "Checkpoint guards"
+    },
+    {
+     "x": 20,
+     "y": 16,
+     "kind": "van",
+     "label": "Gruppe Sechs van parks here (Big Con)"
+    },
+    {
+     "x": 45,
+     "y": 12,
+     "kind": "elevator",
+     "label": "Lift down to the vault level"
+    }
+   ]
+  },
+  {
+   "name": "Vault level",
+   "level": -2,
+   "w": 60,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "liftv",
+     "name": "Lift lobby",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 14
+    },
+    {
+     "id": "stairv",
+     "name": "Stairwell to the staff lobby",
+     "type": "stairs",
+     "x": 0,
+     "y": 14,
+     "w": 8,
+     "d": 16
+    },
+    {
+     "id": "vlobby",
+     "name": "Vault security lobby",
+     "type": "security",
+     "x": 8,
+     "y": 0,
+     "w": 20,
+     "d": 14
+    },
+    {
+     "id": "secroom",
+     "name": "Security room",
+     "type": "security",
+     "x": 8,
+     "y": 14,
+     "w": 10,
+     "d": 16
+    },
+    {
+     "id": "ctrl",
+     "name": "Back offices",
+     "type": "staff",
+     "x": 18,
+     "y": 14,
+     "w": 16,
+     "d": 16
+    },
+    {
+     "id": "mantrap",
+     "name": "Mantrap",
+     "type": "secure",
+     "x": 28,
+     "y": 4,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "vault",
+     "name": "Main vault",
+     "type": "vault",
+     "x": 34,
+     "y": 4,
+     "w": 16,
+     "d": 18
+    },
+    {
+     "id": "sideA",
+     "name": "Locked vault room",
+     "type": "vault",
+     "x": 50,
+     "y": 0,
+     "w": 10,
+     "d": 11
+    },
+    {
+     "id": "sideB",
+     "name": "Locked vault room",
+     "type": "vault",
+     "x": 50,
+     "y": 11,
+     "w": 10,
+     "d": 11
+    }
+   ],
+   "doors": [
+    {
+     "x": 8,
+     "y": 5,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "keycard"
+    },
+    {
+     "x": 12,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "keycard"
+    },
+    {
+     "x": 28,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 34,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 50,
+     "y": 4,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 50,
+     "y": 16,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 14,
+     "y": 0,
+     "len": 3,
+     "axis": "x",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 14,
+     "y": 1,
+     "kind": "drill",
+     "label": "Sewer breach: explosives on the lobby wall (Aggressive)"
+    },
+    {
+     "x": 18,
+     "y": 6,
+     "kind": "guard",
+     "label": "Two guards at a desk"
+    },
+    {
+     "x": 24,
+     "y": 2,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 13,
+     "y": 22,
+     "kind": "guard",
+     "label": "Guard inside the security room"
+    },
+    {
+     "x": 13,
+     "y": 18,
+     "kind": "tapes",
+     "label": "Security room"
+    },
+    {
+     "x": 27,
+     "y": 5,
+     "kind": "keycard",
+     "label": "Dual keycard swipe; two players at once"
+    },
+    {
+     "x": 27,
+     "y": 9,
+     "kind": "keycard",
+     "label": "Second keycard reader"
+    },
+    {
+     "x": 34,
+     "y": 7,
+     "kind": "drill",
+     "label": "Vault door locks: drilled or blown"
+    },
+    {
+     "x": 42,
+     "y": 12,
+     "kind": "loot",
+     "label": "Daily vault contents: cash, art, gold or diamonds"
+    },
+    {
+     "x": 50,
+     "y": 5,
+     "kind": "panel",
+     "label": "Fingerprint scanner (or thermal charge)"
+    },
+    {
+     "x": 50,
+     "y": 17,
+     "kind": "panel",
+     "label": "Fingerprint scanner (or thermal charge)"
+    },
+    {
+     "x": 55,
+     "y": 5,
+     "kind": "loot",
+     "label": "Loot behind locked door"
+    },
+    {
+     "x": 55,
+     "y": 16,
+     "kind": "loot",
+     "label": "Loot behind locked door"
+    },
+    {
+     "x": 4,
+     "y": 7,
+     "kind": "elevator",
+     "label": "Lift up to the garage or staff lobby"
+    },
+    {
+     "x": 4,
+     "y": 20,
+     "kind": "exit",
+     "label": "Stairs up to the staff lobby exit"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Scope out the casino: photograph the access points and identify the vault contents on the camera feeds.",
+  "Pick an approach, entrance and exit (staff lobby, roof, security tunnel, sewer, waste disposal and so on).",
+  "Silent: keypad in by the staff lobby, keycard through the stairwell to the vault level, avoiding cameras.",
+  "Big Con: drive the Gruppe Sechs van through the security tunnel, park, lift down and walk through holstered.",
+  "Aggressive: blow the sewer wall into the security lobby and clear the guards.",
+  "Two players swipe keycards together to open the mantrap, then drill or blow the vault door.",
+  "Loot fast; open locked rooms with the fingerprint hack or thermal charges; leave with 30 to 40 seconds left.",
+  "Swipe out of the mantrap together and leave by the chosen exit; lose the police in the sewer tunnel."
+ ],
+ "uncertain": "Guides describe routes, not a plan: the vault's inner rooms, how many locked rooms there are, and the side each entrance is on are estimates. Whether the security tunnel garage is a separate level from the vault is inferred from the Big Con taking a lift down. Sizes are estimates."
+}

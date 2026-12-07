@@ -1,0 +1,748 @@
+{
+ "id": "gta6-cartel-heist-sinfrontera",
+ "game": "gta6",
+ "name": "Sinfrontera National Bank (The Cartel Heist)",
+ "kind": "heist",
+ "applies_to": [
+  "Sinfrontera National Bank"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: GTA 6 The Cartel Heist walkthrough",
+   "url": "https://www.gtaboom.com/gta-6-the-cartel-heist-walkthrough-full-guide-max-payout-tips-24f2"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Cartel Heist walkthrough",
+   "url": "https://finalboss.io/gta-6-cartel-heist-walkthrough"
+  },
+  {
+   "title": "MagicGameWorld: GTA 6 The Cartel Heist walkthrough",
+   "url": "https://www.magicgameworld.com/gta-6-the-cartel-heist-walkthrough-vault-drill-escape-and-break-the-bank/"
+  },
+  {
+   "title": "Skycoach: Cartel Heist guide",
+   "url": "https://skycoach.gg/blog/gta-6/articles/cartel-heist-guide"
+  },
+  {
+   "title": "GamesFuze wiki: The Cartel Heist",
+   "url": "https://gamesfuze.com/gta-6-wiki/missions/the-cartel-heist/"
+  },
+  {
+   "title": "XboxPlay: The Cartel Heist full stealth guide",
+   "url": "https://xboxplay.games/gta-6/gta-6-the-cartel-heist-full-stealth-guide-walkthrough-77557"
+  },
+  {
+   "title": "VGC: Sinfrontera National Bank walkthrough",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-sinfrontera-national-bank-walkthrough/"
+  }
+ ],
+ "summary": "A Tequesta bank used to launder cartel money. The crew takes the lobby, shuts off security from a basement control room and a roof terminal, drills the basement vault and leaves through the delivery bay.",
+ "payout": "$120,000 (two guides); one guide says $150,000 clean or $100,000 if the alarm trips",
+ "unlock": "Chapter 3 finale, after Company Property, The Missing Link, Safe Word and Hidden Charges",
+ "floors": [
+  {
+   "name": "Basement vault level",
+   "level": -1,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "elev_lb",
+     "name": "Left elevator",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "hallb",
+     "name": "Basement elevator lobby",
+     "type": "hall",
+     "x": 4,
+     "y": 0,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "elev_rb",
+     "name": "Right elevator",
+     "type": "stairs",
+     "x": 14,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "stairsb",
+     "name": "Basement staircase",
+     "type": "stairs",
+     "x": 18,
+     "y": 0,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "corr",
+     "name": "Basement corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 8,
+     "w": 26,
+     "d": 6
+    },
+    {
+     "id": "control",
+     "name": "Security control room",
+     "type": "security",
+     "x": 0,
+     "y": 14,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "servers",
+     "name": "Server room",
+     "type": "security",
+     "x": 0,
+     "y": 22,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "ante",
+     "name": "Vault door chamber",
+     "type": "secure",
+     "x": 10,
+     "y": 14,
+     "w": 16,
+     "d": 4
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 10,
+     "y": 18,
+     "w": 16,
+     "d": 12
+    },
+    {
+     "id": "bay",
+     "name": "Delivery bay and ramp",
+     "type": "outside",
+     "x": 26,
+     "y": 0,
+     "w": 14,
+     "d": 30
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 8,
+     "len": 6,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 19,
+     "y": 8,
+     "len": 6,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 4,
+     "y": 22,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 14,
+     "len": 3,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 16,
+     "y": 18,
+     "len": 4,
+     "axis": "x",
+     "kind": "vault"
+    },
+    {
+     "x": 26,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 40,
+     "y": 2,
+     "len": 6,
+     "axis": "y",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 5,
+     "y": 18,
+     "kind": "guard",
+     "label": "Control-room guard (Lex); hold him at gunpoint until the alarm is off, then knock him out"
+    },
+    {
+     "x": 2,
+     "y": 16,
+     "kind": "panel",
+     "label": "Security PC; fallback flash drive if the alarm trips"
+    },
+    {
+     "x": 5,
+     "y": 26,
+     "kind": "panel",
+     "label": "Server racks to destroy on the alarm fallback"
+    },
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "camera",
+     "label": "Basement security system shut off from the control room"
+    },
+    {
+     "x": 18,
+     "y": 16,
+     "kind": "drill",
+     "label": "Vault door drill point (two trigger meters)"
+    },
+    {
+     "x": 13,
+     "y": 16,
+     "kind": "panel",
+     "label": "Inspection camera port: feed the cable to the failsafe hook"
+    },
+    {
+     "x": 18,
+     "y": 24,
+     "kind": "loot",
+     "label": "Central table of money stacks; take bundles first"
+    },
+    {
+     "x": 12,
+     "y": 28,
+     "kind": "cash",
+     "label": "Trolley of marked bills"
+    },
+    {
+     "x": 24,
+     "y": 28,
+     "kind": "cash",
+     "label": "Trolley of marked bills"
+    },
+    {
+     "x": 22,
+     "y": 20,
+     "kind": "loot",
+     "label": "Three cash bags to carry out"
+    },
+    {
+     "x": 30,
+     "y": 6,
+     "kind": "getaway",
+     "label": "Getaway vehicle waits in the delivery bay (armored Gruppe 6 type truck)"
+    },
+    {
+     "x": 39,
+     "y": 5,
+     "kind": "exit",
+     "label": "Ramp up to the street"
+    },
+    {
+     "x": 24,
+     "y": 4,
+     "kind": "stairs",
+     "label": "Loud escape: down the stairs, right, then the left-hand door to the bay"
+    }
+   ]
+  },
+  {
+   "name": "Lobby floor",
+   "level": 0,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "elev_l",
+     "name": "Left elevator",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "elev_hall",
+     "name": "Elevator lobby",
+     "type": "hall",
+     "x": 4,
+     "y": 0,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "elev_r",
+     "name": "Right elevator (runs to roof)",
+     "type": "stairs",
+     "x": 14,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "stairs",
+     "name": "Main staircase (up to meeting floor, down to basement)",
+     "type": "stairs",
+     "x": 18,
+     "y": 0,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "conf",
+     "name": "Meeting room",
+     "type": "office",
+     "x": 26,
+     "y": 0,
+     "w": 14,
+     "d": 8
+    },
+    {
+     "id": "desks",
+     "name": "Staff desk area",
+     "type": "office",
+     "x": 26,
+     "y": 8,
+     "w": 14,
+     "d": 6
+    },
+    {
+     "id": "lobby",
+     "name": "Main banking hall",
+     "type": "public",
+     "x": 0,
+     "y": 8,
+     "w": 26,
+     "d": 18
+    },
+    {
+     "id": "counter",
+     "name": "Teller counter",
+     "type": "staff",
+     "x": 26,
+     "y": 14,
+     "w": 14,
+     "d": 12
+    },
+    {
+     "id": "steps",
+     "name": "Front steps and street",
+     "type": "outside",
+     "x": 0,
+     "y": 26,
+     "w": 40,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 12,
+     "y": 26,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "len": 6,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 19,
+     "y": 8,
+     "len": 6,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 31,
+     "y": 8,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 19,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 9,
+     "y": 0.5,
+     "kind": "panel",
+     "label": "Keypad between the elevators; the manager unlocks it for the crew"
+    },
+    {
+     "x": 5,
+     "y": 6,
+     "kind": "guard",
+     "label": "Guard beside the left elevator"
+    },
+    {
+     "x": 13,
+     "y": 6,
+     "kind": "guard",
+     "label": "Guard beside the right elevator"
+    },
+    {
+     "x": 13,
+     "y": 15,
+     "kind": "guard",
+     "label": "Guard at the central reception desk; first knockout starts the job"
+    },
+    {
+     "x": 13,
+     "y": 19,
+     "kind": "staff",
+     "label": "Gathering point where the crew herds civilians"
+    },
+    {
+     "x": 33,
+     "y": 4,
+     "kind": "guard",
+     "label": "Plain-clothes guard in the meeting room (dark jacket); knock him out early"
+    },
+    {
+     "x": 33,
+     "y": 11,
+     "kind": "staff",
+     "label": "Desk staff and customers to round up"
+    },
+    {
+     "x": 33,
+     "y": 15,
+     "kind": "camera",
+     "label": "Cameras above the teller counter"
+    },
+    {
+     "x": 14,
+     "y": 23,
+     "kind": "van",
+     "label": "Loud route: a SWAT truck reverses into the hall; the smoke launcher is in its back"
+    },
+    {
+     "x": 14,
+     "y": 27,
+     "kind": "exit",
+     "label": "Front door; police cars block it on the loud route until smoke is fired"
+    }
+   ]
+  },
+  {
+   "name": "Meeting floor",
+   "level": 1,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "elev_l1",
+     "name": "Left elevator",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "hall1",
+     "name": "Upper elevator lobby",
+     "type": "hall",
+     "x": 4,
+     "y": 0,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "elev_r1",
+     "name": "Right elevator (to roof)",
+     "type": "stairs",
+     "x": 14,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "stairs1",
+     "name": "Main staircase",
+     "type": "stairs",
+     "x": 18,
+     "y": 0,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "meet",
+     "name": "Meeting area and lounge",
+     "type": "office",
+     "x": 0,
+     "y": 8,
+     "w": 26,
+     "d": 22
+    },
+    {
+     "id": "offices1",
+     "name": "Upper offices",
+     "type": "office",
+     "x": 26,
+     "y": 0,
+     "w": 14,
+     "d": 30
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 8,
+     "len": 6,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 19,
+     "y": 8,
+     "len": 6,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 14,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 2,
+     "y": 4,
+     "kind": "guard",
+     "label": "Security team arrives by the left elevator (two guards)"
+    },
+    {
+     "x": 16,
+     "y": 4,
+     "kind": "guard",
+     "label": "Security team arrives by the right elevator (two guards)"
+    },
+    {
+     "x": 22,
+     "y": 4,
+     "kind": "guard",
+     "label": "More guards come down from above"
+    },
+    {
+     "x": 10,
+     "y": 18,
+     "kind": "staff",
+     "label": "Seating area seen while scouting the bank"
+    },
+    {
+     "x": 16,
+     "y": 2,
+     "kind": "elevator",
+     "label": "Jason calls the right elevator to the roof"
+    }
+   ]
+  },
+  {
+   "name": "Roof",
+   "level": 2,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "roofhall",
+     "name": "Roof access room",
+     "type": "hall",
+     "x": 4,
+     "y": 0,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "elev_r2",
+     "name": "Right elevator top",
+     "type": "stairs",
+     "x": 14,
+     "y": 0,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "pipes",
+     "name": "Pipe run and HVAC units",
+     "type": "outside",
+     "x": 18,
+     "y": 0,
+     "w": 22,
+     "d": 8
+    },
+    {
+     "id": "deck",
+     "name": "Main roof deck",
+     "type": "outside",
+     "x": 0,
+     "y": 8,
+     "w": 28,
+     "d": 22
+    },
+    {
+     "id": "catwalk",
+     "name": "Steel catwalk",
+     "type": "outside",
+     "x": 28,
+     "y": 8,
+     "w": 12,
+     "d": 6
+    },
+    {
+     "id": "helipad",
+     "name": "Helipad",
+     "type": "outside",
+     "x": 28,
+     "y": 14,
+     "w": 12,
+     "d": 16
+    }
+   ],
+   "doors": [
+    {
+     "x": 8,
+     "y": 8,
+     "len": 3,
+     "axis": "x",
+     "kind": "roof"
+    },
+    {
+     "x": 14,
+     "y": 4,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 22,
+     "y": 4,
+     "kind": "vent",
+     "label": "Jump the pipes, then climb an HVAC unit onto the catwalk"
+    },
+    {
+     "x": 34,
+     "y": 20,
+     "kind": "guard",
+     "label": "Guards watching the helicopter"
+    },
+    {
+     "x": 38,
+     "y": 11,
+     "kind": "stairs",
+     "label": "Ladder up to the upper roof; a guard climbs down it"
+    }
+   ]
+  },
+  {
+   "name": "Upper roof",
+   "level": 3,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "upper",
+     "name": "Upper roof deck",
+     "type": "outside",
+     "x": 18,
+     "y": 0,
+     "w": 22,
+     "d": 14
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 38,
+     "y": 12,
+     "kind": "stairs",
+     "label": "Ladder from the catwalk"
+    },
+    {
+     "x": 32,
+     "y": 4,
+     "kind": "alarm",
+     "label": "Backup alarm terminal; clearing it shows Alarm Disabled"
+    },
+    {
+     "x": 30,
+     "y": 6,
+     "kind": "guard",
+     "label": "Two guards at the terminal"
+    },
+    {
+     "x": 24,
+     "y": 10,
+     "kind": "guard",
+     "label": "Two more roof guards"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Blow the cell towers to start the clock (about 11 minutes), then drive to the bank.",
+  "Knock out the reception-desk guard and the plain-clothes guard in the meeting room; herd everyone to the middle of the hall.",
+  "Ride an elevator to the basement as Lucia once the manager unlocks the keypad.",
+  "Hold the control-room guard at gunpoint until security is off, then knock him out.",
+  "As Jason, fight off the security team on the elevators and upper floor, then take the right elevator to the roof.",
+  "Cross the pipes and catwalk, climb the ladder and clear the backup terminal guards.",
+  "Drill the vault, steer the inspection camera to the failsafe hook and hold it while the door opens.",
+  "Grab the stacks, then the trolley bills and the bags.",
+  "Load the bags into the truck in the delivery bay and drive up the ramp; on the loud route, smoke the police at the front and escape on foot through the basement."
+ ],
+ "uncertain": "Guides disagree on several points: whether the vault sits on the basement or a separate vault floor, who opens the truck route (a control-room guard or Lex), the getaway (a van in the bay versus an armored truck plus bus on the loud route) and the payout ($120k, $150k/$100k, or a $10M haul figure). Exact room positions are not described; the floor split is an estimate."
+}

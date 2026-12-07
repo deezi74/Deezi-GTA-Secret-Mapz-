@@ -1,0 +1,144 @@
+{
+ "id": "gta6-gang-june-warehouse",
+ "game": "gta6",
+ "name": "June Warehouse",
+ "kind": "gang",
+ "applies_to": [
+  "June Warehouse"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "XboxPlay: June Warehouse key valuable locations",
+   "url": "https://xboxplay.games/gta-6/gta-6-june-warehouse-key-valuable-locations-map-guide-77515"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A garage-sized Kolt warehouse in Port Gellhorn ringed by guards, with a locked SMG, an open safe and drugs inside, and a truck in the yard.",
+ "payout": "$5,800 to $10,200 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Site",
+   "level": 0,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "by",
+     "name": "Warehouse back yard",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "d": 6
+    },
+    {
+     "id": "wh",
+     "name": "Warehouse",
+     "type": "storage",
+     "x": 8,
+     "y": 6,
+     "w": 24,
+     "d": 10
+    },
+    {
+     "id": "yard",
+     "name": "Front yard",
+     "type": "outside",
+     "x": 0,
+     "y": 16,
+     "w": 40,
+     "d": 14
+    }
+   ],
+   "doors": [
+    {
+     "x": 18,
+     "y": 16,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 40,
+     "y": 22,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 12,
+     "y": 8,
+     "kind": "loot",
+     "label": "Weapons locker on a table by the fridge: Kolt Vatra SMG"
+    },
+    {
+     "x": 15,
+     "y": 8,
+     "kind": "safe",
+     "label": "Small open safe (smash, no code)"
+    },
+    {
+     "x": 22,
+     "y": 10,
+     "kind": "loot",
+     "label": "Drugs on a table"
+    },
+    {
+     "x": 26,
+     "y": 8,
+     "kind": "staff",
+     "label": "Desk with a poetry book hinting at La Cascara Motel"
+    },
+    {
+     "x": 2,
+     "y": 28,
+     "kind": "getaway",
+     "label": "Vapid Caracara in the bottom-left corner"
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "kind": "guard",
+     "label": "Front guards"
+    },
+    {
+     "x": 20,
+     "y": 3,
+     "kind": "guard",
+     "label": "Backup from the back yard"
+    },
+    {
+     "x": 39,
+     "y": 22,
+     "kind": "exit",
+     "label": "Gap in the east fence"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Break through the gap in the east fence.",
+  "Note the Caracara in the corner.",
+  "Kill the front guards and hold the warehouse wall.",
+  "Watch the back yard for more.",
+  "Take the SMG, the safe money and the drugs.",
+  "Leave in the Caracara."
+ ],
+ "uncertain": "The locker code is not given; sizes are estimates."
+}

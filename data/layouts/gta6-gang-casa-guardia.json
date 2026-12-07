@@ -1,0 +1,300 @@
+{
+ "id": "gta6-gang-casa-guardia",
+ "game": "gta6",
+ "name": "Casa Guardia",
+ "kind": "gang",
+ "applies_to": [
+  "Casa Guardia"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "MagicGameWorld: Casa Guardia robbery guide",
+   "url": "https://www.magicgameworld.com/gta-6-casa-guardia-robbery-safe-code-key-valuables/"
+  },
+  {
+   "title": "XboxPlay: Saber Shipping Facility robbery guide",
+   "url": "https://xboxplay.games/gta-6/gta-6-saber-shipping-facility-robbery-guide-valuables-77517"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "The Guardia Brothers' walled base in Little Cuba: roof hatch entry, an office safe, a watch and rifle inside, and a Schafter out back.",
+ "payout": "$25,000+ (map card)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor and yard",
+   "level": 0,
+   "w": 36,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back lot",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 36,
+     "d": 6
+    },
+    {
+     "id": "st0",
+     "name": "Stair hall",
+     "type": "stairs",
+     "x": 4,
+     "y": 6,
+     "w": 4,
+     "d": 16
+    },
+    {
+     "id": "main",
+     "name": "Main room",
+     "type": "public",
+     "x": 8,
+     "y": 6,
+     "w": 12,
+     "d": 16
+    },
+    {
+     "id": "fenced",
+     "name": "Fenced storage",
+     "type": "secure",
+     "x": 20,
+     "y": 6,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "rooms",
+     "name": "Side rooms",
+     "type": "storage",
+     "x": 20,
+     "y": 14,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "lane",
+     "name": "Side lane",
+     "type": "outside",
+     "x": 32,
+     "y": 6,
+     "w": 4,
+     "d": 16
+    },
+    {
+     "id": "fy",
+     "name": "Front yard",
+     "type": "outside",
+     "x": 0,
+     "y": 22,
+     "w": 36,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 20,
+     "y": 9,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 17,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 30,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 28,
+     "y": 9,
+     "kind": "loot",
+     "label": "Weapon case: Guardia Brothers FRA rifle, body armor, jewelry"
+    },
+    {
+     "x": 24,
+     "y": 18,
+     "kind": "guard",
+     "label": "Gang members in the back rooms"
+    },
+    {
+     "x": 30,
+     "y": 3,
+     "kind": "getaway",
+     "label": "Benefactor Schafter behind the building"
+    },
+    {
+     "x": 1,
+     "y": 28,
+     "kind": "exit",
+     "label": "Dumpster by the southwest wall to climb over"
+    },
+    {
+     "x": 28,
+     "y": 29.5,
+     "kind": "panel",
+     "label": "Yard gate button"
+    }
+   ]
+  },
+  {
+   "name": "Upper floor",
+   "level": 1,
+   "w": 36,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "st1",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 4,
+     "y": 6,
+     "w": 4,
+     "d": 6
+    },
+    {
+     "id": "land",
+     "name": "Upstairs landing",
+     "type": "hall",
+     "x": 4,
+     "y": 12,
+     "w": 10,
+     "d": 10
+    },
+    {
+     "id": "off",
+     "name": "Office",
+     "type": "office",
+     "x": 14,
+     "y": 6,
+     "w": 18,
+     "d": 8
+    },
+    {
+     "id": "desk",
+     "name": "Upstairs room",
+     "type": "office",
+     "x": 14,
+     "y": 14,
+     "w": 18,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 14,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 16,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 30,
+     "y": 8,
+     "kind": "safe",
+     "label": "Safe by the office windows, marked by a Cuban flag (code 1965)"
+    },
+    {
+     "x": 20,
+     "y": 18,
+     "kind": "loot",
+     "label": "Crowex watch on the desk by the explosives box"
+    }
+   ]
+  },
+  {
+   "name": "Roof",
+   "level": 2,
+   "w": 36,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "roof",
+     "name": "Roof",
+     "type": "outside",
+     "x": 4,
+     "y": 6,
+     "w": 28,
+     "d": 16
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 10,
+     "len": 2,
+     "axis": "x",
+     "kind": "roof"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 11,
+     "kind": "stairs",
+     "label": "Roof hatch and ladder"
+    },
+    {
+     "x": 20,
+     "y": 12,
+     "kind": "guard",
+     "label": "Patrolling roof guard"
+    },
+    {
+     "x": 4,
+     "y": 21,
+     "kind": "stairs",
+     "label": "Outside ladder from the dumpster side"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Park round the corner and come to the southwest wall.",
+  "Climb the dumpster and the ladder to the roof.",
+  "Deal with the roof guard and drop through the hatch.",
+  "Open the flag-marked safe with 1965 and take the watch from the desk.",
+  "Take the rifle from the fenced storage downstairs.",
+  "Drive the Schafter out through the yard gate."
+ ],
+ "uncertain": "Which floor the safe office is on is not stated clearly; sizes are estimates."
+}

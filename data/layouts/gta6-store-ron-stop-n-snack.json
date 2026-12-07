@@ -1,0 +1,181 @@
+{
+ "id": "gta6-store-ron-stop-n-snack",
+ "game": "gta6",
+ "name": "RON Stop 'N' Snack gas-station store",
+ "kind": "gas",
+ "applies_to": [
+  "RON Stop'N'Snack - Southside",
+  "RON Stop'N'Snack - Washington Beach",
+  "RON Stop'N'Snack - Balsero"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "All Things How: RON Stop 'N' Snack robbery",
+   "url": "https://allthings.how/?p=382853"
+  },
+  {
+   "title": "MeowDB: GTA 6 stick-ups",
+   "url": "https://meowdb.com/gta6/stick-ups"
+  },
+  {
+   "title": "MetaForge: Stick-ups, how to rob stores",
+   "url": "https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores"
+  }
+ ],
+ "summary": "A gas-station store with the clerk at the counter and a locked Storage door on the back wall beside an ATM. Behind it a small back room leads to a corridor ending in a restroom and an office holding a cash lockbox, the camera recorder and the alarm keypad.",
+ "payout": "$100 to $1,000 (guide example $526) plus register cash",
+ "unlock": "Stick-ups from the start; Snap Gun (Chapter 3) for the Storage door",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back room",
+     "type": "storage",
+     "x": 6,
+     "y": 0,
+     "w": 4,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Corridor",
+     "type": "hall",
+     "x": 10,
+     "y": 3,
+     "w": 6,
+     "d": 3
+    },
+    {
+     "id": "wc",
+     "name": "Restroom",
+     "type": "staff",
+     "x": 10,
+     "y": 0,
+     "w": 3,
+     "d": 3
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 13,
+     "y": 0,
+     "w": 3,
+     "d": 3
+    },
+    {
+     "id": "floor",
+     "name": "Shop floor",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 16,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 7.4,
+     "y": 6,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 11,
+     "y": 3,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 3,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 7,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 15,
+     "y": 1,
+     "kind": "safe",
+     "label": "Cash lockbox on the desk (break open)"
+    },
+    {
+     "x": 13.6,
+     "y": 0.6,
+     "kind": "tapes",
+     "label": "Camera recorder on the filing cabinet"
+    },
+    {
+     "x": 13.4,
+     "y": 3.4,
+     "kind": "alarm",
+     "label": "Security keypad on the wall beside the office door"
+    },
+    {
+     "x": 9.4,
+     "y": 6.4,
+     "kind": "panel",
+     "label": "ATM beside the Storage door (landmark)"
+    },
+    {
+     "x": 4,
+     "y": 9,
+     "kind": "staff",
+     "label": "Clerk at the counter"
+    },
+    {
+     "x": 4,
+     "y": 9.8,
+     "kind": "cash",
+     "label": "Register"
+    },
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "camera",
+     "label": "Store camera"
+    },
+    {
+     "x": 8,
+     "y": 14,
+     "kind": "exit",
+     "label": "Front doors"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Mask up and hold up the clerk for the register.",
+  "Open the Storage door on the back wall with the Snap Gun (or break it, loudly).",
+  "Cross the back room and follow the corridor to the office.",
+  "Break open the lockbox on the desk.",
+  "Destroy the footage and disarm the keypad; police can reach the back quickly.",
+  "Leave by the front and lose the wanted level."
+ ],
+ "uncertain": "Only the Southside branch is described; that other RON stores share it is assumed. Counter position and store size are estimates."
+}

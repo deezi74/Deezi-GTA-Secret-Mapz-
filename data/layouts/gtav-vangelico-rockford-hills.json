@@ -1,0 +1,256 @@
+{
+ "id": "gtav-vangelico-rockford-hills",
+ "game": "gtav",
+ "name": "Vangelico jewelry store (The Jewel Store Job)",
+ "kind": "jewelry",
+ "applies_to": [
+  "Vangelico, Rockford Hills"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTA Wiki (Fandom): Casing the Jewel Store",
+   "url": "https://gta.fandom.com/wiki/Casing_the_Jewel_Store"
+  },
+  {
+   "title": "gta.wiki: The Jewel Store Job",
+   "url": "https://gta.wiki/w/The_Jewel_Store_Job"
+  },
+  {
+   "title": "iGrandTheftAuto: The Jewel Store Job & Set Up",
+   "url": "https://www.igrandtheftauto.com/gta5/guides/the-jewel-store-job-and-set-up"
+  }
+ ],
+ "summary": "A single open showroom with 20 glass jewelry cases, the priciest ones clustered in the middle near the register, plus a side door with the alarm keypad. The crew smashes every case and leaves on bikes.",
+ "payout": "$3.3M minimum to pass; up to about $4.95M gross before Madrazo's $2.5M cut",
+ "unlock": "Story: after Casing the Jewel Store; loud needs carbine rifles, smart needs BZ gas and Bugstars gear",
+ "floors": [
+  {
+   "name": "Showroom",
+   "level": 0,
+   "w": 22,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "floor",
+     "name": "Showroom floor",
+     "type": "public",
+     "x": 0,
+     "y": 5,
+     "w": 22,
+     "d": 11
+    },
+    {
+     "id": "staff",
+     "name": "Staff room",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 5
+    },
+    {
+     "id": "stock",
+     "name": "Stock room (night safe)",
+     "type": "storage",
+     "x": 8,
+     "y": 0,
+     "w": 8,
+     "d": 5
+    },
+    {
+     "id": "side",
+     "name": "Side door passage",
+     "type": "hall",
+     "x": 16,
+     "y": 0,
+     "w": 6,
+     "d": 5
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 16,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 22,
+     "y": 1.5,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 5,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 11,
+     "y": 16,
+     "kind": "guard",
+     "label": "Door guard who opens the front door for customers"
+    },
+    {
+     "x": 11,
+     "y": 10,
+     "kind": "cases",
+     "label": "Central island of the most valuable cases, next to the register"
+    },
+    {
+     "x": 9,
+     "y": 10,
+     "kind": "staff",
+     "label": "Clerk at the register"
+    },
+    {
+     "x": 3,
+     "y": 7,
+     "kind": "cases",
+     "label": "Wall cases, left side"
+    },
+    {
+     "x": 19,
+     "y": 7,
+     "kind": "cases",
+     "label": "Wall cases, right side"
+    },
+    {
+     "x": 3,
+     "y": 14,
+     "kind": "cases",
+     "label": "Wall cases near the front, left"
+    },
+    {
+     "x": 19,
+     "y": 14,
+     "kind": "cases",
+     "label": "Wall cases near the front, right"
+    },
+    {
+     "x": 0.5,
+     "y": 5.5,
+     "kind": "camera",
+     "label": "Corner camera (feeds a remote server)"
+    },
+    {
+     "x": 21.5,
+     "y": 5.5,
+     "kind": "camera",
+     "label": "Corner camera"
+    },
+    {
+     "x": 0.5,
+     "y": 15.5,
+     "kind": "camera",
+     "label": "Corner camera"
+    },
+    {
+     "x": 21.5,
+     "y": 15.5,
+     "kind": "camera",
+     "label": "Corner camera"
+    },
+    {
+     "x": 20,
+     "y": 2,
+     "kind": "alarm",
+     "label": "Alarm keypad on the wall beside the side door"
+    },
+    {
+     "x": 11,
+     "y": 8,
+     "kind": "vent",
+     "label": "Ceiling air vent fed from the roof unit (BZ gas enters here)"
+    },
+    {
+     "x": 12,
+     "y": 2.5,
+     "kind": "safe",
+     "label": "Safe where stones are locked at night (location not shown in guides)"
+    },
+    {
+     "x": 11,
+     "y": 15.5,
+     "kind": "exit",
+     "label": "Front door out to the bikes"
+    },
+    {
+     "x": 21.5,
+     "y": 2.5,
+     "kind": "exit",
+     "label": "Side door"
+    }
+   ]
+  },
+  {
+   "name": "Roof and rooftops",
+   "level": 1,
+   "w": 22,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "roof",
+     "name": "Store roof and neighbouring rooftops",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 22,
+     "d": 16
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 11,
+     "y": 8,
+     "kind": "vent",
+     "label": "Ventilation unit for the store's air system"
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "kind": "stairs",
+     "label": "Ladder up from the building under renovation"
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "kind": "loot",
+     "label": "Highest vantage point on the north-west side, used to photograph and to throw the gas"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Case the store in Casing the Jewel Store: photograph the cameras, vent and alarm keypad and pick up the glasses cam.",
+  "Choose a hacker; a better hacker gives a longer window before the alarm sounds.",
+  "Smart: climb to the rooftops from the renovation site and drop BZ gas into the roof vent, then walk in once everyone is out cold.",
+  "Loud: walk in through the front door, a gunman controls the guard, manager and customers.",
+  "Smash all 20 cases quickly (gold objective: in and out within about 50 seconds).",
+  "Leave by the front door to the bikes and ride into the storm drain tunnels to the LS River, where the truck picks up the bikes."
+ ],
+ "uncertain": "No guide gives a floor plan; back rooms and the night safe are not shown, only mentioned. The camera count is not given (one guide says each corner). One guide puts the gas vent on the store's own roof, another on fenced equipment by the construction site. All sizes are estimates."
+}

@@ -1,0 +1,284 @@
+{
+ "id": "gta6-vault-shorefront-ocean-beach",
+ "game": "gta6",
+ "name": "Shorefront Ocean Beach (vault bank)",
+ "kind": "vault",
+ "applies_to": [
+  "Shorefront - Ocean Beach"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "MetaForge: GTA 6 Shorefront Ocean Beach bank job",
+   "url": "https://metaforge.app/gta-6/gta-6-shorefront-ocean-beach-bank-job"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "NoobFeed: GTA 6 all large bank locations",
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "Bloxodes: GTA 6 bank jobs",
+   "url": "https://bloxodes.com/wiki/gta-6/bank-jobs"
+  }
+ ],
+ "summary": "Ocean Beach Shorefront with its own multi-storey customer car park beside the entrance: a lobby and counter, a back corridor from a locked orange rear door to the vault, a security room with the code on its PC, and an office with a black keypad safe. You take the vault cart and boxes, the safe and the drawers.",
+ "payout": "$95k to $140k",
+ "unlock": "Vault: end of Chapter 4, after the optional mission That's Where The Money Is... (drawer and safe open after Credit Check)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 32,
+   "d": 24,
+   "rooms": [
+    {
+     "id": "office",
+     "name": "Office (black safe, filing cabinets)",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "id": "security",
+     "name": "Security room",
+     "type": "security",
+     "x": 10,
+     "y": 0,
+     "w": 8,
+     "d": 5
+    },
+    {
+     "id": "staff",
+     "name": "Staff room",
+     "type": "staff",
+     "x": 18,
+     "y": 0,
+     "w": 8,
+     "d": 5
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 26,
+     "y": 0,
+     "w": 6,
+     "d": 9
+    },
+    {
+     "id": "corridor",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 5,
+     "w": 26,
+     "d": 4
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 0,
+     "y": 9,
+     "w": 32,
+     "d": 5
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 14,
+     "w": 32,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 6,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 13,
+     "y": 5,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 21,
+     "y": 5,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 14,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 4,
+     "y": 14,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 24,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 29,
+     "y": 7,
+     "kind": "vault",
+     "label": "Open vault at the end of the corridor during the van delivery"
+    },
+    {
+     "x": 29,
+     "y": 4,
+     "kind": "loot",
+     "label": "Central trolley of marked bills"
+    },
+    {
+     "x": 31.5,
+     "y": 2,
+     "kind": "loot",
+     "label": "Deposit boxes on the walls"
+    },
+    {
+     "x": 1.5,
+     "y": 1,
+     "kind": "safe",
+     "label": "Black keypad safe. Code comes from a security email 'for this quarter'; treat it as changing"
+    },
+    {
+     "x": 12,
+     "y": 1.5,
+     "kind": "loot",
+     "label": "Security PC with the code email"
+    },
+    {
+     "x": 16,
+     "y": 4,
+     "kind": "tapes",
+     "label": "Camera monitors"
+    },
+    {
+     "x": 17,
+     "y": 1,
+     "kind": "alarm",
+     "label": "Alarm panel position not described"
+    },
+    {
+     "x": 28,
+     "y": 8,
+     "kind": "guard",
+     "label": "Vault guard"
+    },
+    {
+     "x": 16,
+     "y": 18,
+     "kind": "guard",
+     "label": "Lobby guard"
+    },
+    {
+     "x": 1,
+     "y": 15,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 25,
+     "y": 7,
+     "kind": "camera",
+     "label": "Corridor camera"
+    },
+    {
+     "x": 8,
+     "y": 12,
+     "kind": "cash",
+     "label": "Teller drawers"
+    },
+    {
+     "x": 24,
+     "y": 12,
+     "kind": "cash",
+     "label": "Teller drawers"
+    },
+    {
+     "x": 16,
+     "y": 23.5,
+     "kind": "van",
+     "label": "Van comes up from Thompson Ave and stops out front"
+    },
+    {
+     "x": 0.5,
+     "y": 6.5,
+     "kind": "exit",
+     "label": "Locked orange rear door (sticky bomb)"
+    },
+    {
+     "x": 16,
+     "y": 23.5,
+     "kind": "exit",
+     "label": "Front entrance"
+    },
+    {
+     "x": 1,
+     "y": 23,
+     "kind": "getaway",
+     "label": "Customer car park beside the entrance: swap cars between levels"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Watch for the van on Thompson Ave and let it stop out front.",
+  "Mask up from the car-park side and take control of the lobby.",
+  "Read the safe code on the security PC.",
+  "Head down the back corridor to the open vault, clear the guard, empty the trolley and boxes.",
+  "Open the office safe and grab drawers if time allows.",
+  "Exit through the car park and swap cars between levels until the stars fade."
+ ],
+ "uncertain": "Only one detailed run exists. Guides do not say whether the orange rear door opens onto the corridor, where the alarm panel and cameras are, or whether the safe code is fixed. Sizes are estimates."
+}

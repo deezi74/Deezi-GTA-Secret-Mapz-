@@ -1,0 +1,200 @@
+{
+ "id": "gta6-gang-chatfield-storage",
+ "game": "gta6",
+ "name": "Chatfield Storage & Logistics",
+ "kind": "gang",
+ "applies_to": [
+  "Chatfield Storage & Logistics"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Mobalytics: Chatfield Storage & Logistics robbery",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-chatfield-storage-logistics-robbery"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A storage yard on Waxman Island with a supercar in a container, a free Sticky Bomb, and a pistol and safe upstairs in the office building.",
+ "payout": "$12,000 to $13,000 (map card); the car sells for about $24,000",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground level",
+   "level": 0,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "cont",
+     "name": "Shipping container",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 6
+    },
+    {
+     "id": "yard",
+     "name": "Yard",
+     "type": "outside",
+     "x": 0,
+     "y": 6,
+     "w": 36,
+     "d": 28
+    },
+    {
+     "id": "og",
+     "name": "Office building ground floor",
+     "type": "office",
+     "x": 36,
+     "y": 0,
+     "w": 14,
+     "d": 20
+    },
+    {
+     "id": "cstairs",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 36,
+     "y": 20,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "booth",
+     "name": "Security booth",
+     "type": "security",
+     "x": 14,
+     "y": 34,
+     "w": 4,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 18,
+     "y": 40,
+     "len": 8,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 40,
+     "y": 20,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 3,
+     "kind": "getaway",
+     "label": "Progen Emerus inside the container"
+    },
+    {
+     "x": 34,
+     "y": 7,
+     "kind": "loot",
+     "label": "Explosives crate in the back corner: free Sticky Bomb"
+    },
+    {
+     "x": 16,
+     "y": 37,
+     "kind": "panel",
+     "label": "Laptop in the booth opens the gate"
+    },
+    {
+     "x": 0.5,
+     "y": 20,
+     "kind": "exit",
+     "label": "Exposed wall on the left: jump in here"
+    },
+    {
+     "x": 20,
+     "y": 20,
+     "kind": "guard",
+     "label": "Many guards in the yard"
+    }
+   ]
+  },
+  {
+   "name": "Upper level",
+   "level": 1,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "cstairs1",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 36,
+     "y": 20,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "ou",
+     "name": "Upper office",
+     "type": "office",
+     "x": 36,
+     "y": 0,
+     "w": 14,
+     "d": 20
+    }
+   ],
+   "doors": [
+    {
+     "x": 40,
+     "y": 20,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 40,
+     "y": 6,
+     "kind": "loot",
+     "label": "Quarter Mile ES9 pistol in an open weapons case"
+    },
+    {
+     "x": 46,
+     "y": 4,
+     "kind": "safe",
+     "label": "Large safe: blow the door with a Sticky Bomb"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Jump the exposed wall on the left.",
+  "Grab the Sticky Bomb from the crate in the back corner.",
+  "Go upstairs in the office building and take the pistol.",
+  "Blow the large safe and take the cash.",
+  "Open the gate from the booth laptop.",
+  "Drive the Emerus out and lose any police."
+ ],
+ "uncertain": "Guard counts and building sizes are not given."
+}

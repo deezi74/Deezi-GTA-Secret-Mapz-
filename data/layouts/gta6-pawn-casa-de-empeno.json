@@ -1,0 +1,125 @@
+{
+ "id": "gta6-pawn-casa-de-empeno",
+ "game": "gta6",
+ "name": "Casa de Empeño (front-door-only pawn shop)",
+ "kind": "pawn",
+ "applies_to": [
+  "Casa de Empeño"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "KeenGamer: Yasmani's Jewelry Jobs safe codes and Snap Gun walkthrough",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-yasmanis-jewelry-jobs-all-3-safe-codes-and-snap-gun-walkthrough/"
+  },
+  {
+   "title": "Bloxodes: GTA 6 pawn shops",
+   "url": "https://bloxodes.com/wiki/gta-6/pawn-shops"
+  },
+  {
+   "title": "FinalBoss: Smash n Grab and Stick Up locations",
+   "url": "https://finalboss.io/gta-6-smash-n-grab-locations"
+  }
+ ],
+ "summary": "Ocean Beach pawn shop with no back door: the front door is the only way in and out. Display cases fill the shop floor and a small back office holds the safe with the footage box to its left. In Yasmani's Jewelry Jobs the safe holds a buffalo skull chain.",
+ "payout": "$4,500 to $12,000 free roam; the mission chain sells to Yasmani for $6,300",
+ "unlock": "First store in Yasmani's Jewelry Jobs (Chapter 3)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 12,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "office",
+     "name": "Small back office",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 4
+    },
+    {
+     "id": "floor",
+     "name": "Shop floor",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 12,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 2,
+     "y": 4,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 5,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 0.6,
+     "kind": "safe",
+     "label": "Office safe; code per guides (Yasmani's Jewelry Jobs mission): 1680"
+    },
+    {
+     "x": 1.4,
+     "y": 0.6,
+     "kind": "tapes",
+     "label": "Security box to the left of the safe (destroy footage)"
+    },
+    {
+     "x": 2,
+     "y": 8,
+     "kind": "cases",
+     "label": "Display cases"
+    },
+    {
+     "x": 10,
+     "y": 8,
+     "kind": "cases",
+     "label": "Display cases"
+    },
+    {
+     "x": 6,
+     "y": 9.5,
+     "kind": "cases",
+     "label": "Display cases"
+    },
+    {
+     "x": 8,
+     "y": 5.5,
+     "kind": "staff",
+     "label": "Shop staff (position not given)"
+    },
+    {
+     "x": 6,
+     "y": 12,
+     "kind": "exit",
+     "label": "Front door, the only exit"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Park the getaway right outside the front, since there is no rear exit.",
+  "Go in through the front and control the staff.",
+  "Enter the small back office and destroy the footage at the box left of the safe.",
+  "Open the safe (mission code 1680; free-roam codes may differ).",
+  "Smash the display cases if time allows.",
+  "Leave by the front and sell the chain to Yasmani to earn the Snap Gun."
+ ],
+ "uncertain": "Staff count, alarm panel and cameras are not described. Whether the 1680 code holds outside the mission is not stated."
+}

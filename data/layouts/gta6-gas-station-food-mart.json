@@ -1,0 +1,180 @@
+{
+ "id": "gta6-gas-station-food-mart",
+ "game": "gta6",
+ "name": "Gas-station food mart (generic)",
+ "kind": "gas",
+ "applies_to": [
+  "Xero Food Mart - Buckskin Swamp",
+  "Xero Food Mart - Ambrosia",
+  "Xero Food Mart - La Perle",
+  "Xero Food Mart - Southwind",
+  "Xero Food Mart - Southside",
+  "Xero Food Mart - Belville",
+  "Xero Food Mart - Tequesta",
+  "LTD Food Mart - Hamlet",
+  "LTD Food Mart - Capri",
+  "Globe Oil Food Center - Hamlet",
+  "Alpha Convenience Store - Gellhorn",
+  "247 - Key Lento",
+  "Leonida Truck Stop"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "Nerdschalk: Rob Alpha gas station",
+   "url": "https://nerdschalk.com/rob-alpha-gas-station-gta-6/"
+  },
+  {
+   "title": "MeowDB: GTA 6 stick-ups",
+   "url": "https://meowdb.com/gta6/stick-ups"
+  },
+  {
+   "title": "GamesFuze: Best and safest way to rob stores",
+   "url": "https://gamesfuze.com/guides/gta-6-best-and-safest-way-to-rob-stores/"
+  },
+  {
+   "title": "MetaForge: Stick-ups, how to rob stores",
+   "url": "https://metaforge.app/gta-6/gta-6-stick-ups-how-to-rob-stores"
+  },
+  {
+   "title": "Stealthy Gaming: GTA 6 robberies",
+   "url": "https://stealthygaming.com/?p=37561"
+  }
+ ],
+ "summary": "A forecourt store with sliding front doors and a central counter where the clerk puts the register cash on the countertop; where there is a back room or office it usually holds the alarm panel, sometimes a safe or lockbox, and a local footage recorder.",
+ "payout": "$100 to $2,000 take value; registers about $100 to $300",
+ "unlock": "Stick-ups available from the start",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 15,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back room / office",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 4
+    },
+    {
+     "id": "stock",
+     "name": "Stock room",
+     "type": "storage",
+     "x": 6,
+     "y": 0,
+     "w": 9,
+     "d": 4
+    },
+    {
+     "id": "floor",
+     "name": "Shop floor",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 15,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 12,
+     "len": 2.5,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 6,
+     "y": 1.5,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 15,
+     "y": 1,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 7,
+     "y": 7,
+     "kind": "staff",
+     "label": "Clerk behind the central counter"
+    },
+    {
+     "x": 7,
+     "y": 7.8,
+     "kind": "cash",
+     "label": "Register; cash lands on the countertop"
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe or lockbox (only some stores)"
+    },
+    {
+     "x": 0.4,
+     "y": 2.5,
+     "kind": "alarm",
+     "label": "White alarm panel"
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "kind": "tapes",
+     "label": "Local footage recorder (cloud-linked stores can't be wiped)"
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "kind": "exit",
+     "label": "Sliding front doors"
+    },
+    {
+     "x": 15,
+     "y": 1.6,
+     "kind": "exit",
+     "label": "Back exit (some stores)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Pick a low-security store on the map and park out of view of the road.",
+  "Mask up, walk in and aim at the clerk until the register is emptied onto the counter.",
+  "Grab the counter cash (tap repeatedly to get it all).",
+  "If the store has a back room, get the safe code from staff or a note and open the safe.",
+  "Wipe local footage and disable the alarm if you can reach it.",
+  "Leave, change outfits and lose the wanted level."
+ ],
+ "uncertain": "Guides only describe the Alpha store's front: sliding doors, central counter, clerk. The back rooms, safe and camera spots are typical-for-type, and whether each chain shares one interior is not stated."
+}

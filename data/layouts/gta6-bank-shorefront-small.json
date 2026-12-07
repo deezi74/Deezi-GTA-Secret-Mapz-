@@ -1,0 +1,283 @@
+{
+ "id": "gta6-bank-shorefront-small",
+ "game": "gta6",
+ "name": "Shorefront small branch",
+ "kind": "bank",
+ "applies_to": [
+  "Shorefront - Downtown",
+  "Shorefront - Rockridge",
+  "Shorefront - Watson Bay",
+  "Shorefront - Ambrosia",
+  "Shorefront - Ocean Beach"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Bank Job Locations, all 14 small banks and 8 vaults",
+   "url": "https://finalboss.io/gta-6-bank-jobs-vaults"
+  },
+  {
+   "title": "Timesaver: GTA 6 small banks",
+   "url": "https://timesaver.gg/tools/gta-6/money/small-banks"
+  },
+  {
+   "title": "Bloxodes: GTA 6 bank jobs",
+   "url": "https://bloxodes.com/wiki/gta-6/bank-jobs"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 Robberies guide",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 Robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "Wikily: GTA 6 how to rob banks and stores",
+   "url": "https://wikily.gg/gta-6/guides/how-to-rob-banks-and-stores"
+  },
+  {
+   "title": "MetaForge: GTA 6 Shorefront Ocean Beach bank job",
+   "url": "https://metaforge.app/gta-6/gta-6-shorefront-ocean-beach-bank-job"
+  }
+ ],
+ "summary": "Small Shorefront branch: lobby and teller counter at the front, a security room with a PC and the recorder, an office with the safe, and a staff room off a back corridor with a locked rear door. You take the drawers and the safe. Areas: Downtown and Rockridge (Vice City), Watson Bay (Mariana County), Ambrosia (Kelly County) and Ocean Beach (Vice City).",
+ "payout": "$3k to $20k (Rockridge and Watson Bay $5k-$20k; Downtown, Ambrosia and Ocean Beach $5k-$15k; one card showed $3k-$8k for Ambrosia)",
+ "unlock": "Chapter 3, after Credit Check",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 24,
+   "d": 18,
+   "rooms": [
+    {
+     "id": "office",
+     "name": "Office (safe)",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 6
+    },
+    {
+     "id": "security",
+     "name": "Security room",
+     "type": "security",
+     "x": 8,
+     "y": 0,
+     "w": 7,
+     "d": 6
+    },
+    {
+     "id": "staff",
+     "name": "Staff room",
+     "type": "staff",
+     "x": 15,
+     "y": 0,
+     "w": 9,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 6,
+     "w": 24,
+     "d": 3
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 0,
+     "y": 9,
+     "w": 9,
+     "d": 9
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 9,
+     "y": 9,
+     "w": 15,
+     "d": 9
+    }
+   ],
+   "doors": [
+    {
+     "x": 15,
+     "y": 18,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 9,
+     "y": 14,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 11,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 19,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 24,
+     "y": 7,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 11,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 8,
+     "y": 13.5,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 8,
+     "y": 16,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 1.5,
+     "y": 1.5,
+     "kind": "safe",
+     "label": "Black office safe on a keypad. Safe code is random per robbery (guides): look for a sticky note, office PC email, a guard or a staff member; small safes can be picked, bigger ones blown with a sticky bomb"
+    },
+    {
+     "x": 11,
+     "y": 1.5,
+     "kind": "loot",
+     "label": "Security PC: an email can carry the current safe code"
+    },
+    {
+     "x": 14,
+     "y": 3,
+     "kind": "alarm",
+     "label": "Alarm panel"
+    },
+    {
+     "x": 9.5,
+     "y": 4.5,
+     "kind": "tapes",
+     "label": "Footage recorder"
+    },
+    {
+     "x": 23,
+     "y": 10,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 1,
+     "y": 10,
+     "kind": "camera",
+     "label": "Teller camera"
+    },
+    {
+     "x": 22,
+     "y": 7.5,
+     "kind": "camera",
+     "label": "Corridor camera"
+    },
+    {
+     "x": 14,
+     "y": 13,
+     "kind": "guard",
+     "label": "Lobby guard (Ocean Beach rated low security, others medium)"
+    },
+    {
+     "x": 5,
+     "y": 13,
+     "kind": "staff",
+     "label": "Teller"
+    },
+    {
+     "x": 19,
+     "y": 3,
+     "kind": "staff",
+     "label": "Staff on break"
+    },
+    {
+     "x": 16,
+     "y": 17.5,
+     "kind": "exit",
+     "label": "Front door"
+    },
+    {
+     "x": 23.5,
+     "y": 7.5,
+     "kind": "exit",
+     "label": "Locked rear door (sticky bomb or Snap Gun)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Case the branch and find the rear door.",
+  "Shoot the cameras or plan to wipe the recorder.",
+  "Mask up and threaten the lobby.",
+  "Empty the drawers behind the counter.",
+  "Read the code on the security PC and kill the alarm.",
+  "Open the office safe and leave by the rear door."
+ ],
+ "uncertain": "No guide describes a small Shorefront interior. The security-room email and black office safe come from the Shorefront - Ocean Beach vault guide and are assumed to carry over. Shorefront - Ocean Beach is listed both as small and as a vault bank. Layout and sizes are typical-for-type estimates."
+}

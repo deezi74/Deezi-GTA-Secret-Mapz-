@@ -1,0 +1,152 @@
+{
+ "id": "gta6-gang-southside-trap-house",
+ "game": "gta6",
+ "name": "Southside Trap House",
+ "kind": "gang",
+ "applies_to": [
+  "Southside Trap House"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "MagicGameWorld: Southside Trap House guide",
+   "url": "https://www.magicgameworld.com/?p=153244"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A compact PTT Youngin$ house in Southside; clear the back yard, go in the back and take the kitchen watch.",
+ "payout": "$4,300 to $13,000 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 24,
+   "d": 20,
+   "rooms": [
+    {
+     "id": "by",
+     "name": "Back yard",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 24,
+     "d": 6
+    },
+    {
+     "id": "kit",
+     "name": "Kitchen",
+     "type": "staff",
+     "x": 0,
+     "y": 6,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "main",
+     "name": "Main room (blue light)",
+     "type": "public",
+     "x": 8,
+     "y": 6,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "side",
+     "name": "Side room",
+     "type": "office",
+     "x": 16,
+     "y": 6,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "fy",
+     "name": "Front yard (cars and bikes)",
+     "type": "outside",
+     "x": 0,
+     "y": 14,
+     "w": 24,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 11,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 8,
+     "y": 9,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 16,
+     "y": 9,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 8,
+     "kind": "loot",
+     "label": "Watch on the counter right of the sink (only key valuable)"
+    },
+    {
+     "x": 12,
+     "y": 10,
+     "kind": "loot",
+     "label": "Small contraband and jewelry"
+    },
+    {
+     "x": 20,
+     "y": 10,
+     "kind": "loot",
+     "label": "Small contraband"
+    },
+    {
+     "x": 12,
+     "y": 3,
+     "kind": "guard",
+     "label": "Gang members gathered in the back yard"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Find it beside the Southside car wash.",
+  "Clear the back-yard crowd with a suppressed pistol.",
+  "Enter the back door.",
+  "Take the watch by the sink.",
+  "Sweep the side and main rooms.",
+  "Leave and lose any pursuit before fencing."
+ ],
+ "uncertain": "No safe is mentioned; room sizes are estimates."
+}

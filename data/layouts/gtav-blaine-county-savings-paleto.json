@@ -1,0 +1,210 @@
+{
+ "id": "gtav-blaine-county-savings-paleto",
+ "game": "gtav",
+ "name": "Blaine County Savings Bank, Paleto Bay (The Paleto Score)",
+ "kind": "bank",
+ "applies_to": [
+  "Blaine County Savings Bank, Paleto Bay"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "gta.wiki: The Paleto Score",
+   "url": "https://gta.wiki/w/The_Paleto_Score"
+  },
+  {
+   "title": "PowerPyx: The Paleto Score gold medal walkthrough",
+   "url": "https://www.powerpyx.com/gta-v-the-paleto-score-gold-medal-walkthrough/"
+  },
+  {
+   "title": "GTA Wiki (Fandom): Blaine County Savings Bank",
+   "url": "https://gta.fandom.com/wiki/Blaine_County_Savings_Bank"
+  },
+  {
+   "title": "GTABase: Paleto Score Setup",
+   "url": "https://www.gtabase.com/grand-theft-auto-v/missions/paleto-score-setup"
+  },
+  {
+   "title": "Gamepressure: The Paleto Score walkthrough",
+   "url": "https://gamepressure.com/gtav/54-the-paleto-score/z75567"
+  }
+ ],
+ "summary": "A small-town branch used by the county sheriffs to hide dirty money: a lobby, a teller counter, a gated vault corridor and a deposit-box room that is kicked open after being cut. The crew walks out the front in heavy armour.",
+ "payout": "About $8.0M gross; after the FIB's 78% about $1.76M net",
+ "unlock": "Story: after Predator and Military Hardware (Paleto Score Setup cases the alarm)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 26,
+   "d": 18,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 8,
+     "w": 20,
+     "d": 10
+    },
+    {
+     "id": "office",
+     "name": "Manager's office",
+     "type": "office",
+     "x": 20,
+     "y": 8,
+     "w": 6,
+     "d": 10
+    },
+    {
+     "id": "counter",
+     "name": "Teller counter",
+     "type": "staff",
+     "x": 0,
+     "y": 4,
+     "w": 20,
+     "d": 4
+    },
+    {
+     "id": "vhall",
+     "name": "Vault gate corridor",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 4
+    },
+    {
+     "id": "deposit",
+     "name": "Vault / deposit-box room",
+     "type": "vault",
+     "x": 10,
+     "y": 0,
+     "w": 10,
+     "d": 4
+    },
+    {
+     "id": "back",
+     "name": "Back room",
+     "type": "staff",
+     "x": 20,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 8,
+     "y": 18,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 14,
+     "y": 8,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 12,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 20,
+     "y": 5,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 10,
+     "y": 12,
+     "kind": "camera",
+     "label": "Lobby camera that Trevor shoots out, setting off the alarm"
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "kind": "staff",
+     "label": "Tellers and staff held as hostages"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "drill",
+     "label": "Gate cut open with a torch by the gunman"
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "kind": "drill",
+     "label": "Door Michael kicks in once the torch has weakened it"
+    },
+    {
+     "x": 15,
+     "y": 2,
+     "kind": "cash",
+     "label": "Cash in the deposit-box room"
+    },
+    {
+     "x": 24,
+     "y": 17.5,
+     "kind": "alarm",
+     "label": "Bank alarm (shot during the setup to time the police: four cars in about 67 seconds)"
+    },
+    {
+     "x": 9,
+     "y": 17.5,
+     "kind": "exit",
+     "label": "Front doors: the crew fights out onto the main street"
+    },
+    {
+     "x": 25.5,
+     "y": 3,
+     "kind": "exit",
+     "label": "Back door (checked during casing, not described)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "During the setup, shoot the alarm and time the response: four police cars in about 67 seconds.",
+  "Park the van at the front and go in; Trevor shoots the camera and the alarm trips.",
+  "Hold the staff on the floor while the gunman torches the vault gate.",
+  "Michael kicks in the weakened door and the cash is bagged.",
+  "Suit up in the stolen armour and fight out the front onto the street.",
+  "Push through to the construction yard, ride the dozer bucket to the Cluckin' Bell factory and catch the train."
+ ],
+ "uncertain": "Guides describe actions, not rooms: the office, back room and exact vault position are typical-for-type guesses. Sources disagree on whether the kicked door is the vault or the deposit-box room. Sizes are estimates."
+}

@@ -1,0 +1,443 @@
+{
+ "id": "gtao-cayo-perico-compound",
+ "game": "gtao",
+ "name": "El Rubio's compound, Cayo Perico (The Cayo Perico Heist)",
+ "kind": "heist",
+ "applies_to": [
+  "El Rubio's compound, Cayo Perico"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "gta.wiki: The Cayo Perico Heist Finale",
+   "url": "https://gta.wiki/w/Cayo_Finale"
+  },
+  {
+   "title": "Game Rant: Cayo Perico Heist complete guide",
+   "url": "https://gamerant.com/grand-theft-auto-5-complete-guide-cayo-perico-heist/"
+  }
+ ],
+ "summary": "A walled hilltop compound with a main gate, two side gates, a drainage tunnel, storage rooms of secondary loot and a mansion whose office leads down to a basement vault holding the primary target.",
+ "payout": "Primary: tequila $400k, ruby necklace $560k, bearer bonds $616k, pink diamond $910k, Madrazo Files $1.1M, panther statue $1.9M (standard)",
+ "unlock": "Own a Kosatka submarine and complete the heist intel and preps",
+ "floors": [
+  {
+   "name": "Compound grounds and main house",
+   "level": 0,
+   "w": 120,
+   "d": 90,
+   "rooms": [
+    {
+     "id": "nstore",
+     "name": "Storage room (dual keycard)",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 25,
+     "d": 20
+    },
+    {
+     "id": "house",
+     "name": "Main house",
+     "type": "staff",
+     "x": 25,
+     "y": 0,
+     "w": 40,
+     "d": 30
+    },
+    {
+     "id": "office",
+     "name": "El Rubio's office",
+     "type": "office",
+     "x": 65,
+     "y": 0,
+     "w": 20,
+     "d": 15
+    },
+    {
+     "id": "bstair",
+     "name": "Stairs to the basement",
+     "type": "stairs",
+     "x": 65,
+     "y": 15,
+     "w": 20,
+     "d": 15
+    },
+    {
+     "id": "sstore",
+     "name": "Storage room (dual keycard)",
+     "type": "storage",
+     "x": 85,
+     "y": 0,
+     "w": 35,
+     "d": 20
+    },
+    {
+     "id": "ngrounds",
+     "name": "North grounds",
+     "type": "outside",
+     "x": 0,
+     "y": 20,
+     "w": 25,
+     "d": 50
+    },
+    {
+     "id": "court",
+     "name": "Central courtyard",
+     "type": "outside",
+     "x": 25,
+     "y": 30,
+     "w": 60,
+     "d": 40
+    },
+    {
+     "id": "pool",
+     "name": "Pool and south grounds",
+     "type": "outside",
+     "x": 85,
+     "y": 20,
+     "w": 35,
+     "d": 50
+    },
+    {
+     "id": "shack",
+     "name": "Gate guard shack",
+     "type": "security",
+     "x": 0,
+     "y": 70,
+     "w": 25,
+     "d": 20
+    },
+    {
+     "id": "gateyard",
+     "name": "Main gate yard",
+     "type": "outside",
+     "x": 25,
+     "y": 70,
+     "w": 95,
+     "d": 20
+    }
+   ],
+   "doors": [
+    {
+     "x": 70,
+     "y": 90,
+     "len": 8,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 0,
+     "y": 40,
+     "len": 4,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 120,
+     "y": 40,
+     "len": 4,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 10,
+     "y": 20,
+     "len": 3,
+     "axis": "x",
+     "kind": "keycard"
+    },
+    {
+     "x": 100,
+     "y": 20,
+     "len": 3,
+     "axis": "x",
+     "kind": "keycard"
+    },
+    {
+     "x": 45,
+     "y": 30,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 65,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 70,
+     "y": 15,
+     "len": 3,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 25,
+     "y": 80,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 110,
+     "y": 70,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 74,
+     "y": 89,
+     "kind": "exit",
+     "label": "Main gate; green release button beside it to leave"
+    },
+    {
+     "x": 1,
+     "y": 42,
+     "kind": "panel",
+     "label": "North side gate keypad (code from a guard)"
+    },
+    {
+     "x": 119,
+     "y": 42,
+     "kind": "panel",
+     "label": "South side gate keypad"
+    },
+    {
+     "x": 0.5,
+     "y": 55,
+     "kind": "exit",
+     "label": "North wall: grapple over"
+    },
+    {
+     "x": 119.5,
+     "y": 55,
+     "kind": "exit",
+     "label": "South wall: grapple over"
+    },
+    {
+     "x": 110,
+     "y": 68,
+     "kind": "exit",
+     "label": "Drainage tunnel grate (pool maintenance), entry only"
+    },
+    {
+     "x": 12,
+     "y": 80,
+     "kind": "camera",
+     "label": "Camera on the guard shack"
+    },
+    {
+     "x": 12,
+     "y": 78,
+     "kind": "guard",
+     "label": "Gate guards"
+    },
+    {
+     "x": 55,
+     "y": 50,
+     "kind": "guard",
+     "label": "Courtyard patrols; one random guard carries the basement key"
+    },
+    {
+     "x": 60,
+     "y": 45,
+     "kind": "guard",
+     "label": "Heavy gunner with a minigun patrols inside"
+    },
+    {
+     "x": 75,
+     "y": 7,
+     "kind": "safe",
+     "label": "Office safe: pistol and $20k to $99k cash"
+    },
+    {
+     "x": 70,
+     "y": 3,
+     "kind": "keycard",
+     "label": "Keycard on the desk for the storage doors"
+    },
+    {
+     "x": 80,
+     "y": 12,
+     "kind": "elevator",
+     "label": "Office lift to the basement (fingerprint hack)"
+    },
+    {
+     "x": 12,
+     "y": 10,
+     "kind": "loot",
+     "label": "Secondary loot: gold, cash, art, drugs"
+    },
+    {
+     "x": 100,
+     "y": 10,
+     "kind": "loot",
+     "label": "Secondary loot: gold, cash, art, drugs"
+    },
+    {
+     "x": 25,
+     "y": 2,
+     "kind": "keycard",
+     "label": "Dual keycard door, two players at once"
+    },
+    {
+     "x": 85,
+     "y": 2,
+     "kind": "keycard",
+     "label": "Dual keycard door"
+    },
+    {
+     "x": 45,
+     "y": 15,
+     "kind": "loot",
+     "label": "Paintings in the house"
+    }
+   ]
+  },
+  {
+   "name": "Basement vault",
+   "level": -1,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "lift",
+     "name": "Lift from the office",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "tun",
+     "name": "Underground tunnel",
+     "type": "hall",
+     "x": 0,
+     "y": 6,
+     "w": 6,
+     "d": 18
+    },
+    {
+     "id": "bst",
+     "name": "Stair landing",
+     "type": "stairs",
+     "x": 0,
+     "y": 24,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "ante",
+     "name": "Vault antechamber",
+     "type": "secure",
+     "x": 6,
+     "y": 10,
+     "w": 14,
+     "d": 10
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 20,
+     "y": 5,
+     "w": 20,
+     "d": 20
+    }
+   ],
+   "doors": [
+    {
+     "x": 1,
+     "y": 6,
+     "len": 4,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 1,
+     "y": 24,
+     "len": 4,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 6,
+     "y": 12,
+     "len": 3,
+     "axis": "y",
+     "kind": "keycard"
+    },
+    {
+     "x": 20,
+     "y": 13,
+     "len": 3,
+     "axis": "y",
+     "kind": "vault"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 4,
+     "kind": "panel",
+     "label": "Lift fingerprint hack (three prints, four on Hard)"
+    },
+    {
+     "x": 3,
+     "y": 22,
+     "kind": "panel",
+     "label": "Locked gate (key from a guard)"
+    },
+    {
+     "x": 3,
+     "y": 10,
+     "kind": "panel",
+     "label": "Second locked gate"
+    },
+    {
+     "x": 7,
+     "y": 13,
+     "kind": "panel",
+     "label": "Fingerprint scanner (one print, two on Hard)"
+    },
+    {
+     "x": 30,
+     "y": 12,
+     "kind": "safe",
+     "label": "Safe for bonds or files (code from Pavel)"
+    },
+    {
+     "x": 30,
+     "y": 18,
+     "kind": "cases",
+     "label": "Glass display case for other targets (plasma cutter)"
+    },
+    {
+     "x": 25,
+     "y": 8,
+     "kind": "camera",
+     "label": "Compound CCTV covers the vault"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Cut the power station breakers on the island to kill cameras and lights outside.",
+  "Enter by the main gate, a side gate with a guard's code, a wall grapple or the drainage tunnel.",
+  "Collect the basement key from the guard who drops it, or head for the office.",
+  "Take the office lift (fingerprint hack) or the stairs and tunnel gates down to the vault.",
+  "Open the safe with Pavel's code or cut the display case with the plasma cutter.",
+  "Use two keycards at once on the storage rooms for gold and other secondary loot.",
+  "Leave through the main gate release button, a side gate or over a wall, then reach the airstrip, docks or sub."
+ ],
+ "uncertain": "Guides list entrances and features but not their positions; the orientation (gate at the bottom, north on the left) and the office being on the ground floor are assumptions. Sizes are estimates."
+}

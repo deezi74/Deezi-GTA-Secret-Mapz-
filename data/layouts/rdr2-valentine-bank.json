@@ -1,0 +1,143 @@
+{
+ "id": "rdr2-valentine-bank",
+ "game": "rdr2",
+ "name": "Valentine bank (Sodom? Back to Gomorrah)",
+ "kind": "bank",
+ "applies_to": [
+  "Valentine bank, Valentine"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "iRedDead: Sodom? Back to Gomorrah",
+   "url": "https://www.ireddead.com/rdr2/guides/sodom-back-to-gomorrah"
+  },
+  {
+   "title": "GamerGuides: Sodom? Back to Gomorrah",
+   "url": "https://gamerguides.com/red-dead-redemption-2/guide/walkthrough/chapter-3/sodom-back-to-gomorrah"
+  }
+ ],
+ "summary": "A small frontier bank: a public room, teller cages behind a locked teller door and a vault holding several safes that only the manager can open, so Arthur cracks or blows them.",
+ "payout": "Up to $2,750 (mission reward listing)",
+ "unlock": "Chapter 3, from Bill at camp after Preaching Forgiveness as He Went",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Public room",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 16,
+     "d": 8
+    },
+    {
+     "id": "teller",
+     "name": "Teller cages",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 6
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 10,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "guard",
+     "label": "Guard whose keys unlock the teller door"
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "kind": "staff",
+     "label": "Teller forced to open the vault"
+    },
+    {
+     "x": 11,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe"
+    },
+    {
+     "x": 15,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe"
+    },
+    {
+     "x": 11,
+     "y": 5,
+     "kind": "safe",
+     "label": "Safe"
+    },
+    {
+     "x": 15,
+     "y": 5,
+     "kind": "safe",
+     "label": "Safe"
+    },
+    {
+     "x": 13,
+     "y": 3,
+     "kind": "safe",
+     "label": "Safe (ireddead counts five)"
+    },
+    {
+     "x": 8,
+     "y": 13.5,
+     "kind": "exit",
+     "label": "Front door; lawmen wait outside"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Karen stages a show outside to pull attention.",
+  "Bill and Lenny take the door, everyone goes in and puts the room on the floor.",
+  "Take the guard's keys and unlock the teller door.",
+  "Beat the teller until the vault is opened.",
+  "Crack each safe by feel, or dynamite them (loud, brings the town down on you).",
+  "Leave out the front, ride for it and lose the lawmen in the trees."
+ ],
+ "uncertain": "Guides describe actions, not rooms; the number of safes differs (one guide says five, another does not count). No back door is mentioned. Sizes are estimates."
+}

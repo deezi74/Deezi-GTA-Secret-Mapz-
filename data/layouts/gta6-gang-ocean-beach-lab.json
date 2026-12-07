@@ -1,0 +1,217 @@
+{
+ "id": "gta6-gang-ocean-beach-lab",
+ "game": "gta6",
+ "name": "Ocean Beach Lab",
+ "kind": "gang",
+ "applies_to": [
+  "Ocean Beach Lab"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: Ocean Beach Lab robbery guide",
+   "url": "https://www.gtaboom.com/gta-6-ocean-beach-lab-robbery-guide-ba6f"
+  },
+  {
+   "title": "LibertyCity map: Ocean Beach Lab",
+   "url": "https://libertycity.net/map/gta6/1447-ocean-beach-lab.html"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A two-storey drug lab behind a garage in Ocean Beach: a pistol downstairs, ecstasy and two workers upstairs, and a safe in the office.",
+ "payout": "$6,200 to $17,200 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 20,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "work",
+     "name": "Bottom-floor workshop",
+     "type": "storage",
+     "x": 3,
+     "y": 0,
+     "w": 11,
+     "d": 6
+    },
+    {
+     "id": "stairs",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 14,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "passage",
+     "name": "Side passage",
+     "type": "outside",
+     "x": 0,
+     "y": 4,
+     "w": 3,
+     "d": 12
+    },
+    {
+     "id": "garage",
+     "name": "Darkened garage",
+     "type": "storage",
+     "x": 3,
+     "y": 6,
+     "w": 17,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 3,
+     "y": 5,
+     "len": 1,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 8,
+     "y": 16,
+     "len": 8,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 14,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 5,
+     "y": 2,
+     "kind": "loot",
+     "label": "Zodiac Nipper .38 on the workbench by the side entrance"
+    },
+    {
+     "x": 14,
+     "y": 13,
+     "kind": "guard",
+     "label": "Man by the car outside the garage"
+    },
+    {
+     "x": 1.5,
+     "y": 15,
+     "kind": "exit",
+     "label": "Side gate in the passage"
+    }
+   ]
+  },
+  {
+   "name": "Upper floor",
+   "level": 1,
+   "w": 20,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "landing",
+     "name": "Landing",
+     "type": "stairs",
+     "x": 14,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "lab",
+     "name": "Lab room",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "d": 16
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 14,
+     "y": 6,
+     "w": 6,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 14,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 7,
+     "y": 8,
+     "kind": "guard",
+     "label": "Two workers; wait until they split"
+    },
+    {
+     "x": 5,
+     "y": 12,
+     "kind": "loot",
+     "label": "Ecstasy on the worktables"
+    },
+    {
+     "x": 18,
+     "y": 14,
+     "kind": "safe",
+     "label": "Safe straight ahead (force open, no code)"
+    },
+    {
+     "x": 16,
+     "y": 8,
+     "kind": "cash",
+     "label": "Loose cash on the desk by the computer"
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "kind": "loot",
+     "label": "Adrenaline pickup at the back"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Take the narrow passage left of the garage and use the side gate.",
+  "Grab the pistol from the workbench.",
+  "Go up the stairs and wait for the two workers to split.",
+  "Take down the worker at the lit bench.",
+  "Force the office safe and take the desk cash.",
+  "Collect the ecstasy and leave through the garage."
+ ],
+ "uncertain": "Which floor the worktables are on is not fully clear; sizes are estimates."
+}

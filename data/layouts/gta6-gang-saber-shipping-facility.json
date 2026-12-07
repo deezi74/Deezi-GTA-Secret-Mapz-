@@ -1,0 +1,239 @@
+{
+ "id": "gta6-gang-saber-shipping-facility",
+ "game": "gta6",
+ "name": "Saber Shipping Facility",
+ "kind": "gang",
+ "applies_to": [
+  "Saber Shipping Facility"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "XboxPlay: Saber Shipping Facility robbery guide",
+   "url": "https://xboxplay.games/gta-6/gta-6-saber-shipping-facility-robbery-guide-valuables-77517"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A walled port facility; climb the containers, ride the lift to the roof and come down to a lower floor with a SMG, a safe, a watch and a board of safe codes.",
+ "payout": "$14,100 to $23,900 (map card range)",
+ "unlock": "Appears once Raul shares its location",
+ "floors": [
+  {
+   "name": "Lower floor and yard",
+   "level": 0,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "cont",
+     "name": "Container stack along the left wall",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 40
+    },
+    {
+     "id": "stair",
+     "name": "Stairwell",
+     "type": "stairs",
+     "x": 16,
+     "y": 6,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "watch",
+     "name": "Watch room",
+     "type": "security",
+     "x": 16,
+     "y": 12,
+     "w": 6,
+     "d": 14
+    },
+    {
+     "id": "lowhall",
+     "name": "Lower floor",
+     "type": "storage",
+     "x": 22,
+     "y": 6,
+     "w": 18,
+     "d": 20
+    },
+    {
+     "id": "yard",
+     "name": "Compound yard",
+     "type": "outside",
+     "x": 10,
+     "y": 26,
+     "w": 40,
+     "d": 14
+    }
+   ],
+   "doors": [
+    {
+     "x": 22,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 22,
+     "y": 18,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 40,
+     "len": 10,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 23,
+     "y": 8,
+     "kind": "loot",
+     "label": "Weapons box: Guardia Brothers VF5 SMG"
+    },
+    {
+     "x": 18,
+     "y": 16,
+     "kind": "safe",
+     "label": "Safe (code 1122)"
+    },
+    {
+     "x": 20,
+     "y": 22,
+     "kind": "loot",
+     "label": "Watch on the table"
+    },
+    {
+     "x": 17,
+     "y": 24,
+     "kind": "panel",
+     "label": "Map board with all three Guardia safe codes"
+    },
+    {
+     "x": 19,
+     "y": 14,
+     "kind": "guard",
+     "label": "Guard may stand at the open safe"
+    },
+    {
+     "x": 42,
+     "y": 16,
+     "kind": "elevator",
+     "label": "Yellow lift up to the roof"
+    },
+    {
+     "x": 30,
+     "y": 36,
+     "kind": "guard",
+     "label": "Ground guards"
+    }
+   ]
+  },
+  {
+   "name": "Upper floor",
+   "level": 1,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "stair1",
+     "name": "Stairwell",
+     "type": "stairs",
+     "x": 16,
+     "y": 6,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "upper",
+     "name": "Upper floor",
+     "type": "office",
+     "x": 22,
+     "y": 6,
+     "w": 18,
+     "d": 20
+    }
+   ],
+   "doors": [
+    {
+     "x": 22,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": []
+  },
+  {
+   "name": "Roof",
+   "level": 2,
+   "w": 50,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "roof",
+     "name": "Roof",
+     "type": "outside",
+     "x": 16,
+     "y": 6,
+     "w": 24,
+     "d": 20
+    }
+   ],
+   "doors": [
+    {
+     "x": 30,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "roof"
+    }
+   ],
+   "marks": [
+    {
+     "x": 39,
+     "y": 16,
+     "kind": "elevator",
+     "label": "Lift top"
+    },
+    {
+     "x": 31,
+     "y": 7,
+     "kind": "exit",
+     "label": "Unlocked roof door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Turn left at the gates and climb the containers.",
+  "Drop into the yard and crouch to the main building.",
+  "Ride the yellow lift to the roof and use the roof door.",
+  "Head down and take the SMG from the weapons box.",
+  "Knock out the guard at the safe and open it with 1122; take the watch.",
+  "Read the code board, then leave by the roof."
+ ],
+ "uncertain": "Guard schedules change with time of day; floor count and sizes are estimates."
+}

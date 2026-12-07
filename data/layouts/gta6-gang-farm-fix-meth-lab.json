@@ -1,0 +1,271 @@
+{
+ "id": "gta6-gang-farm-fix-meth-lab",
+ "game": "gta6",
+ "name": "Farm Fix Meth Lab",
+ "kind": "gang",
+ "applies_to": [
+  "Farm Fix Meth Lab"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Insider Gaming: Farm Fix Meth Lab all key valuables",
+   "url": "https://insider-gaming.com/gta-6-farm-fix-meth-lab-all-key-valuables/"
+  },
+  {
+   "title": "KeenGamer: How to rob illegal operations, all 9 gangs",
+   "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A Final Chapter biker compound in Leonard County with a meth barn, a main building full of bikers, a big safe upstairs and a motorcycle to ride out on.",
+ "payout": "$16,500 to $26,300 (map card range)",
+ "unlock": "Easier if Kyle's missions were done first",
+ "floors": [
+  {
+   "name": "Ground level",
+   "level": 0,
+   "w": 60,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "central",
+     "name": "Central workshop area",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 24,
+     "d": 26
+    },
+    {
+     "id": "stairs",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 24,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "bay",
+     "name": "Garage bay",
+     "type": "storage",
+     "x": 24,
+     "y": 8,
+     "w": 12,
+     "d": 18
+    },
+    {
+     "id": "lane",
+     "name": "Lane between buildings",
+     "type": "outside",
+     "x": 36,
+     "y": 0,
+     "w": 4,
+     "d": 26
+    },
+    {
+     "id": "cook",
+     "name": "Barn cook area",
+     "type": "storage",
+     "x": 40,
+     "y": 0,
+     "w": 20,
+     "d": 12
+    },
+    {
+     "id": "cool",
+     "name": "Central cooling room",
+     "type": "secure",
+     "x": 40,
+     "y": 12,
+     "w": 20,
+     "d": 14
+    },
+    {
+     "id": "yard",
+     "name": "Compound yard with cranes",
+     "type": "outside",
+     "x": 0,
+     "y": 26,
+     "w": 60,
+     "d": 14
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 26,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 24,
+     "y": 10,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 28,
+     "y": 26,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 40,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 48,
+     "y": 12,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 44,
+     "y": 26,
+     "len": 4,
+     "axis": "x",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 12,
+     "y": 32,
+     "kind": "guard",
+     "label": "Two compound guards"
+    },
+    {
+     "x": 10,
+     "y": 12,
+     "kind": "guard",
+     "label": "Bikers inside the central area"
+    },
+    {
+     "x": 50,
+     "y": 4,
+     "kind": "loot",
+     "label": "Crystal meth"
+    },
+    {
+     "x": 50,
+     "y": 20,
+     "kind": "loot",
+     "label": "Table with tools: crystal meth and safe code note (2121)"
+    },
+    {
+     "x": 30,
+     "y": 20,
+     "kind": "getaway",
+     "label": "Western Zombie Bobber near the stairs; ride out the garage door"
+    },
+    {
+     "x": 31,
+     "y": 26,
+     "kind": "exit",
+     "label": "Garage door"
+    }
+   ]
+  },
+  {
+   "name": "Upper level",
+   "level": 1,
+   "w": 60,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "stairs1",
+     "name": "Stairs",
+     "type": "stairs",
+     "x": 24,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 30,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "gallery",
+     "name": "Upper gallery",
+     "type": "hall",
+     "x": 24,
+     "y": 8,
+     "w": 12,
+     "d": 18
+    }
+   ],
+   "doors": [
+    {
+     "x": 30,
+     "y": 3,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 26,
+     "y": 8,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 34,
+     "y": 4,
+     "kind": "safe",
+     "label": "Big safe (code 2121)"
+    },
+    {
+     "x": 35,
+     "y": 20,
+     "kind": "loot",
+     "label": "Throttler Verro shotgun on a table at the far right"
+    },
+    {
+     "x": 28,
+     "y": 14,
+     "kind": "guard",
+     "label": "Bikers on the upper level"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Enter at the main entrance and deal with the two yard guards.",
+  "Clear the central area of the main building.",
+  "Take the meth and the safe code from the cooling room in the barn.",
+  "Climb the stairs at the far right and take the shotgun.",
+  "Open the office safe with 2121.",
+  "Go back down, take the Bobber and ride out the garage door."
+ ],
+ "uncertain": "Building positions relative to each other are guesses; the barn and main building may be one structure."
+}

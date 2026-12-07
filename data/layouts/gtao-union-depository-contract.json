@@ -1,0 +1,190 @@
+{
+ "id": "gtao-union-depository-contract",
+ "game": "gtao",
+ "name": "Union Depository vault (The Union Depository Contract)",
+ "kind": "vault",
+ "applies_to": [
+  "Union Depository, 17 Power Street, Pillbox Hill"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "gta.wiki: The Union Depository Contract/Finale",
+   "url": "https://gta.wiki/w/The_Union_Depository_Contract/Finale"
+  },
+  {
+   "title": "gta.wiki: Union Depository",
+   "url": "https://gta.wiki/w/Union_Depository_Tower"
+  }
+ ],
+ "summary": "A Tuners contract: drive an armored car into the underground loading bay, show an ID pass to the lift guard, ride down to the vault and fill a bag with gold before fighting out.",
+ "payout": "$300,000 solo to $375,000 for four (client total); $75,000 one-time leader bonus",
+ "unlock": "Finish the Union Depository Contract preparations (elevator key, vault code)",
+ "floors": [
+  {
+   "name": "Underground garage and loading bay",
+   "level": -1,
+   "w": 50,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "garage",
+     "name": "Underground car park",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 34,
+     "d": 30
+    },
+    {
+     "id": "bay",
+     "name": "Loading bay",
+     "type": "staff",
+     "x": 34,
+     "y": 0,
+     "w": 16,
+     "d": 18
+    },
+    {
+     "id": "liftlob",
+     "name": "Lift lobby",
+     "type": "security",
+     "x": 34,
+     "y": 18,
+     "w": 16,
+     "d": 12
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 10,
+     "len": 4,
+     "axis": "y",
+     "kind": "main"
+    },
+    {
+     "x": 40,
+     "y": 18,
+     "len": 3,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 34,
+     "y": 22,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 20,
+     "y": 15,
+     "kind": "van",
+     "label": "Park the armored Baller in the loading bay"
+    },
+    {
+     "x": 40,
+     "y": 24,
+     "kind": "guard",
+     "label": "Guard checks your ID pass"
+    },
+    {
+     "x": 48,
+     "y": 24,
+     "kind": "keycard",
+     "label": "Lift keypad: swipe the ID pass"
+    },
+    {
+     "x": 2,
+     "y": 12,
+     "kind": "exit",
+     "label": "Garage ramp out to the street"
+    }
+   ]
+  },
+  {
+   "name": "Vault level",
+   "level": -2,
+   "w": 30,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "lift",
+     "name": "Lift",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "corr",
+     "name": "Vault corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 8,
+     "w": 14,
+     "d": 8
+    },
+    {
+     "id": "vault",
+     "name": "Gold vault",
+     "type": "vault",
+     "x": 14,
+     "y": 0,
+     "w": 16,
+     "d": 16
+    }
+   ],
+   "doors": [
+    {
+     "x": 2,
+     "y": 8,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 10,
+     "len": 3,
+     "axis": "y",
+     "kind": "vault"
+    }
+   ],
+   "marks": [
+    {
+     "x": 13,
+     "y": 11,
+     "kind": "panel",
+     "label": "Vault keypad: passcode taken from the bank manager"
+    },
+    {
+     "x": 22,
+     "y": 8,
+     "kind": "loot",
+     "label": "Gold bars (bag holds a limited amount)"
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "kind": "guard",
+     "label": "Gruppe Sechs and NOOSE arrive once the alarm trips"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Drive the armored Baller from the elevator-key prep into the underground garage; leave a getaway car nearby.",
+  "Keep weapons hidden, walk to the lift and show the ID pass to the guard.",
+  "Swipe the pass and ride down to the vault.",
+  "The manager's code opens the vault door.",
+  "Fill the bag with gold; a five-star alarm goes off.",
+  "Fight back up in the lift, through NOOSE outside, and lose the police before the drop-off."
+ ],
+ "uncertain": "The vault room and garage shapes are not described; this layout is schematic and may not match the Big Score vault level. Sizes are estimates."
+}

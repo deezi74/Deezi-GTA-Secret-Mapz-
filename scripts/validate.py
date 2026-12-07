@@ -20,6 +20,21 @@ for c in idx["categories"]:
         if not (B["minX"] <= it.get("x", 1e9) <= B["maxX"] and B["minY"] <= it.get("y", 1e9) <= B["maxY"]): errs.append(f"{it['id']} outside map")
         for s in it.get("src", []):
             if s not in idx["sources"]: errs.append(f"{it['id']} unknown source {s}")
-print(f"{total} items checked, {len(errs)} problems")
+# approximate building layouts (data/layouts): shape checks
+import glob
+LD = os.path.join(D, "layouts"); nl = 0
+if os.path.isdir(LD):
+    known = {json.load(open(f))["id"] for f in glob.glob(os.path.join(LD, "*.json")) if not f.endswith("index.json")}
+    listed = {l["id"] for l in json.load(open(os.path.join(LD, "index.json")))}
+    if known != listed: errs.append("layouts/index.json is out of date: run tools/layouts_build.py")
+    for f in glob.glob(os.path.join(LD, "*.json")):
+        if f.endswith("index.json"): continue
+        L = json.load(open(f)); nl += 1
+        for k in ("id", "game", "name", "kind", "applies_to", "summary", "floors"):
+            if k not in L: errs.append(f"layout {os.path.basename(f)} missing {k}")
+        for fl in L.get("floors", []):
+            for r in fl["rooms"]:
+                if r["x"] < -.01 or r["y"] < -.01 or r["x"] + r["w"] > fl["w"] + .01 or r["y"] + r["d"] > fl["d"] + .01: errs.append(f"layout {L['id']} room {r['id']} outside footprint")
+print(f"{total} items and {nl} layouts checked, {len(errs)} problems")
 for e in errs[:50]: print(" -", e)
 sys.exit(1 if errs else 0)

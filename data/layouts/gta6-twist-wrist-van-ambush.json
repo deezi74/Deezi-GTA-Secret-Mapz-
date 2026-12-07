@@ -1,0 +1,109 @@
+{
+ "id": "gta6-twist-wrist-van-ambush",
+ "game": "gta6",
+ "name": "Armored van ambush (Twist Wrist, Smash, Grab)",
+ "kind": "armored",
+ "applies_to": [
+  "Twist Wrist, Smash, Grab ambush site"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "VGC: Twist Wrist, Smash, Grab walkthrough",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-twist-wrist-smash-grab-walkthrough/"
+  },
+  {
+   "title": "Insider Gaming: Where to find armored trucks in GTA 6",
+   "url": "https://insider-gaming.com/where-to-find-armored-trucks-gta-6-classic-blitz/"
+  }
+ ],
+ "summary": "An off-road stretch where Billy's bike crew forces a Gruppe 6 van to crash and blows its back doors.",
+ "payout": "$3,000 bag; Jason's cut $2,000",
+ "unlock": "Chapter 2 Strangers and Freaks mission (Thrillbillies line)",
+ "floors": [
+  {
+   "name": "Off-road ambush",
+   "level": 0,
+   "w": 60,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "trail",
+     "name": "Dirt road the van uses",
+     "type": "outside",
+     "x": 0,
+     "y": 10,
+     "w": 60,
+     "d": 8
+    },
+    {
+     "id": "hill",
+     "name": "Ambush rise",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 10
+    },
+    {
+     "id": "hills",
+     "name": "Escape hills, river and tunnels",
+     "type": "outside",
+     "x": 0,
+     "y": 18,
+     "w": 60,
+     "d": 12
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 10,
+     "y": 5,
+     "kind": "staff",
+     "label": "Bike crew waits here"
+    },
+    {
+     "x": 40,
+     "y": 14,
+     "kind": "van",
+     "label": "Van crashes after the crew shoots alongside it"
+    },
+    {
+     "x": 37,
+     "y": 14,
+     "kind": "drill",
+     "label": "Charge on the rear doors"
+    },
+    {
+     "x": 36,
+     "y": 16,
+     "kind": "guard",
+     "label": "Guard who climbs out; keep him covered"
+    },
+    {
+     "x": 38,
+     "y": 13,
+     "kind": "cash",
+     "label": "Cash bag (crew splits it)"
+    },
+    {
+     "x": 50,
+     "y": 25,
+     "kind": "getaway",
+     "label": "Follow Billy's dirt-bike route out"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Ride out with Billy to the ambush point.",
+  "Wait for the van.",
+  "Ride alongside and shoot until it crashes.",
+  "Plant a charge on the rear doors from a safe distance.",
+  "Cover the guard while Billy bags the cash.",
+  "Follow Billy over the river jump and through the tunnels."
+ ],
+ "uncertain": "The site is described only in passing; distances are estimates."
+}

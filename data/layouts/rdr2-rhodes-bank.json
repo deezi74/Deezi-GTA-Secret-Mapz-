@@ -1,0 +1,144 @@
+{
+ "id": "rdr2-rhodes-bank",
+ "game": "rdr2",
+ "name": "Rhodes bank (High and Low Finance)",
+ "kind": "bank",
+ "applies_to": [
+  "Bank of Rhodes, Rhodes"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "iRedDead: High and Low Finance",
+   "url": "https://ireddead.com/rdr2/guides/high-and-low-finance"
+  },
+  {
+   "title": "RDR2.org: robbery guide",
+   "url": "https://www.rdr2.org/guides/red-dead-redemption-2-robbery-guide/"
+  }
+ ],
+ "summary": "A small brick bank robbed from behind: after the back-door guard is silenced, Charles dynamites the weak rear wall into the vault, which holds one small and two large safes.",
+ "payout": "$137.50",
+ "unlock": "Special/Ultimate Edition only; Charles at camp, Chapter 4 (after Angelo Bronte, A Man of Honor)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Public room",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 16,
+     "d": 8
+    },
+    {
+     "id": "teller",
+     "name": "Teller area",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 6
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 10,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 12,
+     "y": 0,
+     "len": 2,
+     "axis": "x",
+     "kind": "vault"
+    }
+   ],
+   "marks": [
+    {
+     "x": 4,
+     "y": 0.5,
+     "kind": "guard",
+     "label": "Guard posted at the back door"
+    },
+    {
+     "x": 13,
+     "y": 0.5,
+     "kind": "drill",
+     "label": "Weak rear wall by the vault, blown with dynamite"
+    },
+    {
+     "x": 11,
+     "y": 3,
+     "kind": "safe",
+     "label": "Small safe (opens easily)"
+    },
+    {
+     "x": 15,
+     "y": 2,
+     "kind": "safe",
+     "label": "Large safe (needs prying)"
+    },
+    {
+     "x": 15,
+     "y": 5,
+     "kind": "safe",
+     "label": "Large safe (needs prying)"
+    },
+    {
+     "x": 13,
+     "y": 0,
+     "kind": "exit",
+     "label": "Out through the hole, across the tracks to the horses"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Approach the rear of the bank.",
+  "Take out the back-door guard quietly.",
+  "Charles sets dynamite on the weak wall; Arthur detonates it.",
+  "Climb into the vault and open the three safes.",
+  "Run across the tracks to the horses and lose about eight mounted lawmen."
+ ],
+ "uncertain": "Only the rear and the vault are described; the public room, teller area and door positions are typical-for-type. Sizes are estimates."
+}

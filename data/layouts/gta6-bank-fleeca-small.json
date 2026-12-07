@@ -1,0 +1,328 @@
+{
+ "id": "gta6-bank-fleeca-small",
+ "game": "gta6",
+ "name": "Fleeca small branch",
+ "kind": "bank",
+ "applies_to": [
+  "Fleeca - Key Lento",
+  "Fleeca - Peacock Bay",
+  "Fleeca - Washington Beach",
+  "Fleeca - Ocean Beach",
+  "Fleeca (Credit Check branches)"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "FinalBoss: GTA 6 Bank Job Locations, all 14 small banks and 8 vaults",
+   "url": "https://finalboss.io/gta-6-bank-jobs-vaults"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "Timesaver: GTA 6 small banks",
+   "url": "https://timesaver.gg/tools/gta-6/money/small-banks"
+  },
+  {
+   "title": "Bloxodes: GTA 6 bank jobs",
+   "url": "https://bloxodes.com/wiki/gta-6/bank-jobs"
+  },
+  {
+   "title": "PowerPyx: GTA 6 bank locations",
+   "url": "https://www.powerpyx.com/?p=372653"
+  },
+  {
+   "title": "VGC: GTA 6 Credit Check walkthrough",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-credit-check-walkthrough"
+  },
+  {
+   "title": "Magic Game World: GTA 6 Credit Check walkthrough",
+   "url": "https://www.magicgameworld.com/gta-6-credit-check-walkthrough-get-the-dye-pack-jammer-and-clear-all-three-fleeca-stops/"
+  },
+  {
+   "title": "Wikily: GTA 6 how to rob banks and stores",
+   "url": "https://wikily.gg/gta-6/guides/how-to-rob-banks-and-stores"
+  },
+  {
+   "title": "Of Zen and Computing: How to rob a bank and vault in GTA 6 (Fleeca VCIA)",
+   "url": "https://www.ofzenandcomputing.com/how-to-rob-a-bank-vault-gta-6-easy-money-fleeca-vcia-guide/"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 Robberies guide",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 Robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "GameLeap: GTA 6 Robberies guide",
+   "url": "https://www.gameleap.com/articles/gta-6-robberies-bank-jobs"
+  }
+ ],
+ "summary": "Compact Fleeca branch: a lobby with a teller counter of four cash drawers, and a staff side with a break room, a back office holding the safe, alarm panel and footage recorder, and a rear exit; you take the drawers and the safe. Areas: Key Lento (Mariana County, Leonida Keys), Peacock Bay, Washington Beach and Ocean Beach (all Vice City, Vice-Dale County). The Credit Check mission robs branches like this one.",
+ "payout": "$5k to $30k (Key Lento and Peacock Bay $5k-$20k, Washington Beach $10k-$30k, Ocean Beach $5k-$15k)",
+ "unlock": "Chapter 3, after Credit Check",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 24,
+   "d": 18,
+   "rooms": [
+    {
+     "id": "break",
+     "name": "Break room",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 6
+    },
+    {
+     "id": "office",
+     "name": "Back office (safe, alarm panel, footage)",
+     "type": "office",
+     "x": 8,
+     "y": 0,
+     "w": 9,
+     "d": 6
+    },
+    {
+     "id": "store",
+     "name": "Storage and rear vestibule",
+     "type": "storage",
+     "x": 17,
+     "y": 0,
+     "w": 7,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Staff hall",
+     "type": "hall",
+     "x": 0,
+     "y": 6,
+     "w": 24,
+     "d": 3
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 9,
+     "w": 15,
+     "d": 9
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 15,
+     "y": 9,
+     "w": 9,
+     "d": 9
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 18,
+     "len": 2.5,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 15,
+     "y": 15,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 20,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 11,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 19,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 0,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "len": 1,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 16,
+     "y": 10.5,
+     "kind": "cash",
+     "label": "Cash drawer 1 of 4 (marked bills)"
+    },
+    {
+     "x": 16,
+     "y": 12.5,
+     "kind": "cash",
+     "label": "Cash drawer 2 of 4"
+    },
+    {
+     "x": 16,
+     "y": 14.5,
+     "kind": "cash",
+     "label": "Cash drawer 3 of 4"
+    },
+    {
+     "x": 16,
+     "y": 16.5,
+     "kind": "cash",
+     "label": "Cash drawer 4 of 4"
+    },
+    {
+     "x": 15.5,
+     "y": 3,
+     "kind": "safe",
+     "label": "Back-office safe. Safe code is random per robbery (guides): look for a sticky note, office PC email, a guard or a staff member; small safes can be picked, bigger ones blown with a sticky bomb"
+    },
+    {
+     "x": 13,
+     "y": 1,
+     "kind": "loot",
+     "label": "Lockbox near the safe (opens without a code)"
+    },
+    {
+     "x": 8.5,
+     "y": 2,
+     "kind": "alarm",
+     "label": "White alarm panel on the back-office wall (disable before anything loud)"
+    },
+    {
+     "x": 10,
+     "y": 4.5,
+     "kind": "tapes",
+     "label": "Footage recorder: wipe it unless the camera icon shows a cloud"
+    },
+    {
+     "x": 1,
+     "y": 10,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 23,
+     "y": 10,
+     "kind": "camera",
+     "label": "Teller camera"
+    },
+    {
+     "x": 12,
+     "y": 7.5,
+     "kind": "camera",
+     "label": "Staff hall camera"
+    },
+    {
+     "x": 7,
+     "y": 13,
+     "kind": "guard",
+     "label": "Lobby guard (threaten before they draw)"
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "kind": "guard",
+     "label": "Guard and staff in the break room"
+    },
+    {
+     "x": 19,
+     "y": 13,
+     "kind": "staff",
+     "label": "Teller (may know the safe code; Focus shows who does)"
+    },
+    {
+     "x": 4,
+     "y": 4.5,
+     "kind": "staff",
+     "label": "Staff member who may hold the code"
+    },
+    {
+     "x": 7,
+     "y": 17.5,
+     "kind": "exit",
+     "label": "Front door"
+    },
+    {
+     "x": 20.5,
+     "y": 0.5,
+     "kind": "exit",
+     "label": "Rear exit (Snap Gun opens unreinforced back doors)"
+    },
+    {
+     "x": 0.5,
+     "y": 7.5,
+     "kind": "exit",
+     "label": "Side door"
+    },
+    {
+     "x": 12,
+     "y": 12,
+     "kind": "loot",
+     "label": "Dye packs in marked bills: carry the Dye Pack Jammer"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Case it unmasked first and check for a side or rear door.",
+  "Shoot out cameras with a silenced pistol, or plan to wipe the footage later.",
+  "Mask up, threaten the lobby guard and have your partner hold the crowd.",
+  "Empty the four teller drawers.",
+  "Open the locked staff door with the Snap Gun and reach the back office.",
+  "Disable the alarm panel and destroy the footage.",
+  "Get the safe code from a note, the PC, a guard or a teller, or blow the safe.",
+  "Leave by the rear door and sell the marked bills to Yasmani (jammer needed)."
+ ],
+ "uncertain": "No guide gives a room-by-room plan of a small Fleeca. The rooms here are drawn from general bank notes and the Credit Check walkthroughs (four drawers, a back office with a small safe, a break room with a guard). No source confirms that all four branches share one interior. Fleeca - Ocean Beach also appears as a vault bank, so the small job may sit in the same building. Sizes and positions are estimates."
+}

@@ -1,0 +1,419 @@
+{
+ "id": "gta6-vcia-takedown-airport",
+ "game": "gta6",
+ "name": "VCIA cargo vault (VCIA Takedown)",
+ "kind": "heist",
+ "applies_to": [
+  "Vice City International Airport (VCIA)"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "GTABoom: VCIA Takedown walkthrough",
+   "url": "https://www.gtaboom.com/gta-6-vcia-takedown-walkthrough-how-to-complete-the-airport-heist-38a5"
+  },
+  {
+   "title": "MagicGameWorld: VCIA Takedown walkthrough",
+   "url": "https://www.magicgameworld.com/gta-6-vcia-takedown-walkthrough-airport-heist-and-hi-jacked-trophy/"
+  },
+  {
+   "title": "Skycoach: GTA 6 Heists and Robberies guide",
+   "url": "https://skycoach.gg/blog/gta-6/articles/heists-guide"
+  }
+ ],
+ "summary": "The airport job: Lucia gets down to a cargo vault posing as staff while Jason wires into a rooftop terminal; the cash bags are swapped through the baggage system.",
+ "payout": "",
+ "unlock": "Chapter 4, after the airport setup jobs and Headliners",
+ "floors": [
+  {
+   "name": "Vault level",
+   "level": -1,
+   "w": 40,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "lift_b",
+     "name": "Service elevator",
+     "type": "stairs",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "vcorr",
+     "name": "Vault corridor",
+     "type": "hall",
+     "x": 6,
+     "y": 0,
+     "w": 34,
+     "d": 6
+    },
+    {
+     "id": "gate",
+     "name": "Vault gate",
+     "type": "secure",
+     "x": 26,
+     "y": 6,
+     "w": 14,
+     "d": 6
+    },
+    {
+     "id": "wine",
+     "name": "Wine storage cage",
+     "type": "storage",
+     "x": 0,
+     "y": 12,
+     "w": 14,
+     "d": 18
+    },
+    {
+     "id": "vlt",
+     "name": "Vault",
+     "type": "vault",
+     "x": 14,
+     "y": 12,
+     "w": 26,
+     "d": 18
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 30,
+     "y": 6,
+     "len": 4,
+     "axis": "x",
+     "kind": "vault"
+    },
+    {
+     "x": 30,
+     "y": 12,
+     "len": 4,
+     "axis": "x",
+     "kind": "vault"
+    },
+    {
+     "x": 14,
+     "y": 18,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 8,
+     "y": 20,
+     "kind": "staff",
+     "label": "Wine crate to inspect; knock out the vault manager here"
+    },
+    {
+     "x": 10,
+     "y": 26,
+     "kind": "keycard",
+     "label": "Vault manager's key card"
+    },
+    {
+     "x": 28,
+     "y": 8,
+     "kind": "panel",
+     "label": "Gate button one"
+    },
+    {
+     "x": 38,
+     "y": 8,
+     "kind": "panel",
+     "label": "Gate button two (check it if the gate stays shut)"
+    },
+    {
+     "x": 36,
+     "y": 3,
+     "kind": "panel",
+     "label": "Keypad for the vault gates"
+    },
+    {
+     "x": 27,
+     "y": 22,
+     "kind": "loot",
+     "label": "Cash bags; a tracker goes in one"
+    },
+    {
+     "x": 20,
+     "y": 3,
+     "kind": "camera",
+     "label": "Corridor cameras, wiped remotely once Jason is wired in"
+    }
+   ]
+  },
+  {
+   "name": "Cargo terminal and baggage level",
+   "level": 0,
+   "w": 80,
+   "d": 50,
+   "rooms": [
+    {
+     "id": "cargo",
+     "name": "Cargo terminal",
+     "type": "storage",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 25
+    },
+    {
+     "id": "term",
+     "name": "Central terminal",
+     "type": "public",
+     "x": 30,
+     "y": 0,
+     "w": 50,
+     "d": 20
+    },
+    {
+     "id": "bags",
+     "name": "Baggage conveyor hall",
+     "type": "storage",
+     "x": 30,
+     "y": 20,
+     "w": 30,
+     "d": 20
+    },
+    {
+     "id": "carts",
+     "name": "Baggage cart storage",
+     "type": "storage",
+     "x": 0,
+     "y": 25,
+     "w": 30,
+     "d": 15
+    },
+    {
+     "id": "wc",
+     "name": "Women's restroom",
+     "type": "staff",
+     "x": 60,
+     "y": 20,
+     "w": 10,
+     "d": 8
+    },
+    {
+     "id": "lift",
+     "name": "Service elevator",
+     "type": "stairs",
+     "x": 60,
+     "y": 28,
+     "w": 10,
+     "d": 6
+    },
+    {
+     "id": "svc",
+     "name": "Back service corridor",
+     "type": "hall",
+     "x": 70,
+     "y": 20,
+     "w": 10,
+     "d": 20
+    },
+    {
+     "id": "check",
+     "name": "Security checkpoint",
+     "type": "outside",
+     "x": 0,
+     "y": 40,
+     "w": 20,
+     "d": 10
+    },
+    {
+     "id": "tarmac",
+     "name": "Tarmac",
+     "type": "outside",
+     "x": 20,
+     "y": 40,
+     "w": 60,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 30,
+     "y": 8,
+     "len": 3,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 64,
+     "y": 20,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 70,
+     "y": 30,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 70,
+     "y": 24,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 45,
+     "y": 40,
+     "len": 6,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 10,
+     "y": 40,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 30,
+     "y": 30,
+     "len": 3,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 10,
+     "y": 45,
+     "kind": "guard",
+     "label": "Checkpoint the catering truck drives through"
+    },
+    {
+     "x": 15,
+     "y": 10,
+     "kind": "van",
+     "label": "Catering truck drop-off; the real cash leaves in it"
+    },
+    {
+     "x": 65,
+     "y": 24,
+     "kind": "staff",
+     "label": "Restroom swap: knock out the target and take her place"
+    },
+    {
+     "x": 65,
+     "y": 31,
+     "kind": "elevator",
+     "label": "Elevator down to the vault level"
+    },
+    {
+     "x": 45,
+     "y": 30,
+     "kind": "loot",
+     "label": "Cash bags ride the conveyor here"
+    },
+    {
+     "x": 10,
+     "y": 32,
+     "kind": "staff",
+     "label": "Hide the baggage handler in a container"
+    },
+    {
+     "x": 70,
+     "y": 45,
+     "kind": "getaway",
+     "label": "Aircraft at the south terminal; decoy bags go here"
+    },
+    {
+     "x": 50,
+     "y": 45,
+     "kind": "guard",
+     "label": "Police push across the tarmac on the loud part"
+    }
+   ]
+  },
+  {
+   "name": "Rooftops",
+   "level": 2,
+   "w": 80,
+   "d": 50,
+   "rooms": [
+    {
+     "id": "roofs",
+     "name": "Terminal rooftops",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 80,
+     "d": 40
+    },
+    {
+     "id": "cage",
+     "name": "Caged network terminal at the control tower base",
+     "type": "security",
+     "x": 60,
+     "y": 40,
+     "w": 10,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 64,
+     "y": 40,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 20,
+     "y": 20,
+     "kind": "guard",
+     "label": "Rooftop guards on high platforms"
+    },
+    {
+     "x": 50,
+     "y": 10,
+     "kind": "guard",
+     "label": "Snipers; being reported fails the mission"
+    },
+    {
+     "x": 35,
+     "y": 30,
+     "kind": "vent",
+     "label": "Vents, ladders and a pipe walkway to cross"
+    },
+    {
+     "x": 65,
+     "y": 45,
+     "kind": "panel",
+     "label": "Network terminal: plug in the correct cable within five minutes"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Drive the catering truck through the checkpoint to the cargo terminal.",
+  "As Lucia, follow the target into the restroom and knock her out to take her place.",
+  "Follow the vault manager into the service elevator.",
+  "As Jason, sneak across the rooftops and plug into the caged terminal within five minutes.",
+  "Inspect the wine, knock out the manager and take his key card.",
+  "Open the vault gates with the keypad and both gate buttons; collect the cash bags.",
+  "Knock out the baggage handler and hide him in a container.",
+  "Send the real cash to the catering truck and the decoys to the plane, then fight across the tarmac."
+ ],
+ "uncertain": "No guide gives a floor plan, the payout or exact positions; one guide uses two gate buttons while another describes a key-card keypad. The relation of rooftop to terminal areas is a guess. Later story events after loading the bags are left out on purpose."
+}

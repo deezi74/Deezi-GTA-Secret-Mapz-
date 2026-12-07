@@ -1,0 +1,429 @@
+{
+ "id": "gtav-union-depository",
+ "game": "gtav",
+ "name": "Union Depository (The Big Score)",
+ "kind": "vault",
+ "applies_to": [
+  "Union Depository, 17 Power Street, Pillbox Hill"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "gta.wiki: Union Depository",
+   "url": "https://gta.wiki/w/Union_Depository_Tower"
+  },
+  {
+   "title": "GTABase: The Big Score (Subtle Approach)",
+   "url": "https://www.gtabase.com/grand-theft-auto-v/missions/the-big-score-subtle-approach"
+  },
+  {
+   "title": "PowerPyx: The Big Score Subtle Approach",
+   "url": "https://www.powerpyx.com/gta-v-the-big-score-subtle-approach-gold-medal-walkthrough/"
+  },
+  {
+   "title": "PowerPyx: The Big Score Obvious Approach",
+   "url": "https://www.powerpyx.com/gta-v-the-big-score-obvious-approach-gold-medal-walkthrough/"
+  }
+ ],
+ "summary": "A guarded downtown tower with a ground-level loading bay, a corridor to a lift and an underground vault level holding roughly $200M in gold. The subtle crew drives in as guards and wheels carts out; the obvious crew drills in from service tunnels under the street.",
+ "payout": "Up to $201.6M gross (Obvious approach); Subtle earns less after bribes and crew",
+ "unlock": "Story finale heist, planned in Planning the Big Score",
+ "floors": [
+  {
+   "name": "Ground level (Power Street lobby and loading bay)",
+   "level": 0,
+   "w": 60,
+   "d": 40,
+   "rooms": [
+    {
+     "id": "bay",
+     "name": "Loading bay (armored car drop-off)",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "d": 20
+    },
+    {
+     "id": "corr",
+     "name": "Corridor to the vault lift",
+     "type": "hall",
+     "x": 0,
+     "y": 20,
+     "w": 40,
+     "d": 8
+    },
+    {
+     "id": "lift",
+     "name": "Lift core",
+     "type": "stairs",
+     "x": 40,
+     "y": 20,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "ops",
+     "name": "Back offices",
+     "type": "office",
+     "x": 40,
+     "y": 0,
+     "w": 20,
+     "d": 20
+    },
+    {
+     "id": "offs2",
+     "name": "Side offices",
+     "type": "office",
+     "x": 46,
+     "y": 20,
+     "w": 14,
+     "d": 20
+    },
+    {
+     "id": "lobby",
+     "name": "Power Street lobby",
+     "type": "public",
+     "x": 0,
+     "y": 28,
+     "w": 30,
+     "d": 12
+    },
+    {
+     "id": "desk",
+     "name": "Entrance security desk",
+     "type": "security",
+     "x": 30,
+     "y": 28,
+     "w": 16,
+     "d": 12
+    }
+   ],
+   "doors": [
+    {
+     "x": 0,
+     "y": 8,
+     "len": 4,
+     "axis": "y",
+     "kind": "back"
+    },
+    {
+     "x": 40,
+     "y": 8,
+     "len": 4,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 18,
+     "y": 20,
+     "len": 4,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 40,
+     "y": 23,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 40,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 30,
+     "y": 33,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 14,
+     "y": 39,
+     "kind": "guard",
+     "label": "Guard always posted at the Power Street entrance"
+    },
+    {
+     "x": 38,
+     "y": 34,
+     "kind": "guard",
+     "label": "Inside security"
+    },
+    {
+     "x": 2,
+     "y": 10,
+     "kind": "getaway",
+     "label": "West loading bay entrance"
+    },
+    {
+     "x": 38,
+     "y": 10,
+     "kind": "getaway",
+     "label": "East loading bay entrance"
+    },
+    {
+     "x": 20,
+     "y": 10,
+     "kind": "van",
+     "label": "Securicars park here in the Subtle approach"
+    },
+    {
+     "x": 43,
+     "y": 24,
+     "kind": "elevator",
+     "label": "Lift down to the vault level"
+    },
+    {
+     "x": 14,
+     "y": 39.5,
+     "kind": "exit",
+     "label": "Main entrance"
+    }
+   ]
+  },
+  {
+   "name": "Vault level (underground)",
+   "level": -1,
+   "w": 50,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "ntun",
+     "name": "North service tunnel",
+     "type": "hall",
+     "x": 0,
+     "y": 0,
+     "w": 50,
+     "d": 4
+    },
+    {
+     "id": "lobbyv",
+     "name": "Lift lobby",
+     "type": "hall",
+     "x": 0,
+     "y": 4,
+     "w": 10,
+     "d": 10
+    },
+    {
+     "id": "vcorr",
+     "name": "Vault corridor",
+     "type": "hall",
+     "x": 10,
+     "y": 4,
+     "w": 14,
+     "d": 6
+    },
+    {
+     "id": "vault",
+     "name": "Gold vault",
+     "type": "vault",
+     "x": 24,
+     "y": 4,
+     "w": 16,
+     "d": 14
+    },
+    {
+     "id": "post",
+     "name": "Vault guard post",
+     "type": "security",
+     "x": 0,
+     "y": 14,
+     "w": 10,
+     "d": 12
+    },
+    {
+     "id": "plant",
+     "name": "Plant room",
+     "type": "storage",
+     "x": 10,
+     "y": 10,
+     "w": 10,
+     "d": 16
+    },
+    {
+     "id": "store",
+     "name": "Service area",
+     "type": "storage",
+     "x": 44,
+     "y": 4,
+     "w": 6,
+     "d": 22
+    },
+    {
+     "id": "cageL",
+     "name": "Gold cage (left)",
+     "type": "vault",
+     "x": 20,
+     "y": 18,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "breach",
+     "name": "Breach chamber cut by the driller",
+     "type": "hall",
+     "x": 28,
+     "y": 18,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "cageR",
+     "name": "Gold cage (right)",
+     "type": "vault",
+     "x": 36,
+     "y": 18,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "stun",
+     "name": "South service tunnel",
+     "type": "hall",
+     "x": 0,
+     "y": 26,
+     "w": 50,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 24,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 30,
+     "y": 26,
+     "len": 4,
+     "axis": "x",
+     "kind": "vault"
+    },
+    {
+     "x": 28,
+     "y": 21,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 36,
+     "y": 21,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 31,
+     "y": 18,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 5,
+     "y": 8,
+     "kind": "elevator",
+     "label": "Lift from the loading bay corridor"
+    },
+    {
+     "x": 24,
+     "y": 7,
+     "kind": "vault",
+     "label": "Main vault door (opened by Casey in the Subtle approach)"
+    },
+    {
+     "x": 32,
+     "y": 10,
+     "kind": "loot",
+     "label": "Gold bars on carts"
+    },
+    {
+     "x": 24,
+     "y": 22,
+     "kind": "loot",
+     "label": "Gold cage, blown with sticky bombs"
+    },
+    {
+     "x": 40,
+     "y": 22,
+     "kind": "loot",
+     "label": "Gold cage, blown with sticky bombs"
+    },
+    {
+     "x": 32,
+     "y": 28,
+     "kind": "drill",
+     "label": "Where the cutter rig bores up from the tunnel"
+    },
+    {
+     "x": 25,
+     "y": 2,
+     "kind": "guard",
+     "label": "NOOSE arrive along the north tunnel"
+    },
+    {
+     "x": 10,
+     "y": 28,
+     "kind": "guard",
+     "label": "NOOSE arrive along the south tunnel"
+    },
+    {
+     "x": 32,
+     "y": 22,
+     "kind": "vent",
+     "label": "Ceiling hole NOOSE rope down through"
+    },
+    {
+     "x": 5,
+     "y": 20,
+     "kind": "guard",
+     "label": "Vault guards"
+    },
+    {
+     "x": 45,
+     "y": 28,
+     "kind": "exit",
+     "label": "Tunnel exit used to escape on foot"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Subtle: hijack two Securicars in the tunnel and keep the guard Casey as cover.",
+  "Subtle: show Casey's ID at the entrance, drive into the loading bay and follow the manager to the lift.",
+  "Subtle: ride down, Casey opens the vault, push the gold carts back to the trucks and drive out.",
+  "Obvious: Michael and a gunman stage a fake robbery upstairs to pull the police.",
+  "Obvious: Franklin drives the cutter rig through the service tunnel and bores into the vault level.",
+  "Obvious: blow the cages either side with sticky bombs and hold off NOOSE from both tunnels and the ceiling.",
+  "Obvious: the gold leaves by helicopter cage while the ground crew escapes through tunnels to a parking garage."
+ ],
+ "uncertain": "Guides do not describe the vault level's shape; room positions are inferred from the order of events. Whether the cutter breaks into the vault itself or an outer chamber is unclear. Sizes are estimates."
+}

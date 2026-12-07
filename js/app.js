@@ -4,7 +4,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ico=(n,s)=>window.LeonidaIcon(n,s);
 const store={get(k,d){try{const v=localStorage.getItem('la:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('la:'+k,JSON.stringify(v))}catch(e){}}};
 const S={items:[],byId:{},cats:[],catById:{},enabled:new Set(),found:new Set(store.get('found',[])),hideFound:store.get('hideFound',false),
-  exactOnly:store.get('exactOnly',false),labels:store.get('labels',true),mode:'2d',m2:null,m3:null,sel:null};
+  exactOnly:store.get('exactOnly',false),labels:store.get('labels',true),photos:store.get('photos',false),mode:'2d',m2:null,m3:null,sel:null};
+const PAGE_VIEWS=['inside'];
 const LIST_VIEWS=['missions','side','vehicles','weapons','collectibles','robberies','secrets','places','activities','landmarks'];
 const GUIDE_VIEWS=['story','endings','levels','choices','killspare','profile','stealth','approach'];
 const LM_SUBS={shops:'Shops',nightlife:'Bars and clubs',transport:'Transport and fuel',hotels:'Hotels',public:'Public buildings',leisure:'Leisure and sport',landmark:'Famous landmarks',nature:'Parks and nature',industry:'Industry and docks',homes:'Homes and estates',other:'Other buildings'};
@@ -30,12 +31,14 @@ async function boot(){
     subs:lm.subs.map(s=>({id:s,label:LM_SUBS[s]||s,count:lmItems.filter(i=>i.sub===s).length})).filter(s=>s.count)};
   S.cats.push(lc);S.items=S.items.concat(lmItems);
   S.cats.forEach(c=>S.catById[c.id]=c);S.items.forEach(i=>S.byId[i.id]=i);
+  await Promise.all([window.Photos?window.Photos.load(lmItems):0,window.Inside?window.Inside.load():0]);
   const saved=store.get('enabled2',null);
   S.cats.forEach(c=>c.subs.forEach(s=>{const k=c.id+':'+s.id;if(saved?saved.includes(k):c.id!=='landmarks'||s.id==='landmark')S.enabled.add(k)}));
   S.atlas=new window.LeonidaTiles.Atlas(man,'');
   renderChips();renderDrawer();
   S.m2=window.LeonidaMap2D.create($('#map2d'),{geo,atlas:S.atlas,items:S.items,cats:S.cats,onPick:id=>openDetail(id),isFound:id=>S.found.has(id)});
   S.m2.setLabels(S.labels);S.m2.map.on('moveend',near2d);
+  if(window.Photos&&window.Photos.has()){S.phl=window.Photos.layer(S.m2.map,id=>openDetail(id));S.phl.show(S.photos)}
   $('#loading').hidden=true;applyFilters();ML.badge(S.found.size);
   addEventListener('hashchange',route);route();
 }
@@ -46,12 +49,14 @@ function renderChips(){
    `<span class="vsep"></span>
     <label class="switch"><input type="checkbox" id="sw-found">Hide ticked</label>
     <label class="switch"><input type="checkbox" id="sw-exact">Exact spots only</label>
-    <label class="switch"><input type="checkbox" id="sw-labels">Area names</label>`;
+    <label class="switch"><input type="checkbox" id="sw-labels">Area names</label>
+    <label class="switch" title="Show a camera on every place with an in-game photo"><input type="checkbox" id="sw-photos">📷 Photos</label>`;
   el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=S.catById[b.dataset.cat];
     const ks=c.subs.map(s=>c.id+':'+s.id);const on=ks.some(k=>S.enabled.has(k));ks.forEach(k=>on?S.enabled.delete(k):S.enabled.add(k));applyFilters()});
   const hf=$('#sw-found'),ex=$('#sw-exact'),lb=$('#sw-labels');hf.checked=S.hideFound;ex.checked=S.exactOnly;lb.checked=S.labels;
   hf.onchange=()=>{S.hideFound=hf.checked;store.set('hideFound',S.hideFound);applyFilters()};
   ex.onchange=()=>{S.exactOnly=ex.checked;store.set('exactOnly',S.exactOnly);applyFilters()};
+  const ph=$('#sw-photos');ph.checked=S.photos;ph.onchange=()=>{S.photos=ph.checked;store.set('photos',S.photos);S.phl&&S.phl.show(S.photos);if(S.photos&&S.m2&&S.m2.map.getZoom()<2.5)S.m2.map.setZoom(2.5)};
   lb.onchange=()=>{S.labels=lb.checked;store.set('labels',S.labels);S.m2&&S.m2.setLabels(S.labels);S.m3&&S.m3.setLabels(S.labels)};
 }
 // ---------- filter drawer (every sub-type on or off)
@@ -139,15 +144,17 @@ function openDetail(id){
   d.innerHTML=`<header style="--c:${c.color}"><span class="ic">${ico(c.glyph,20)}</span><div><h3 id="dt">${esc(it.name)}</h3><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div>
      <button class="exp" id="dclose" aria-label="Close details">${ico('close',18)}</button>
      <div class="tags"><span class="tag ${pc}">${pl}</span>${flags}</div></header>
-   <div class="scroll"><div class="dpic" id="dpic"></div><dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${FIELDS.filter(([k])=>it[k]!=null&&it[k]!==''&&!(k==='spot'&&it.spot===it.desc)).map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}
+   <div class="scroll"><div class="dphoto" id="dphoto"></div><div class="dpic" id="dpic"></div><dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${FIELDS.filter(([k])=>it[k]!=null&&it[k]!==''&&!(k==='spot'&&it.spot===it.desc)).map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}
      <dt>Map position</dt><dd class="mono">${Math.round(it.x)}, ${Math.round(it.y)}</dd></dl>
    ${it.desc?`<p>${esc(it.desc)}</p>`:''}
    ${it.approach?`<div class="box"><h4>Best approach (our tips)</h4><p>${esc(it.approach)}</p></div>`:''}
    ${it.choices?`<div class="box"><h4>Choices and ending impact</h4><p>${esc(it.choices)}</p></div>`:''}
    <p class="prec">${precNote}</p>
+   ${insideFor(it)}
    <div class="actions"><button class="btn primary" id="dmap">${ico('pin',15)} Show on map</button><button class="btn" id="dfound" data-done="${esc(id)}" aria-pressed="${found}"></button></div>
    <ul class="srcs">${(it.src||[]).map(k=>S.idx.sources[k]).filter(Boolean).map(s=>`<li>Source: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></div>`;
   hidePeek();window.Closeup.figure($('#dpic'),picOpts(it,c,{approx:it.cat!=='landmarks'&&it.prec!=='spot'}));
+  const ph=window.Photos&&window.Photos.forItem(it);if(ph)window.Photos.figure($('#dphoto'),ph);
   $('#dclose').onclick=closeDetail;
   $('#dmap').onclick=()=>goMap(id);
   doneBtn($('#dfound'),id);
@@ -158,6 +165,9 @@ function openDetail(id){
 function syncTicks(id){const on=S.found.has(id);$$('#v-page [data-tick="'+CSS.escape(id)+'"]').forEach(b=>{const it=S.byId[id]||{cat:id.startsWith('model:')?'models':'',name:b.dataset.name||''};
   const t=document.createElement('div');t.innerHTML=ML.tick(id,on,it.cat,it.name||'');b.replaceWith(t.firstElementChild)});
   const li=document.getElementById('st-'+id);if(li)li.classList.toggle('st-done',on)}
+// approximate 3D layouts (js/inside.js) that fit a robbery pin or a named place
+function insideFor(it){if(!window.Inside||(it.cat!=='robberies'&&it.cat!=='landmarks'))return '';const m=window.Inside.match(it,'gta6');return window.Inside.linkBox(m,it.cat==='landmarks'?'Can be robbed: see inside (approximate 3D layout)':null)}
+function placesFor(L){if(L.game!=='gta6')return [];const out=[];for(const it of S.items){if(it.cat!=='robberies'&&it.cat!=='landmarks')continue;if(window.Inside.match(it,'gta6').some(l=>l.id===L.id))out.push(it);if(out.length>=12)break}return out}
 function closeDetail(){$('#detail').hidden=true;S.sel=null;S.m2&&S.m2.select(null);S.m3&&S.m3.select(null)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetail();toggleDrawer(false);$('#results').innerHTML=''}});
 
@@ -170,7 +180,7 @@ function showPeek(it){
   p.innerHTML=`<div class="pk-pic"></div><div class="pk-body"><div class="pk-head"><span class="ic">${ico(c.glyph,16)}</span><div><h4>${esc(it.name)}</h4><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div><button class="exp" id="pkclose" aria-label="Close picture">${ico('close',16)}</button></div>
    <dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${facts.map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}</dl>${it.desc?`<p class="pk-desc">${esc(it.desc)}</p>`:''}
    <div class="pk-acts"><button class="btn primary" id="pkmore">Full details</button><button class="btn" id="pkdone" data-done="${esc(it.id)}"></button></div></div>`;
-  window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));doneBtn($('#pkdone'),it.id);$('#pkdone').onclick=()=>setDone(it.id,!S.found.has(it.id));
+  const ph=window.Photos&&window.Photos.forItem(it);if(ph)window.Photos.figure($('.pk-pic',p),ph,{compact:true});else window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));doneBtn($('#pkdone'),it.id);$('#pkdone').onclick=()=>setDone(it.id,!S.found.has(it.id));
   $('#pkclose').onclick=()=>{S.peekDismiss=it.id;hidePeek()};$('#pkmore').onclick=()=>openDetail(it.id);
 }
 function hidePeek(){const p=$('#peek');if(!p)return;p.hidden=true;p.innerHTML='';S.peekId=null}
@@ -179,8 +189,10 @@ function near2d(){if(S.mode!=='2d'||!S.m2)return;const m=S.m2.map;nearCheck(m.ge
 function near3d(x,y,d){if(S.mode!=='3d')return;nearCheck(d<1300?window.Closeup.nearWorld(S.vis||[],x,y,Math.max(30,d*.1)):null)}
 // ---------- routing
 function route(){
-  let v=location.hash.slice(1)||'map';if(v==='guides')v='endings';
-  if(!['map','mylist',...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
+  let v=location.hash.slice(1)||'map';if(v==='guides')v='endings';let arg='';
+  const sl=v.search(/[\/?]/);if(sl>0){arg=v.slice(sl+(v[sl]==='/'?1:0));if(v[sl]==='?')arg='?'+v.slice(sl+1);v=v.slice(0,sl)}S.arg=arg;
+  if(v!=='inside'&&window.Inside)window.Inside.leave();
+  if(!['map','mylist',...PAGE_VIEWS,...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
   S.view=v;if(v!=='map')hidePeek();const top=v==='story'?'story':v==='levels'?'levels':GUIDE_VIEWS.includes(v)?'guides':v;
   $$('#nav a, #mlbtn').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#v-map').hidden=v!=='map';$('#v-page').hidden=v==='map';$('#chips').hidden=v!=='map';
@@ -210,6 +222,7 @@ const LEDE={missions:"All 91 story missions in order across five chapters, with 
 const subLabel=(it)=>{if(it.cat==='vehicles'&&it.kind)return it.kind;const s=S.catById[it.cat].subs.find(x=>x.id===it.sub);return s?s.label:it.sub};
 function renderView(){
   const v=S.view,el=$('#v-page');if(!v||v==='map')return;
+  if(v==='inside')return window.Inside.render(el,S.arg,{goMap,places:placesFor});
   if(v==='mylist')return ML.render(el,{gid:'gta6',title:'GTA 6',cats:S.cats.filter(c=>c.id!=='landmarks'),items:S.items.filter(i=>i.cat!=='landmarks'),found:S.found,
     toggle:setDone,open:openDetail,goMap,models:loadModels(),
     reload:()=>{S.found=new Set(store.get('found',[]));ML.badge(S.found.size);S.items.forEach(i=>S.m2.setFound(i.id,S.found.has(i.id)));applyFilters()},
@@ -220,6 +233,7 @@ function renderView(){
   let extra='';
   if(v==='collectibles')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Sets and what 100% needs</h2><div class="tablewrap"><table><thead><tr><th>Set</th><th>Total</th><th>On the map</th><th>For 100%</th><th>Where to look</th></tr></thead><tbody>${S.idx.collectibleSets.filter(s=>s.count||s.reward).map(s=>`<tr style="cursor:default"><td><b>${esc(s.name)}</b><div class="sub-t">${esc(s.what||'')}</div></td><td class="mono">${s.count??'?'}</td><td class="mono">${s.pinned==null?'':s.pinned}${s.unlocated?`<div class="sub-t">${s.unlocated} not located yet</div>`:''}</td><td>${esc(s.reward||'')}</td><td>${esc(s.howToFind||'')}</td></tr>`).join('')}</tbody></table></div><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Pinned spots</h2>`;
   if(v==='vehicles'&&window.Vehicles)extra=window.Vehicles.extra(S);
+  if(v==='robberies')extra=`<p style="margin:-6px 0 16px"><a class="btn primary" href="#inside">🏗️ Inside: 3D layouts of every bank, vault, store and heist building, with safes, vaults, cameras and exits</a></p>`;
   if(v==='missions')extra=`<p style="margin:-6px 0 16px"><a class="btn primary" href="#story">Story chapters: what each chapter covers and the mission that ends it</a></p>`;
   if(v==='weapons')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Base weapons</h2><div class="stats">${Object.entries(S.idx.baseWeapons).map(([k,a])=>`<div class="stat" style="max-width:340px"><span>${esc(k)}</span><div style="font-size:13px">${a.map(esc).join(', ')}</div></div>`).join('')}</div><p class="disclaimer">* sold only at Expanded Ammu-Nation stores.</p><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Unique weapons and stores</h2>`;
   el.innerHTML=`<div class="page"><h1>${esc(c.label)}</h1><p class="lede">${LEDE[v]}</p>

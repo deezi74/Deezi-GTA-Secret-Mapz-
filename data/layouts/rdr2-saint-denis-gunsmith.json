@@ -1,0 +1,175 @@
+{
+ "id": "rdr2-saint-denis-gunsmith",
+ "game": "rdr2",
+ "name": "Saint Denis gunsmith back rooms",
+ "kind": "store",
+ "applies_to": [
+  "Gunsmith, Saint Denis"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "Gamepressure: Store robbery",
+   "url": "https://www.gamepressure.com/red-dead-redemption-2/store-robbery/z3b8d5"
+  },
+  {
+   "title": "PowerPyx: How to rob shops",
+   "url": "https://www.powerpyx.com/red-dead-redemption-2-how-to-rob-shops/"
+  }
+ ],
+ "summary": "A city gun shop with a back door leading to stairs; money sits on a table on the third floor and a safe is opened by a frightened accomplice.",
+ "payout": "",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 14,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "shop",
+     "name": "Shop",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 14,
+     "d": 10
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "type": "staff",
+     "x": 0,
+     "y": 3,
+     "w": 14,
+     "d": 3
+    },
+    {
+     "id": "back",
+     "name": "Back room and stairs",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "d": 3
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 16,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    }
+   ],
+   "marks": [
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "staff",
+     "label": "Gunsmith; threaten him to open the back door"
+    },
+    {
+     "x": 8,
+     "y": 1.5,
+     "kind": "staff",
+     "label": "Man who gives up the money after three hits"
+    },
+    {
+     "x": 12,
+     "y": 1.5,
+     "kind": "stairs",
+     "label": "Stairs up"
+    }
+   ]
+  },
+  {
+   "name": "Second floor",
+   "level": 1,
+   "w": 14,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "f2",
+     "name": "Upper rooms",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "d": 16
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 12,
+     "y": 1.5,
+     "kind": "stairs",
+     "label": "Stairs"
+    }
+   ]
+  },
+  {
+   "name": "Third floor",
+   "level": 2,
+   "w": 14,
+   "d": 16,
+   "rooms": [
+    {
+     "id": "f3",
+     "name": "Top-floor room",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "d": 16
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 12,
+     "y": 1.5,
+     "kind": "stairs",
+     "label": "Stairs"
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "kind": "cash",
+     "label": "Money on the table"
+    },
+    {
+     "x": 3,
+     "y": 12,
+     "kind": "staff",
+     "label": "Man in a blue coat who reveals the safe"
+    },
+    {
+     "x": 10,
+     "y": 12,
+     "kind": "safe",
+     "label": "Safe opened by another man under threat"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Mask up and threaten the gunsmith to open the back door.",
+  "Hit the man inside until he says where the money is.",
+  "Climb to the third floor and take the cash from the table.",
+  "Threaten the man in the blue coat about the safe, then make the other man open it.",
+  "Leave, or silence the witnesses."
+ ],
+ "uncertain": "Room layout and stair position are not described; whether the safe is on the third floor is implied, not stated. Sizes are estimates."
+}

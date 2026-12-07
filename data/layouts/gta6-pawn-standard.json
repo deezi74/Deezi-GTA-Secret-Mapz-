@@ -1,0 +1,215 @@
+{
+ "id": "gta6-pawn-standard",
+ "game": "gta6",
+ "name": "Pawn shop (counter, cases, office safe, rear exit)",
+ "kind": "pawn",
+ "applies_to": [
+  "Avery Pawn",
+  "Hamlet Pawn",
+  "Timeless Peculiars",
+  "Joyeria Empeños",
+  "Ernesto's Pawn",
+  "Pawn City",
+  "Fast Cash",
+  "Dorado Pawn Shop",
+  "White Sands Jewelry Pawn",
+  "Down Town Pawn",
+  "Vice City Pawn",
+  "Pawn Stash",
+  "Florence & Co."
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GamesFuze: Hit Avery Pawn quest guide",
+   "url": "https://gamesfuze.com/guides/gta-6-hit-avery-pawn-quest-guide/"
+  },
+  {
+   "title": "Mobalytics: GTA 6 pawn store heist",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-pawn-store-heist"
+  },
+  {
+   "title": "Bloxodes: GTA 6 pawn shops",
+   "url": "https://bloxodes.com/wiki/gta-6/pawn-shops"
+  },
+  {
+   "title": "PowerUp Gaming: How to rob pawn shops and jewelry stores",
+   "url": "https://www.powerupgaming.co.uk/2026/11/21/gta-6-how-to-rob-pawn-shops-and-jewelry-stores/"
+  },
+  {
+   "title": "FinalBoss: Smash n Grab and Stick Up locations",
+   "url": "https://finalboss.io/gta-6-smash-n-grab-locations"
+  },
+  {
+   "title": "Stealthy Gaming: GTA 6 robberies",
+   "url": "https://stealthygaming.com/?p=37561"
+  }
+ ],
+ "summary": "Front door opens onto a sales floor with at least five glass cases and a counter with the register straight ahead; behind the counter a staff area leads to the office at the back with the safe by the desk, the alarm switch, the CCTV recorder and small cash lockboxes, and a rear door out to a back gate. Avery Pawn is in Port Gellhorn; the others are spread over Vice-Dale, Mariana and Kelly counties.",
+ "payout": "$1,000 to $10,000 or $4,500 to $12,000 depending on the shop",
+ "unlock": "After Coffee Break (Chapter 2); Avery Pawn via the optional Hit Avery Pawn job",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "staff",
+     "name": "Staff area behind the counter",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 9,
+     "d": 4
+    },
+    {
+     "id": "office",
+     "name": "Manager's office",
+     "type": "office",
+     "x": 9,
+     "y": 0,
+     "w": 7,
+     "d": 4
+    },
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 16,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 9,
+     "y": 1.5,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 14.5,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe beside the office desk (code from the cashier, a note, or a sticky bomb)"
+    },
+    {
+     "x": 9.6,
+     "y": 0.5,
+     "kind": "alarm",
+     "label": "Security alarm switch on the office wall"
+    },
+    {
+     "x": 12,
+     "y": 0.6,
+     "kind": "tapes",
+     "label": "CCTV recorder (destroy footage)"
+    },
+    {
+     "x": 15.5,
+     "y": 3.3,
+     "kind": "loot",
+     "label": "Small cash lockboxes"
+    },
+    {
+     "x": 8,
+     "y": 5,
+     "kind": "staff",
+     "label": "Cashier behind the counter (knows the safe code; some staff draw a gun)"
+    },
+    {
+     "x": 8,
+     "y": 5.6,
+     "kind": "cash",
+     "label": "Register on the counter facing the front door"
+    },
+    {
+     "x": 8,
+     "y": 7,
+     "kind": "camera",
+     "label": "Shop camera (typical; position not given)"
+    },
+    {
+     "x": 2,
+     "y": 8,
+     "kind": "cases",
+     "label": "Glass case"
+    },
+    {
+     "x": 5,
+     "y": 9.5,
+     "kind": "cases",
+     "label": "Glass case"
+    },
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "cases",
+     "label": "Glass case"
+    },
+    {
+     "x": 11,
+     "y": 9.5,
+     "kind": "cases",
+     "label": "Glass case"
+    },
+    {
+     "x": 14,
+     "y": 8,
+     "kind": "cases",
+     "label": "Glass case"
+    },
+    {
+     "x": 1.7,
+     "y": 0,
+     "kind": "exit",
+     "label": "Rear door to the back gate (park the getaway here)"
+    },
+    {
+     "x": 8,
+     "y": 12,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Park the getaway at the rear gate and put on a disguise.",
+  "Enter through the front and threaten the cashier for the safe code; be ready for a second staff member who pulls a weapon.",
+  "Go behind the counter, through the staff area, to the office.",
+  "Flip the alarm switch and destroy the CCTV footage.",
+  "Open the safe and the cash lockboxes; the safe must be looted for the robbery to count.",
+  "Smash the cases and empty the register.",
+  "Leave through the rear door and sell to Dunk's Trailer early on, or a later fence."
+ ],
+ "uncertain": "Guides walk through Avery Pawn and one Port Gellhorn shop only; that the other shops match is assumed. Several shops have no area given beyond county. Camera position and room sizes are estimates."
+}

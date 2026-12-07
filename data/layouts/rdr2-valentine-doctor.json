@@ -1,0 +1,146 @@
+{
+ "id": "rdr2-valentine-doctor",
+ "game": "rdr2",
+ "name": "Valentine doctor's shop back room",
+ "kind": "store",
+ "applies_to": [
+  "Doctor, Valentine"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "Kotaku: the Valentine doctor robbery",
+   "url": "https://kotaku.com/the-fun-and-frustration-of-that-doctor-robbery-early-in-1830619045"
+  },
+  {
+   "title": "Gamepressure: Store robbery",
+   "url": "https://www.gamepressure.com/red-dead-redemption-2/store-robbery/z3b8d5"
+  },
+  {
+   "title": "PowerPyx: How to rob shops",
+   "url": "https://www.powerpyx.com/red-dead-redemption-2-how-to-rob-shops/"
+  }
+ ],
+ "summary": "Behind the doctor's counter a metal security door hides a room where armed men count money; you take the cash, a box with a strong Schofield revolver and possibly a safe, then fight the law from the sheriff's office next door.",
+ "payout": "",
+ "unlock": "After getting the tip about the side business (a local's hint or scouting)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 12,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "shop",
+     "name": "Shop front",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "type": "staff",
+     "x": 0,
+     "y": 4,
+     "w": 12,
+     "d": 2
+    },
+    {
+     "id": "back",
+     "name": "Back room",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 5,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 9,
+     "y": 4,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 5,
+     "kind": "staff",
+     "label": "Doctor; threaten him to talk his way through the metal door"
+    },
+    {
+     "x": 9,
+     "y": 4,
+     "kind": "panel",
+     "label": "Metal security door"
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "kind": "guard",
+     "label": "Three armed men counting money"
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "kind": "cash",
+     "label": "Money on the table"
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "kind": "loot",
+     "label": "Weapon box with a Schofield revolver"
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe (no clear way to open it early on)"
+    },
+    {
+     "x": 0.5,
+     "y": 1.5,
+     "kind": "exit",
+     "label": "Rear door: bolted, cannot be used"
+    },
+    {
+     "x": 6,
+     "y": 13.5,
+     "kind": "exit",
+     "label": "Front door; lawmen pour in from next door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Get the tip about the doctor's side business.",
+  "Mask up and aim at the doctor.",
+  "Have him get the men to open the metal door; a gunfight starts.",
+  "Kill the three (or knock one out), take the cash and open the weapon box.",
+  "The back door is bolted, so leave by the front and fight or run from the lawmen."
+ ],
+ "uncertain": "Guides disagree on whether there is a safe worth opening. Room sizes and the counter position are estimates."
+}

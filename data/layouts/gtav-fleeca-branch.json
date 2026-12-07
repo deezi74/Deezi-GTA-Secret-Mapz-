@@ -1,0 +1,178 @@
+{
+ "id": "gtav-fleeca-branch",
+ "game": "gtav",
+ "name": "Fleeca branch (standard interior)",
+ "kind": "bank",
+ "applies_to": [
+  "Fleeca, Hawick Avenue and Meteor Street, Alta",
+  "Fleeca, Hawick Avenue, Burton",
+  "Fleeca, Vespucci Boulevard and Legion Square, Pillbox Hill",
+  "Fleeca, Boulevard Del Perro, Rockford Hills",
+  "Fleeca, Great Ocean Highway, Banham Canyon",
+  "Fleeca, Route 68, Harmony"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "gta.wiki: Fleeca",
+   "url": "https://gta.wiki/w/Fleeca"
+  },
+  {
+   "title": "gta.wiki: The Fleeca Job",
+   "url": "https://gta.wiki/w/The_Fleeca_Job"
+  }
+ ],
+ "summary": "A small walk-in branch: lobby, teller counter with a locked door behind it, and a small vault holding deposit boxes. In story mode nobody works inside and the vault cannot be opened, so there is nothing to take.",
+ "payout": "",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 20,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 14,
+     "d": 8
+    },
+    {
+     "id": "counter",
+     "name": "Teller counter",
+     "type": "staff",
+     "x": 0,
+     "y": 2,
+     "w": 14,
+     "d": 4
+    },
+    {
+     "id": "hall",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 0,
+     "y": 0,
+     "w": 14,
+     "d": 2
+    },
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 14,
+     "y": 6,
+     "w": 6,
+     "d": 8
+    },
+    {
+     "id": "vault",
+     "name": "Vault and deposit boxes",
+     "type": "vault",
+     "x": 14,
+     "y": 0,
+     "w": 6,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 0.2,
+     "len": 1.6,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 14,
+     "y": 9,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 0.5,
+     "y": 6.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 13.5,
+     "y": 6.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 0.5,
+     "y": 13.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 13.5,
+     "y": 13.5,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "staff",
+     "label": "Counter (no staff in story mode)"
+    },
+    {
+     "x": 16,
+     "y": 2,
+     "kind": "vault",
+     "label": "Round vault door"
+    },
+    {
+     "x": 18,
+     "y": 3,
+     "kind": "cases",
+     "label": "Deposit boxes (cannot be opened in story mode)"
+    },
+    {
+     "x": 7,
+     "y": 13.5,
+     "kind": "exit",
+     "label": "Front doors"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Walk in during opening hours; no cashiers or staff are present in story mode.",
+  "The door behind the counter stays locked.",
+  "The four ceiling cameras cover the lobby and counter.",
+  "The vault and boxes cannot be opened; the branch is scenery outside GTA Online's Fleeca Job."
+ ],
+ "uncertain": "Guides do not draw the floor plan or say whether branches differ; one shared interior is assumed. The Vespucci Canals branch is not enterable and is left out. Sizes are estimates."
+}

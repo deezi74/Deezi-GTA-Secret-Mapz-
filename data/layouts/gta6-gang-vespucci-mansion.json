@@ -1,0 +1,372 @@
+{
+ "id": "gta6-gang-vespucci-mansion",
+ "game": "gta6",
+ "name": "Vespucci Mansion",
+ "kind": "gang",
+ "applies_to": [
+  "Vespucci Mansion"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: Vespucci Beach Mansion robbery guide",
+   "url": "https://www.gtaboom.com/gta-6-vespucci-beach-mansion-robbery-guide-e972"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A walled beach mansion on Vespucci Island with lookouts on the terraces, two break-open safes in an upstairs loot room, cocaine downstairs and a supercar in the garage.",
+ "payout": "About $9,600 in goods plus about $10,000 from safes; the car sells for about $30,000",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor and grounds",
+   "level": 0,
+   "w": 40,
+   "d": 34,
+   "rooms": [
+    {
+     "id": "patio",
+     "name": "Pool patio",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "d": 4
+    },
+    {
+     "id": "dining",
+     "name": "Dining room over the pool",
+     "type": "public",
+     "x": 0,
+     "y": 4,
+     "w": 12,
+     "d": 12
+    },
+    {
+     "id": "hall",
+     "name": "Ground hall and stairs",
+     "type": "stairs",
+     "x": 12,
+     "y": 4,
+     "w": 6,
+     "d": 12
+    },
+    {
+     "id": "living",
+     "name": "Living room (blue sofas)",
+     "type": "public",
+     "x": 18,
+     "y": 4,
+     "w": 10,
+     "d": 12
+    },
+    {
+     "id": "terr0",
+     "name": "Side terrace and exterior stairs",
+     "type": "outside",
+     "x": 28,
+     "y": 4,
+     "w": 12,
+     "d": 12
+    },
+    {
+     "id": "court",
+     "name": "Front court",
+     "type": "outside",
+     "x": 0,
+     "y": 16,
+     "w": 28,
+     "d": 8
+    },
+    {
+     "id": "garage",
+     "name": "Open garage",
+     "type": "storage",
+     "x": 28,
+     "y": 16,
+     "w": 12,
+     "d": 8
+    },
+    {
+     "id": "drive",
+     "name": "Driveway",
+     "type": "outside",
+     "x": 0,
+     "y": 24,
+     "w": 40,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 4,
+     "y": 4,
+     "len": 3,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 14,
+     "y": 16,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 28,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 34,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 34,
+     "y": 34,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 32,
+     "y": 24,
+     "len": 4,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 10,
+     "kind": "loot",
+     "label": "Cocaine by the gold bottle display"
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "kind": "loot",
+     "label": "Cocaine on the patio table"
+    },
+    {
+     "x": 14,
+     "y": 31,
+     "kind": "guard",
+     "label": "Guard near the gate opening"
+    },
+    {
+     "x": 24,
+     "y": 28,
+     "kind": "guard",
+     "label": "Guard by the dark SUV"
+    },
+    {
+     "x": 2,
+     "y": 33,
+     "kind": "exit",
+     "label": "Vault the wall at the Private Property sign"
+    },
+    {
+     "x": 12,
+     "y": 33.5,
+     "kind": "panel",
+     "label": "Gate opens from the left stone pillar"
+    },
+    {
+     "x": 34,
+     "y": 20,
+     "kind": "getaway",
+     "label": "Progen Emerus supercar (no tracker)"
+    }
+   ]
+  },
+  {
+   "name": "Upper floor",
+   "level": 1,
+   "w": 40,
+   "d": 34,
+   "rooms": [
+    {
+     "id": "balc",
+     "name": "Balcony",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 28,
+     "d": 4
+    },
+    {
+     "id": "bed",
+     "name": "Bedroom",
+     "type": "office",
+     "x": 0,
+     "y": 4,
+     "w": 12,
+     "d": 12
+    },
+    {
+     "id": "land",
+     "name": "Upper landing",
+     "type": "stairs",
+     "x": 12,
+     "y": 4,
+     "w": 6,
+     "d": 12
+    },
+    {
+     "id": "lootrm",
+     "name": "Loot room",
+     "type": "secure",
+     "x": 18,
+     "y": 4,
+     "w": 10,
+     "d": 12
+    },
+    {
+     "id": "terr1",
+     "name": "Terrace",
+     "type": "outside",
+     "x": 28,
+     "y": 4,
+     "w": 12,
+     "d": 12
+    }
+   ],
+   "doors": [
+    {
+     "x": 12,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 28,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 6,
+     "y": 10,
+     "kind": "cash",
+     "label": "Loose cash on the purple wall table under the TV"
+    },
+    {
+     "x": 19,
+     "y": 6,
+     "kind": "safe",
+     "label": "Safe one (Break Open)"
+    },
+    {
+     "x": 27,
+     "y": 6,
+     "kind": "safe",
+     "label": "Safe two (Break Open)"
+    },
+    {
+     "x": 23,
+     "y": 14,
+     "kind": "loot",
+     "label": "Kingpin Heathen rifle and body armor on the black wall panel"
+    },
+    {
+     "x": 34,
+     "y": 8,
+     "kind": "guard",
+     "label": "Terrace lookout at the railing"
+    },
+    {
+     "x": 24,
+     "y": 2,
+     "kind": "guard",
+     "label": "Balcony lookout"
+    }
+   ]
+  },
+  {
+   "name": "Rooftop",
+   "level": 2,
+   "w": 40,
+   "d": 34,
+   "rooms": [
+    {
+     "id": "glass",
+     "name": "Glass-walled rooftop landing",
+     "type": "public",
+     "x": 12,
+     "y": 4,
+     "w": 12,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 18,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "roof"
+    }
+   ],
+   "marks": [
+    {
+     "x": 14,
+     "y": 6,
+     "kind": "guard",
+     "label": "Rooftop lookout facing the street"
+    },
+    {
+     "x": 12,
+     "y": 8,
+     "kind": "stairs",
+     "label": "Interior stairs"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Vault the wall at the Private Property sign and climb the outside stairs.",
+  "Knock out the terrace and rooftop lookouts; pistol the balcony lookout.",
+  "Pistol the two driveway guards before crossing.",
+  "Loot the bedroom cash and break open both safes in the loot room; grab the rifle.",
+  "Take the cocaine from the dining room and patio.",
+  "Open the gate from the pillar, take the Emerus from the garage and drive out."
+ ],
+ "uncertain": "Guard positions can shift; room sizes and the exact upstairs order are estimates."
+}

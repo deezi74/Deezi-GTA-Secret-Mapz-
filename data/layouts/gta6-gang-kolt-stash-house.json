@@ -1,0 +1,195 @@
+{
+ "id": "gta6-gang-kolt-stash-house",
+ "game": "gta6",
+ "name": "Kolt & Associates Stash House",
+ "kind": "gang",
+ "applies_to": [
+  "Stash House"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: Port Gellhorn Kolt & Associates stash house",
+   "url": "https://www.gtaboom.com/gta-6-port-gellhorn-kolt-associates-stash-house-13ee"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A Kolt & Associates house in north Port Gellhorn: come in from the pool side, break open the closet safe and take the rifle from the kitchen.",
+ "payout": "$10,000 to $13,200 (map card range)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 30,
+   "d": 26,
+   "rooms": [
+    {
+     "id": "by",
+     "name": "Back yard with pool",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 10
+    },
+    {
+     "id": "din",
+     "name": "Dining room",
+     "type": "public",
+     "x": 6,
+     "y": 10,
+     "w": 10,
+     "d": 6
+    },
+    {
+     "id": "closet",
+     "name": "Curtained closet",
+     "type": "secure",
+     "x": 16,
+     "y": 10,
+     "w": 2,
+     "d": 3
+    },
+    {
+     "id": "pass",
+     "name": "Doorway passage",
+     "type": "hall",
+     "x": 16,
+     "y": 13,
+     "w": 2,
+     "d": 3
+    },
+    {
+     "id": "kit",
+     "name": "Kitchen",
+     "type": "staff",
+     "x": 18,
+     "y": 10,
+     "w": 6,
+     "d": 6
+    },
+    {
+     "id": "liv",
+     "name": "Living room",
+     "type": "public",
+     "x": 6,
+     "y": 16,
+     "w": 18,
+     "d": 6
+    },
+    {
+     "id": "fy",
+     "name": "Front yard",
+     "type": "outside",
+     "x": 0,
+     "y": 22,
+     "w": 30,
+     "d": 4
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 10,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 16,
+     "y": 14,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 14,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 16.25,
+     "y": 13,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 22,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 17,
+     "y": 11,
+     "kind": "safe",
+     "label": "Safe in the closet behind a curtain (Break Open, about $3,000)"
+    },
+    {
+     "x": 10,
+     "y": 13,
+     "kind": "cash",
+     "label": "Pills and loose cash on the white table"
+    },
+    {
+     "x": 22,
+     "y": 12,
+     "kind": "loot",
+     "label": "Kolt 556 rifle in a case right of the sink"
+    },
+    {
+     "x": 14,
+     "y": 19,
+     "kind": "cash",
+     "label": "Cash on the living-room table"
+    },
+    {
+     "x": 24,
+     "y": 6,
+     "kind": "guard",
+     "label": "Two guards by a wrecked car past the pool"
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "kind": "alarm",
+     "label": "Caged dog can alert the guards"
+    },
+    {
+     "x": 15,
+     "y": 24,
+     "kind": "guard",
+     "label": "Front guards"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Skip the guarded front and go round to the pool.",
+  "Mind the caged dog; deal with the two guards by the wreck.",
+  "Enter the back into the dining room.",
+  "Break open the curtained closet safe; take the table cash and pills.",
+  "Take the rifle from the kitchen.",
+  "Leave."
+ ],
+ "uncertain": "One guide mentions vent cash elsewhere but the read guide does not; sizes are estimates."
+}

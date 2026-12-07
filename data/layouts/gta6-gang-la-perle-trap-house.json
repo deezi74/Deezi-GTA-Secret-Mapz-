@@ -1,0 +1,202 @@
+{
+ "id": "gta6-gang-la-perle-trap-house",
+ "game": "gta6",
+ "name": "La Perle Trap House",
+ "kind": "gang",
+ "applies_to": [
+  "La Perle Trap House"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GTABoom: La Perle Trap House robbery",
+   "url": "https://www.gtaboom.com/gta-6-la-perle-trap-house-robbery-2c7d"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A San4San one-storey house in La Perle with an SMG in the bedroom, drugs and cash, and a car parked by the kitchen door.",
+ "payout": "Not listed",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 24,
+   "d": 20,
+   "rooms": [
+    {
+     "id": "by",
+     "name": "Back yard",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 16,
+     "d": 4
+    },
+    {
+     "id": "bed",
+     "name": "Bedroom",
+     "type": "office",
+     "x": 0,
+     "y": 4,
+     "w": 5,
+     "d": 8
+    },
+    {
+     "id": "hall",
+     "name": "Entry hall",
+     "type": "hall",
+     "x": 5,
+     "y": 4,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "kit",
+     "name": "Kitchen",
+     "type": "staff",
+     "x": 9,
+     "y": 4,
+     "w": 7,
+     "d": 8
+    },
+    {
+     "id": "liv",
+     "name": "Living room",
+     "type": "public",
+     "x": 0,
+     "y": 12,
+     "w": 16,
+     "d": 6
+    },
+    {
+     "id": "lot",
+     "name": "Side lot",
+     "type": "outside",
+     "x": 16,
+     "y": 4,
+     "w": 8,
+     "d": 14
+    },
+    {
+     "id": "street",
+     "name": "Del Rio Boulevard",
+     "type": "outside",
+     "x": 0,
+     "y": 18,
+     "w": 24,
+     "d": 2
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 9,
+     "y": 7,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 6,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 16,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 18,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 2,
+     "y": 8,
+     "kind": "loot",
+     "label": "Chromium W-10 SMG in a case on the bed"
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "kind": "loot",
+     "label": "Cocaine"
+    },
+    {
+     "x": 7,
+     "y": 17,
+     "kind": "cash",
+     "label": "Cash on a wooden table across from the back entrance"
+    },
+    {
+     "x": 3,
+     "y": 15,
+     "kind": "loot",
+     "label": "Weed bags and Purple Brine"
+    },
+    {
+     "x": 20,
+     "y": 7,
+     "kind": "getaway",
+     "label": "Pegassi Charred Toros (gold and black)"
+    },
+    {
+     "x": 16.2,
+     "y": 7,
+     "kind": "exit",
+     "label": "Locked kitchen door: Break Open or Snap Gun"
+    },
+    {
+     "x": 8,
+     "y": 10,
+     "kind": "guard",
+     "label": "Occupants moving between rooms"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Go to the Del Rio Boulevard stop and watch for someone being thrown out.",
+  "Circle north and use the open back door.",
+  "Turn right into the bedroom for the SMG.",
+  "Take the kitchen cocaine and the table cash.",
+  "Break open the kitchen door.",
+  "Drive off in the Toros."
+ ],
+ "uncertain": "No guide gives a safe here; front door position is assumed."
+}

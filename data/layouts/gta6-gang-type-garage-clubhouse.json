@@ -1,0 +1,153 @@
+{
+ "id": "gta6-gang-type-garage-clubhouse",
+ "game": "gta6",
+ "name": "Gang garage / clubhouse (typical)",
+ "kind": "gang",
+ "applies_to": [
+  "Kingpin Bowling",
+  "Biker Hideout",
+  "Hog Stars Garage",
+  "JanJak's Garage"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "PowerPyx: Hit Kingpin Bowling walkthrough",
+   "url": "https://powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough"
+  },
+  {
+   "title": "Playnews: Kingpin Bowling safe code",
+   "url": "https://www.playnews.gg/en/guides/kingpin-bowling-safe-code-in-gta-6-where-to-find-it-and-what-s-inside"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "KeenGamer: How to rob illegal operations, all 9 gangs",
+   "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A biker garage, clubhouse or bowling alley taken over by a gang, with an office safe. Every operation shows as a yellow icon once you enter the area; it holds armed gang members, a safe (code written on site, carried by a guard, or break-open), narcotics and named key valuables such as unique guns, watches or a car. All key valuables must be taken; the site respawns later.",
+ "payout": "$14,300 to $35,000 where listed",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 44,
+   "d": 30,
+   "rooms": [
+    {
+     "id": "main",
+     "name": "Main hall or garage floor",
+     "type": "public",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 20
+    },
+    {
+     "id": "off",
+     "name": "Office",
+     "type": "office",
+     "x": 30,
+     "y": 0,
+     "w": 14,
+     "d": 10
+    },
+    {
+     "id": "side",
+     "name": "Side room",
+     "type": "staff",
+     "x": 30,
+     "y": 10,
+     "w": 14,
+     "d": 10
+    },
+    {
+     "id": "lot",
+     "name": "Front lot",
+     "type": "outside",
+     "x": 0,
+     "y": 20,
+     "w": 44,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 12,
+     "y": 20,
+     "len": 6,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 30,
+     "y": 4,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 30,
+     "y": 14,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 40,
+     "y": 5,
+     "kind": "safe",
+     "label": "Office safe (code from a note, or sticky bombs)"
+    },
+    {
+     "x": 36,
+     "y": 14,
+     "kind": "loot",
+     "label": "Watch or collectible"
+    },
+    {
+     "x": 10,
+     "y": 8,
+     "kind": "loot",
+     "label": "Unique weapon"
+    },
+    {
+     "x": 15,
+     "y": 12,
+     "kind": "guard",
+     "label": "Gang members throughout"
+    },
+    {
+     "x": 30,
+     "y": 25,
+     "kind": "getaway",
+     "label": "Bike or car out front"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Scout the site from outside and pick a quiet entry (fence gap, back door, roof or water).",
+  "Use a suppressed weapon and clear guards one at a time.",
+  "Find the safe code (note on site or a downed guard) or break or blow the safe.",
+  "Collect every key valuable and the narcotics.",
+  "Take the site's car if there is one and leave before backup or police arrive.",
+  "Sell the goods to a fence."
+ ],
+ "uncertain": "Typical-for-type layout pieced together from the detailed site guides; individual sites differ in size, floors and guard count. Districts and gangs come from the listing guides."
+}

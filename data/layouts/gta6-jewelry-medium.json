@@ -1,0 +1,251 @@
+{
+ "id": "gta6-jewelry-medium",
+ "game": "gta6",
+ "name": "Medium jewelry store (sales floor with back rooms and office safe)",
+ "kind": "jewelry",
+ "applies_to": [
+  "Victoria Lee Jeweler",
+  "Plush",
+  "All That Glitters",
+  "Peacock",
+  "Marshal's",
+  "Brilliant Cuts",
+  "Covgari",
+  "Legendary Custom Jewelry"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "Mobalytics: GTA 6 medium jewelry store heist",
+   "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-medium-jewelry-store-heist"
+  },
+  {
+   "title": "KeenGamer: All 20 jewelry store locations in GTA 6",
+   "url": "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/"
+  },
+  {
+   "title": "Beebom: How to rob jewelry stores in GTA 6",
+   "url": "https://beebom.com/gta-6-jewelry-stores-robberies-guide/"
+  },
+  {
+   "title": "TechWiser: GTA 6 jewelry store robbery guide and locations",
+   "url": "https://techwiser.com/gta-6-jewelry-store-robbery-guide-locations/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  }
+ ],
+ "summary": "A sales floor of glass cases with a short back corridor behind it; one back room holds the camera control box and alarm keypad, the office holds a safe, and the code is often on a sticky note in the room across from the office. Fits the mid-value stores: Victoria Lee (Capri), Plush (Tequesta), All That Glitters and Peacock (Downtown), Marshal's (Vice Beach), Brilliant Cuts (Belville); Covgari (Decor District) and Legendary Custom Jewelry (Ocean Beach) are placed here too.",
+ "payout": "$9,000 to $20,000 for most; $14,000 to $25,000 at Covgari and Legendary Custom Jewelry",
+ "unlock": "After Yasmani's Jewelry Jobs (Chapter 3); Snap Gun for quiet back-door entry",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 18,
+   "d": 14,
+   "rooms": [
+    {
+     "id": "office",
+     "name": "Office",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Back corridor",
+     "type": "hall",
+     "x": 7,
+     "y": 0,
+     "w": 3,
+     "d": 6
+    },
+    {
+     "id": "backroom",
+     "name": "Back room (camera box)",
+     "type": "security",
+     "x": 10,
+     "y": 0,
+     "w": 8,
+     "d": 3
+    },
+    {
+     "id": "store",
+     "name": "Storage / note room",
+     "type": "storage",
+     "x": 10,
+     "y": 3,
+     "w": 8,
+     "d": 3
+    },
+    {
+     "id": "floor",
+     "name": "Sales floor",
+     "type": "public",
+     "x": 0,
+     "y": 6,
+     "w": 18,
+     "d": 8
+    }
+   ],
+   "doors": [
+    {
+     "x": 7.5,
+     "y": 0,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 7.5,
+     "y": 6,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "len": 1.5,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 1,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 8,
+     "y": 14,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    }
+   ],
+   "marks": [
+    {
+     "x": 1.2,
+     "y": 1.2,
+     "kind": "safe",
+     "label": "Office safe (sticky bomb or code)"
+    },
+    {
+     "x": 13,
+     "y": 4.5,
+     "kind": "loot",
+     "label": "Sticky note with the safe code, often on a table here (code changes)"
+    },
+    {
+     "x": 14,
+     "y": 1.2,
+     "kind": "tapes",
+     "label": "Camera control box on a table (destroy footage)"
+    },
+    {
+     "x": 10.4,
+     "y": 2.4,
+     "kind": "alarm",
+     "label": "Alarm touchpad beside the doorway"
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "kind": "guard",
+     "label": "Guard in the back office area (most stores have one)"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 15,
+     "y": 8,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 9,
+     "y": 12,
+     "kind": "camera",
+     "label": "Ceiling camera"
+    },
+    {
+     "x": 9,
+     "y": 10,
+     "kind": "cases",
+     "label": "Centre cases"
+    },
+    {
+     "x": 0.5,
+     "y": 10,
+     "kind": "cases",
+     "label": "Left wall cases"
+    },
+    {
+     "x": 17.5,
+     "y": 10,
+     "kind": "cases",
+     "label": "Right wall cases"
+    },
+    {
+     "x": 4,
+     "y": 6.8,
+     "kind": "cases",
+     "label": "Cases behind the rear counter"
+    },
+    {
+     "x": 14,
+     "y": 6.8,
+     "kind": "cases",
+     "label": "Cases behind the rear counter"
+    },
+    {
+     "x": 9,
+     "y": 7.5,
+     "kind": "staff",
+     "label": "Sales staff (can be threatened for the code)"
+    },
+    {
+     "x": 8.5,
+     "y": 0,
+     "kind": "exit",
+     "label": "Rear door"
+    },
+    {
+     "x": 9,
+     "y": 14,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Park the getaway car near the rear door and mask up.",
+  "Open the rear door with the Snap Gun (forcing it trips the alarm).",
+  "Disable the alarm touchpad by the doorway within the short grace window.",
+  "Destroy the footage at the camera control box in the back room.",
+  "Knock out or choke the back-room guard quietly.",
+  "Find the code note across from the office, or threaten a clerk, and open the office safe.",
+  "Smash the cases on the sales floor until your bag is full.",
+  "Leave by the rear door. Sell the bagged jewelry to a fence (Yasmani in Little Cuba pays best once unlocked)."
+ ],
+ "uncertain": "The one medium walkthrough is for an unnamed Vice Dale store, and the guide warns layouts differ between stores. The list of stores that share it is inferred from payout tier; Covgari and Legendary are called small high-end by one list and pay like large stores, so their plan is the least certain. The order of back rooms is a best guess; sizes are estimates."
+}

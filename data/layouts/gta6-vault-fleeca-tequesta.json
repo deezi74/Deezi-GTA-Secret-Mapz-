@@ -1,0 +1,266 @@
+{
+ "id": "gta6-vault-fleeca-tequesta",
+ "game": "gta6",
+ "name": "Fleeca Tequesta (vault bank, courtyard entry)",
+ "kind": "vault",
+ "applies_to": [
+  "Fleeca - Tequesta"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "GamesFuze: How to rob the Fleeca bank easy in GTA 6 (Tequesta)",
+   "url": "https://gamesfuze.com/guides/how-to-rob-the-fleeca-bank-easy-in-gta-6/"
+  },
+  {
+   "title": "GTA6Heists: How to open bank vaults",
+   "url": "https://www.gta6heists.com/robberies/how-to-open-bank-vaults"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "NoobFeed: GTA 6 all large bank locations",
+   "url": "https://www.noobfeed.com/articles/gta-6-large-bank-locations"
+  }
+ ],
+ "summary": "Raised Fleeca branch in Tequesta, northeast of Peacock Bay, reached by a courtyard staircase: the front sliding door opens on the lobby and a staff entrance on the other side of the stairs leads straight to the back hallway, back office safe and vault. You take the vault, safe and drawers.",
+ "payout": "$65k to $110k",
+ "unlock": "Vault: end of Chapter 4, after the optional mission That's Where The Money Is... (drawer and safe open after Credit Check)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 30,
+   "d": 22,
+   "rooms": [
+    {
+     "id": "guardroom",
+     "name": "Left back room (guards)",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "id": "office",
+     "name": "Back office (safe)",
+     "type": "office",
+     "x": 10,
+     "y": 0,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 20,
+     "y": 0,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "id": "hall",
+     "name": "Back hallway",
+     "type": "hall",
+     "x": 0,
+     "y": 5,
+     "w": 30,
+     "d": 3
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 8,
+     "w": 18,
+     "d": 8
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 18,
+     "y": 8,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "passage",
+     "name": "Staff entrance passage",
+     "type": "hall",
+     "x": 26,
+     "y": 8,
+     "w": 4,
+     "d": 8
+    },
+    {
+     "id": "courtyard",
+     "name": "Courtyard and staircase",
+     "type": "outside",
+     "x": 0,
+     "y": 16,
+     "w": 30,
+     "d": 6
+    }
+   ],
+   "doors": [
+    {
+     "x": 7,
+     "y": 16,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 27,
+     "y": 16,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 27,
+     "y": 8,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 5,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 14,
+     "y": 5,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 24,
+     "y": 5,
+     "len": 1.5,
+     "axis": "x",
+     "kind": "vault"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 22,
+     "y": 8,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 18,
+     "y": 12,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 24.5,
+     "y": 4.5,
+     "kind": "vault",
+     "label": "Vault door: opens only during the armored van delivery"
+    },
+    {
+     "x": 27,
+     "y": 2,
+     "kind": "loot",
+     "label": "Marked bills and deposit boxes"
+    },
+    {
+     "x": 18.5,
+     "y": 1.5,
+     "kind": "safe",
+     "label": "Back-office safe: combination is randomized; a sticky bomb also opens it"
+    },
+    {
+     "x": 4,
+     "y": 13,
+     "kind": "loot",
+     "label": "Table left of the sliding door with a green sticky note holding the code (read it with binoculars before masking up)"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "kind": "guard",
+     "label": "Guard who comes through the left-hand hallway door"
+    },
+    {
+     "x": 22,
+     "y": 6.5,
+     "kind": "guard",
+     "label": "Second guard from a right-hand door further down the hall"
+    },
+    {
+     "x": 10,
+     "y": 6.5,
+     "kind": "alarm",
+     "label": "Keep both hallway doors covered so no guard fires and raises the alarm"
+    },
+    {
+     "x": 1,
+     "y": 9,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 21,
+     "y": 12,
+     "kind": "cash",
+     "label": "Teller drawers"
+    },
+    {
+     "x": 15,
+     "y": 19,
+     "kind": "stairs",
+     "label": "Courtyard staircase up to the bank"
+    },
+    {
+     "x": 8,
+     "y": 16,
+     "kind": "exit",
+     "label": "Front sliding glass door"
+    },
+    {
+     "x": 27.5,
+     "y": 16,
+     "kind": "exit",
+     "label": "Staff entrance across the stairs (also the way out)"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Walk in unmasked and unarmed and read the sticky note on the table with binoculars.",
+  "Wait for the van and its delivery to open the vault.",
+  "Mask up and use the staff entrance across the courtyard stairs to skip the lobby.",
+  "Cover both hallway doors and drop each guard before they shoot.",
+  "Open the back-office safe with the note's code or a sticky bomb.",
+  "Loot the vault, then leave by the staff entrance."
+ ],
+ "uncertain": "The vault's position and the security room are not described; one wiki lists Tequesta as a small bank with a vault objective. Room arrangement and sizes are estimates."
+}

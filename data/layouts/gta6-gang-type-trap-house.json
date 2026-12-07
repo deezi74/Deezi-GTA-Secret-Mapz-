@@ -1,0 +1,180 @@
+{
+ "id": "gta6-gang-type-trap-house",
+ "game": "gta6",
+ "name": "Trap house / stash house (typical)",
+ "kind": "gang",
+ "applies_to": [
+  "La Perle Trap House",
+  "Southside Trap House",
+  "Stash House",
+  "Watson Bay Safehouse",
+  "Parlor Apartments"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "GTABoom: La Perle Trap House robbery",
+   "url": "https://www.gtaboom.com/gta-6-la-perle-trap-house-robbery-2c7d"
+  },
+  {
+   "title": "MagicGameWorld: Southside Trap House guide",
+   "url": "https://www.magicgameworld.com/?p=153244"
+  },
+  {
+   "title": "GTABoom: Port Gellhorn Kolt & Associates stash house",
+   "url": "https://www.gtaboom.com/gta-6-port-gellhorn-kolt-associates-stash-house-13ee"
+  },
+  {
+   "title": "PowerPyx: All illegal gang operations locations",
+   "url": "https://powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Gang Operations, 39 locations",
+   "url": "https://finalboss.io/gta-6-gang-operations"
+  },
+  {
+   "title": "KeenGamer: How to rob illegal operations, all 9 gangs",
+   "url": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/"
+  },
+  {
+   "title": "XboxPlay: Illegal operation locations, all 40 spots and payouts",
+   "url": "https://xboxplay.games/gta-6/gta-6-illegal-operation-locations-all-40-spots-payouts-77760"
+  }
+ ],
+ "summary": "A small one-storey house usually entered from the back yard. Every operation shows as a yellow icon once you enter the area; it holds armed gang members, a safe (code written on site, carried by a guard, or break-open), narcotics and named key valuables such as unique guns, watches or a car. All key valuables must be taken; the site respawns later.",
+ "payout": "$2,600 to $23,600 (map card ranges)",
+ "unlock": "",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 24,
+   "d": 20,
+   "rooms": [
+    {
+     "id": "by",
+     "name": "Back yard",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 24,
+     "d": 5
+    },
+    {
+     "id": "bed",
+     "name": "Bedroom",
+     "type": "office",
+     "x": 0,
+     "y": 5,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "kit",
+     "name": "Kitchen",
+     "type": "staff",
+     "x": 16,
+     "y": 5,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "liv",
+     "name": "Living room",
+     "type": "public",
+     "x": 8,
+     "y": 5,
+     "w": 8,
+     "d": 8
+    },
+    {
+     "id": "fy",
+     "name": "Front yard",
+     "type": "outside",
+     "x": 0,
+     "y": 13,
+     "w": 24,
+     "d": 7
+    }
+   ],
+   "doors": [
+    {
+     "x": 10,
+     "y": 5,
+     "len": 2,
+     "axis": "x",
+     "kind": "back"
+    },
+    {
+     "x": 11,
+     "y": 13,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 16,
+     "y": 8,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    }
+   ],
+   "marks": [
+    {
+     "x": 3,
+     "y": 8,
+     "kind": "loot",
+     "label": "Gun case on the bed"
+    },
+    {
+     "x": 20,
+     "y": 7,
+     "kind": "loot",
+     "label": "Watch or drugs on the kitchen counter"
+    },
+    {
+     "x": 12,
+     "y": 9,
+     "kind": "cash",
+     "label": "Table cash and drugs"
+    },
+    {
+     "x": 19,
+     "y": 11,
+     "kind": "safe",
+     "label": "Closet safe (some houses)"
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "kind": "guard",
+     "label": "Guards in the back yard"
+    },
+    {
+     "x": 20,
+     "y": 17,
+     "kind": "getaway",
+     "label": "Car out front or by the side door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Scout the site from outside and pick a quiet entry (fence gap, back door, roof or water).",
+  "Use a suppressed weapon and clear guards one at a time.",
+  "Find the safe code (note on site or a downed guard) or break or blow the safe.",
+  "Collect every key valuable and the narcotics.",
+  "Take the site's car if there is one and leave before backup or police arrive.",
+  "Sell the goods to a fence."
+ ],
+ "uncertain": "Typical-for-type layout pieced together from the detailed site guides; individual sites differ in size, floors and guard count. Districts and gangs come from the listing guides."
+}

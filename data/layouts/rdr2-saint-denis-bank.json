@@ -1,0 +1,225 @@
+{
+ "id": "rdr2-saint-denis-bank",
+ "game": "rdr2",
+ "name": "Saint Denis bank (Banking, the Old American Art)",
+ "kind": "bank",
+ "applies_to": [
+  "Bank of Saint Denis, Saint Denis"
+ ],
+ "basis": "guide",
+ "confidence": "medium",
+ "sources": [
+  {
+   "title": "PowerPyx: Banking, the Old American Art",
+   "url": "https://www.powerpyx.com/red-dead-redemption-2-banking-the-old-american-art-walkthrough"
+  },
+  {
+   "title": "Fextralife RDR2 wiki: Banking, the Old American Art",
+   "url": "https://reddeadredemption2.wiki.fextralife.com/Banking,+the+Old+American+Art"
+  },
+  {
+   "title": "Gamepressure: Banking, the Old American Art",
+   "url": "https://www.gamepressure.com/red-dead-redemption-2/banking-the-old-american-art/z9b887"
+  }
+ ],
+ "summary": "A big city bank: banking hall, a desk area, a back office where staff are herded, and a vault with a combination safe and smaller vaults. Trapped by Pinkertons, the gang dynamites the side wall and escapes up ladders across the roofs.",
+ "payout": "",
+ "unlock": "Chapter 4 finale, after Revenge is a Dish Best Eaten",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 30,
+   "d": 24,
+   "rooms": [
+    {
+     "id": "hall",
+     "name": "Banking hall",
+     "type": "public",
+     "x": 0,
+     "y": 10,
+     "w": 30,
+     "d": 14
+    },
+    {
+     "id": "desks",
+     "name": "Desk and teller area",
+     "type": "staff",
+     "x": 0,
+     "y": 4,
+     "w": 20,
+     "d": 6
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "type": "vault",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "d": 4
+    },
+    {
+     "id": "vhall",
+     "name": "Vault passage",
+     "type": "hall",
+     "x": 12,
+     "y": 0,
+     "w": 8,
+     "d": 4
+    },
+    {
+     "id": "office",
+     "name": "Back office",
+     "type": "office",
+     "x": 20,
+     "y": 0,
+     "w": 10,
+     "d": 10
+    }
+   ],
+   "doors": [
+    {
+     "x": 14,
+     "y": 24,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 10,
+     "y": 10,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 20,
+     "y": 6,
+     "len": 2,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "len": 2,
+     "axis": "y",
+     "kind": "vault"
+    },
+    {
+     "x": 16,
+     "y": 4,
+     "len": 2,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 30,
+     "y": 6,
+     "len": 3,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 25,
+     "y": 5,
+     "kind": "staff",
+     "label": "Manager and staff held in the back office"
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "kind": "vault",
+     "label": "Vault door opened by the manager under threat"
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "kind": "safe",
+     "label": "Combination safe (19-72-54)"
+    },
+    {
+     "x": 9,
+     "y": 2,
+     "kind": "safe",
+     "label": "Smaller vault boxes cracked by Arthur"
+    },
+    {
+     "x": 15,
+     "y": 7,
+     "kind": "loot",
+     "label": "Desk the gang shoots from"
+    },
+    {
+     "x": 29.5,
+     "y": 7,
+     "kind": "drill",
+     "label": "Wall dynamited for the escape (right-hand side)"
+    },
+    {
+     "x": 15,
+     "y": 23,
+     "kind": "guard",
+     "label": "Pinkertons outside, on a balcony opposite and arriving by wagon"
+    },
+    {
+     "x": 29.5,
+     "y": 8,
+     "kind": "exit",
+     "label": "Hole in the wall to the alley and fire-escape ladders"
+    }
+   ]
+  },
+  {
+   "name": "Roof",
+   "level": 1,
+   "w": 30,
+   "d": 24,
+   "rooms": [
+    {
+     "id": "roof",
+     "name": "Roof and neighbouring rooftops",
+     "type": "outside",
+     "x": 0,
+     "y": 0,
+     "w": 30,
+     "d": 24
+    }
+   ],
+   "doors": [],
+   "marks": [
+    {
+     "x": 29,
+     "y": 7,
+     "kind": "stairs",
+     "label": "Fire-escape ladders up from the alley"
+    },
+    {
+     "x": 15,
+     "y": 12,
+     "kind": "exit",
+     "label": "Rooftop route Lenny leads across"
+    },
+    {
+     "x": 15,
+     "y": 22,
+     "kind": "guard",
+     "label": "Pinkertons firing up from the street"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Wait for the diversion explosion a few blocks away, then mask up and walk in.",
+  "Herd customers and staff into the back office.",
+  "Lean on the manager until he opens the vault.",
+  "Crack the safe (19-72-54) and the smaller vaults.",
+  "Pinkertons surround the bank; fight from the desk area.",
+  "Plant dynamite on the marked side wall and shoot it.",
+  "Go through the hole, climb the ladders and run the rooftops."
+ ],
+ "uncertain": "No guide describes an upper office or the floor plan; the vault position and office side are estimates. Guides only say the blown wall is on the bank's right side. Payout is not stated. Sizes are estimates."
+}

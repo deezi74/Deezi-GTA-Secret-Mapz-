@@ -1,0 +1,274 @@
+{
+ "id": "gta6-bank-independent-small",
+ "game": "gta6",
+ "name": "Independent small bank (Druthers State Bank, Gibson Brothers Bank)",
+ "kind": "bank",
+ "applies_to": [
+  "Druthers State Bank",
+  "Gibson Brothers Bank"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "GTABoss: Druthers State Bank map entry",
+   "url": "https://www.gtaboss.gg/gta-6/map/banks-druthers-state-bank"
+  },
+  {
+   "title": "LibertyCity map: Druthers State Bank",
+   "url": "https://libertycity.net/map/gta6/592-druthers-state-bank.html"
+  },
+  {
+   "title": "The Games Wiki: GTA VI Bank Jobs",
+   "url": "https://thegameswiki.com/gta6/wiki/bank-jobs"
+  },
+  {
+   "title": "FinalBoss: GTA 6 Bank Job Locations, all 14 small banks and 8 vaults",
+   "url": "https://finalboss.io/gta-6-bank-jobs-vaults"
+  },
+  {
+   "title": "Timesaver: GTA 6 small banks",
+   "url": "https://timesaver.gg/tools/gta-6/money/small-banks"
+  },
+  {
+   "title": "Bloxodes: GTA 6 bank jobs",
+   "url": "https://bloxodes.com/wiki/gta-6/bank-jobs"
+  },
+  {
+   "title": "MeowDB: GTA VI robberies",
+   "url": "https://meowdb.com/gta6/robberies"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 Robberies guide",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 Robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "Wikily: GTA 6 how to rob banks and stores",
+   "url": "https://wikily.gg/gta-6/guides/how-to-rob-banks-and-stores"
+  }
+ ],
+ "summary": "Standalone high-security small banks outside Vice City, drawn as a typical small bank: lobby, teller counter, manager office with the safe, a security room and a staff area, with armed guards. You take the drawers and the safe. Areas: Druthers State Bank is in Belville, Leonard County; Gibson Brothers Bank is in Mariana County (Leonida Keys).",
+ "payout": "Druthers State Bank $15k-$45k; Gibson Brothers Bank $10k-$30k",
+ "unlock": "Chapter 3, after Credit Check",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 25,
+   "d": 18,
+   "rooms": [
+    {
+     "id": "staff",
+     "name": "Staff room",
+     "type": "staff",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 6
+    },
+    {
+     "id": "security",
+     "name": "Security room",
+     "type": "security",
+     "x": 8,
+     "y": 0,
+     "w": 7,
+     "d": 6
+    },
+    {
+     "id": "office",
+     "name": "Manager office (safe)",
+     "type": "office",
+     "x": 15,
+     "y": 0,
+     "w": 10,
+     "d": 6
+    },
+    {
+     "id": "hall",
+     "name": "Staff hall",
+     "type": "hall",
+     "x": 0,
+     "y": 6,
+     "w": 25,
+     "d": 3
+    },
+    {
+     "id": "lobby",
+     "name": "Lobby",
+     "type": "public",
+     "x": 0,
+     "y": 9,
+     "w": 15,
+     "d": 9
+    },
+    {
+     "id": "teller",
+     "name": "Teller area behind counter",
+     "type": "staff",
+     "x": 15,
+     "y": 9,
+     "w": 10,
+     "d": 9
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 18,
+     "len": 3,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 15,
+     "y": 14,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 2,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 20,
+     "y": 9,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 3,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 11,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 19,
+     "y": 6,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 0,
+     "y": 7,
+     "len": 1.2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 16,
+     "y": 11,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 16,
+     "y": 13.5,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 16,
+     "y": 16,
+     "kind": "cash",
+     "label": "Cash drawer"
+    },
+    {
+     "x": 23.5,
+     "y": 1.5,
+     "kind": "safe",
+     "label": "Office safe. Safe code is random per robbery (guides): look for a sticky note, office PC email, a guard or a staff member; small safes can be picked, bigger ones blown with a sticky bomb"
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "kind": "alarm",
+     "label": "Alarm panel"
+    },
+    {
+     "x": 13,
+     "y": 4.5,
+     "kind": "tapes",
+     "label": "Footage recorder"
+    },
+    {
+     "x": 1,
+     "y": 10,
+     "kind": "camera",
+     "label": "Lobby camera"
+    },
+    {
+     "x": 24,
+     "y": 10,
+     "kind": "camera",
+     "label": "Teller camera"
+    },
+    {
+     "x": 6,
+     "y": 12,
+     "kind": "guard",
+     "label": "Armed guard (both banks rated high security)"
+    },
+    {
+     "x": 10,
+     "y": 15,
+     "kind": "guard",
+     "label": "Second armed guard"
+    },
+    {
+     "x": 20,
+     "y": 13,
+     "kind": "staff",
+     "label": "Teller"
+    },
+    {
+     "x": 18,
+     "y": 3,
+     "kind": "staff",
+     "label": "Manager (may know the code)"
+    },
+    {
+     "x": 7,
+     "y": 17.5,
+     "kind": "exit",
+     "label": "Front door"
+    },
+    {
+     "x": 0.5,
+     "y": 7.5,
+     "kind": "exit",
+     "label": "Side or rear door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Case the bank and note the guards and any side door.",
+  "Disable or avoid cameras.",
+  "Mask up and keep your aim on the guards until they kneel and drop their guns.",
+  "Take the drawers while your partner holds the room.",
+  "Find the code (note, PC, manager) and clear the alarm and footage.",
+  "Open the safe and escape; fence marked bills with the jammer."
+ ],
+ "uncertain": "No guide describes either interior; only names, areas, payouts and high security ratings are known. One card classed Gibson Brothers as a large bank with marked bills on site, but no vault is listed for it. Grouping them in one file is a convenience, not a confirmed shared interior."
+}

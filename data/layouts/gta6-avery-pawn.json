@@ -1,0 +1,153 @@
+{
+ "id": "gta6-avery-pawn",
+ "game": "gta6",
+ "name": "Avery Pawn (Hit Avery Pawn)",
+ "kind": "pawn",
+ "applies_to": [
+  "Avery Pawn"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "GamesFuze: Hit Avery Pawn quest guide",
+   "url": "https://gamesfuze.com/guides/gta-6-hit-avery-pawn-quest-guide/"
+  },
+  {
+   "title": "GameLeap: GTA 6 Robberies guide",
+   "url": "https://www.gameleap.com/articles/gta-6-robberies-bank-jobs"
+  }
+ ],
+ "summary": "A Port Gellhorn pawn shop: register and cases out front, safe, alarm switch and CCTV in the back office, back door to a rear gate.",
+ "payout": "",
+ "unlock": "Chapter 2, after Coffee Break",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 16,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "shop",
+     "name": "Shop floor",
+     "type": "public",
+     "x": 0,
+     "y": 5,
+     "w": 16,
+     "d": 7
+    },
+    {
+     "id": "counter",
+     "name": "Counter",
+     "type": "staff",
+     "x": 10,
+     "y": 3,
+     "w": 6,
+     "d": 2
+    },
+    {
+     "id": "bo",
+     "name": "Back office",
+     "type": "office",
+     "x": 0,
+     "y": 0,
+     "w": 10,
+     "d": 5
+    },
+    {
+     "id": "store",
+     "name": "Back storeroom",
+     "type": "storage",
+     "x": 10,
+     "y": 0,
+     "w": 6,
+     "d": 3
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "len": 1,
+     "axis": "y",
+     "kind": "staff"
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "len": 2,
+     "axis": "y",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 13,
+     "y": 4,
+     "kind": "cash",
+     "label": "Register"
+    },
+    {
+     "x": 12,
+     "y": 4.5,
+     "kind": "staff",
+     "label": "Cashier gives the safe code when threatened"
+    },
+    {
+     "x": 8,
+     "y": 1,
+     "kind": "safe",
+     "label": "Safe beside the desk"
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "kind": "alarm",
+     "label": "Alarm switch on the office wall"
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "kind": "tapes",
+     "label": "CCTV recorder to destroy"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "kind": "cases",
+     "label": "Display cases (smashing can trip the alarm)"
+    },
+    {
+     "x": 0.5,
+     "y": 3,
+     "kind": "exit",
+     "label": "Back door to the rear gate"
+    },
+    {
+     "x": 0.2,
+     "y": 1,
+     "kind": "getaway",
+     "label": "Park the getaway car at the rear gate"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Park the getaway car by the rear gate and put on a disguise.",
+  "Walk in the front and threaten the cashier for the safe code.",
+  "Go behind the counter to the back office.",
+  "Flip the alarm switch and destroy the CCTV.",
+  "Open the safe, then the register and cases.",
+  "Leave by the back door and lose the search area.",
+  "Sell the stash bag through Dunk's trailer."
+ ],
+ "uncertain": "One guide; the code is randomized each play. Sizes and positions are estimates."
+}

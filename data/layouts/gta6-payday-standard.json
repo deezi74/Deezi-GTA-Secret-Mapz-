@@ -1,0 +1,194 @@
+{
+ "id": "gta6-payday-standard",
+ "game": "gta6",
+ "name": "Payday Loan store (teller counter, back-room safe)",
+ "kind": "payday",
+ "applies_to": [
+  "Quick Buck (Hamlet)",
+  "Payline Loans 247",
+  "Payday Loans Store (Southside)",
+  "Payday Loans Store (Rockridge)",
+  "Quick Buck (La Perle)",
+  "Cash Flow (Port Gellhorn)"
+ ],
+ "basis": "guide",
+ "confidence": "low",
+ "sources": [
+  {
+   "title": "KeenGamer: All 7 Payday Loan locations and payouts",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/"
+  },
+  {
+   "title": "AltChar: All Payday Loan store locations",
+   "url": "https://www.altchar.com/guides/grand-theft-auto-6-all-payday-loan-store-locations-aZlQO5G368xU"
+  },
+  {
+   "title": "MagicGameWorld: Yasmani's Payday Loans jobs",
+   "url": "https://www.magicgameworld.com/?p=151814"
+  },
+  {
+   "title": "PowerPyx: Yasmani's Payday Loan jobs",
+   "url": "https://www.powerpyx.com/?p=381220"
+  },
+  {
+   "title": "Neon Lights Media: GTA 6 robberies guide",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-robberies-guide"
+  },
+  {
+   "title": "AlcastHQ: GTA 6 robberies",
+   "url": "https://alcasthq.com/gta-6-robberies/"
+  }
+ ],
+ "summary": "A front lobby with a teller counter; the teller drops cash on the counter at gunpoint, and a back room holds the safe of marked bills, with a white alarm panel and a camera recorder in the back. Medium security, Vice-Dale stores plus Cash Flow in Kelly County.",
+ "payout": "$5,000 to $15,000 ($2,000 to $10,000 at Cash Flow); marked bills need the Dye Pack Jammer",
+ "unlock": "After Credit Check (Chapter 3)",
+ "floors": [
+  {
+   "name": "Ground floor",
+   "level": 0,
+   "w": 14,
+   "d": 12,
+   "rooms": [
+    {
+     "id": "back",
+     "name": "Back room (safe)",
+     "type": "secure",
+     "x": 0,
+     "y": 0,
+     "w": 8,
+     "d": 3
+    },
+    {
+     "id": "sec",
+     "name": "Security room",
+     "type": "security",
+     "x": 8,
+     "y": 0,
+     "w": 6,
+     "d": 3
+    },
+    {
+     "id": "teller",
+     "name": "Behind the teller counter",
+     "type": "staff",
+     "x": 0,
+     "y": 3,
+     "w": 14,
+     "d": 2
+    },
+    {
+     "id": "lobby",
+     "name": "Customer lobby",
+     "type": "public",
+     "x": 0,
+     "y": 5,
+     "w": 14,
+     "d": 7
+    }
+   ],
+   "doors": [
+    {
+     "x": 6,
+     "y": 12,
+     "len": 2,
+     "axis": "x",
+     "kind": "main"
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "len": 1,
+     "axis": "x",
+     "kind": "locked"
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "len": 1,
+     "axis": "x",
+     "kind": "staff"
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "len": 1.2,
+     "axis": "x",
+     "kind": "back"
+    }
+   ],
+   "marks": [
+    {
+     "x": 7,
+     "y": 4,
+     "kind": "staff",
+     "label": "Teller"
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "kind": "cash",
+     "label": "Counter cash once the teller empties the drawer"
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "kind": "safe",
+     "label": "Back-room safe with marked bills (small ones break open with a screwdriver; others need a code or explosives, used last)"
+    },
+    {
+     "x": 7.6,
+     "y": 1,
+     "kind": "alarm",
+     "label": "White alarm panel on the wall"
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "kind": "tapes",
+     "label": "Camera recorder (destroy footage)"
+    },
+    {
+     "x": 3,
+     "y": 8,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 11,
+     "y": 8,
+     "kind": "camera",
+     "label": "Camera"
+    },
+    {
+     "x": 1.6,
+     "y": 0,
+     "kind": "exit",
+     "label": "Back door (Snap Gun at some stores; keypad doors need explosives)"
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "kind": "exit",
+     "label": "Front door"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  "Mask up and park facing your escape route.",
+  "Threaten the teller and pick up the cash from the counter.",
+  "Get into the back; use the Snap Gun on a back door where it works.",
+  "Shut off the white alarm panel.",
+  "Open the back-room safe; leaving with only the counter cash does not finish the job.",
+  "Shoot the cameras and destroy the recorder footage.",
+  "Escape, lose the wanted level, and fence the marked bills with Yasmani."
+ ],
+ "uncertain": "No guide describes these rooms in order; the plan is assembled from general notes. Guides disagree on whether Payline Loans 247 is in Hamlet or Southside. Sizes are estimates."
+}
