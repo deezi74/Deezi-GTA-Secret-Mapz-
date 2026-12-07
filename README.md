@@ -75,6 +75,12 @@ gta6-map/
 
 Data lives in `data/chapters.json`, built by `python3 tools/build.py` from `tools/content_missions.py` (the 91 main missions in order) and `tools/content_chapters.py` (chapter summaries, last missions, points of no return, extra entries, other names). Each main mission in `data/missions.json` has `chn` (number in its chapter), `seq` (sort order) and `kind`; the last mission of each chapter has `final` and `leads`. `js/story.js` and `css/story.css` draw the page. Research notes: `research/new/chapters.json`.
 
+## My list (players' own checklist)
+
+Every mission, side quest, collectible, vehicle, weapon, heist, secret and place has a round tick button: in the list pages, on the Story chapters page, on the "Best way per mission" cards, on a pin's card and on the close-up peek. GTA 6 vehicle models (the 444 on the Vehicles page) can be ticked too, as a garage checklist. The **My list** button in the header (with a count) opens `#mylist`: progress per category, the next story mission not ticked yet, recently ticked items, a Left to do / Ticked / Everything checklist with filters, progress in every other game, and a backup file (save and load) so a list can move to another phone or computer. Wording follows the kind of thing: missions are "Done", collectibles and secrets "Found", vehicles and weapons "Got it".
+
+Ticks are saved only in the visitor's browser (`localStorage`): GTA 6 in `la:found` (the same key the old "Mark as found" button used, so earlier ticks carry over), other games in `la:<game>:found`, with tick times in `la:<game>:foundAt`. `js/mylist.js` and `css/mylist.css` are shared by `index.html` and `game.html`; `js/app.js` and `js/game.js` call `MyList.tick`, `MyList.render` and their own `setDone(id,on)`.
+
 ## Kill or spare guide
 
 Data lives in `data/killspare.json` (all games, keyed by game id), built by `python3 tools/killspare.py`, which also checks that every mission pin id and source exists. `js/killspare.js` and `css/killspare.css` draw the cards on both `index.html` and `game.html`. Outcomes are listed only where a linked guide reports them.

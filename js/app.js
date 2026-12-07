@@ -36,7 +36,7 @@ async function boot(){
   renderChips();renderDrawer();
   S.m2=window.LeonidaMap2D.create($('#map2d'),{geo,atlas:S.atlas,items:S.items,cats:S.cats,onPick:id=>openDetail(id),isFound:id=>S.found.has(id)});
   S.m2.setLabels(S.labels);S.m2.map.on('moveend',near2d);
-  $('#loading').hidden=true;applyFilters();
+  $('#loading').hidden=true;applyFilters();ML.badge(S.found.size);
   addEventListener('hashchange',route);route();
 }
 // ---------- chip row (one chip per category) and quick switches
@@ -44,7 +44,7 @@ function renderChips(){
   const el=$('#chips');
   el.innerHTML=S.cats.map(c=>`<button class="chip" data-cat="${c.id}" style="--c:${c.color}" aria-pressed="false"><span class="ic">${ico(c.glyph,14)}</span>${esc(c.label)}<span class="n">${c.count.toLocaleString()}</span></button>`).join('')+
    `<span class="vsep"></span>
-    <label class="switch"><input type="checkbox" id="sw-found">Hide found</label>
+    <label class="switch"><input type="checkbox" id="sw-found">Hide ticked</label>
     <label class="switch"><input type="checkbox" id="sw-exact">Exact spots only</label>
     <label class="switch"><input type="checkbox" id="sw-labels">Area names</label>`;
   el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=S.catById[b.dataset.cat];
@@ -89,8 +89,19 @@ function applyFilters(){
   S.m2&&S.m2.setVisible(ids);S.m3&&S.m3.setVisible(ids);
   // progress: found out of what is switched on
   const inScope=S.items.filter(i=>S.enabled.has(i.cat+':'+i.sub)),f=inScope.filter(i=>S.found.has(i.id)).length,n=inScope.length;
-  $('#progress').innerHTML=`<b>${f.toLocaleString()}</b> / ${n.toLocaleString()} found<div class="bar"><i style="width:${n?f/n*100:0}%"></i></div><small class="count">${vis.length.toLocaleString()} on the map</small>`;
+  $('#progress').innerHTML=`<b>${f.toLocaleString()}</b> / ${n.toLocaleString()} ticked off<div class="bar"><i style="width:${n?f/n*100:0}%"></i></div><small class="count">${vis.length.toLocaleString()} on the map · <a href="#mylist">My list</a></small>`;
 }
+// ---------- My list: tick something off (or untick it) from anywhere on the site
+const ML=window.MyList;
+function setDone(id,on){on?S.found.add(id):S.found.delete(id);store.set('found',[...S.found]);ML.stamp('gta6',id,on);
+  if(S.byId[id]){S.m2&&S.m2.setFound(id,on);applyFilters()}ML.badge(S.found.size);
+  $$('#detail [data-done="'+CSS.escape(id)+'"], #peek [data-done="'+CSS.escape(id)+'"]').forEach(b=>doneBtn(b,id))}
+function doneBtn(b,id){const it=S.byId[id]||{cat:''},w=ML.word(it.cat),on=S.found.has(id);b.setAttribute('aria-pressed',on);b.innerHTML=on?ico('check',15)+' '+w.on:ico('check',15)+' '+w.off}
+let MODELS=null;
+const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const MG={car:'Cars',bike:'Bikes',boat:'Boats',air:'Aircraft',tow:'Tow',work:'Work',service:'Service',emergency:'Emergency',military:'Military',other:'Other'};
+function loadModels(){return MODELS||(MODELS=fetch('data/vehicle_models.json').then(r=>r.json()).then(d=>[{id:'models',label:'Vehicle models (garage)',color:'#b6f23b',glyph:'car',subs:Object.entries(MG).map(([id,label])=>({id,label}))},
+  d.models.map(m=>({id:'model:'+slug(m.name),cat:'models',sub:m.group,name:m.name,area:m.class}))]).catch(e=>{MODELS=null;throw e}))}
 function search(q){
   const ul=$('#results');q=q.trim().toLowerCase();if(q.length<2){ul.innerHTML='';return}
   const words=q.split(/\s+/);
@@ -134,15 +145,19 @@ function openDetail(id){
    ${it.approach?`<div class="box"><h4>Best approach (our tips)</h4><p>${esc(it.approach)}</p></div>`:''}
    ${it.choices?`<div class="box"><h4>Choices and ending impact</h4><p>${esc(it.choices)}</p></div>`:''}
    <p class="prec">${precNote}</p>
-   <div class="actions"><button class="btn primary" id="dmap">${ico('pin',15)} Show on map</button><button class="btn" id="dfound" aria-pressed="${found}">${found?ico('check',15)+' Found':'Mark as found'}</button></div>
+   <div class="actions"><button class="btn primary" id="dmap">${ico('pin',15)} Show on map</button><button class="btn" id="dfound" data-done="${esc(id)}" aria-pressed="${found}"></button></div>
    <ul class="srcs">${(it.src||[]).map(k=>S.idx.sources[k]).filter(Boolean).map(s=>`<li>Source: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></div>`;
   hidePeek();window.Closeup.figure($('#dpic'),picOpts(it,c,{approx:it.cat!=='landmarks'&&it.prec!=='spot'}));
   $('#dclose').onclick=closeDetail;
   $('#dmap').onclick=()=>goMap(id);
-  $('#dfound').onclick=e=>{const b=e.currentTarget,on=!S.found.has(id);on?S.found.add(id):S.found.delete(id);store.set('found',[...S.found]);b.setAttribute('aria-pressed',on);b.innerHTML=on?ico('check',15)+' Found':'Mark as found';
-    S.m2.setFound(id,on);applyFilters();if(S.view!=='map')renderView()};
+  doneBtn($('#dfound'),id);
+  $('#dfound').onclick=()=>{setDone(id,!S.found.has(id));if(S.view!=='map')syncTicks(id)};
   if(S.view==='map'){S.m2.select(it);S.m3&&S.m3.select(it)}
 }
+// redraw every tick button for one id on the open page (lists, story, guides)
+function syncTicks(id){const on=S.found.has(id);$$('#v-page [data-tick="'+CSS.escape(id)+'"]').forEach(b=>{const it=S.byId[id]||{cat:id.startsWith('model:')?'models':'',name:b.dataset.name||''};
+  const t=document.createElement('div');t.innerHTML=ML.tick(id,on,it.cat,it.name||'');b.replaceWith(t.firstElementChild)});
+  const li=document.getElementById('st-'+id);if(li)li.classList.toggle('st-done',on)}
 function closeDetail(){$('#detail').hidden=true;S.sel=null;S.m2&&S.m2.select(null);S.m3&&S.m3.select(null)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetail();toggleDrawer(false);$('#results').innerHTML=''}});
 
@@ -154,8 +169,8 @@ function showPeek(it){
   p.style.setProperty('--c',c.color);p.hidden=false;
   p.innerHTML=`<div class="pk-pic"></div><div class="pk-body"><div class="pk-head"><span class="ic">${ico(c.glyph,16)}</span><div><h4>${esc(it.name)}</h4><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div><button class="exp" id="pkclose" aria-label="Close picture">${ico('close',16)}</button></div>
    <dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${facts.map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}</dl>${it.desc?`<p class="pk-desc">${esc(it.desc)}</p>`:''}
-   <button class="btn primary" id="pkmore">Full details</button></div>`;
-  window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));
+   <div class="pk-acts"><button class="btn primary" id="pkmore">Full details</button><button class="btn" id="pkdone" data-done="${esc(it.id)}"></button></div></div>`;
+  window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));doneBtn($('#pkdone'),it.id);$('#pkdone').onclick=()=>setDone(it.id,!S.found.has(it.id));
   $('#pkclose').onclick=()=>{S.peekDismiss=it.id;hidePeek()};$('#pkmore').onclick=()=>openDetail(it.id);
 }
 function hidePeek(){const p=$('#peek');if(!p)return;p.hidden=true;p.innerHTML='';S.peekId=null}
@@ -165,9 +180,9 @@ function near3d(x,y,d){if(S.mode!=='3d')return;nearCheck(d<1300?window.Closeup.n
 // ---------- routing
 function route(){
   let v=location.hash.slice(1)||'map';if(v==='guides')v='endings';
-  if(!['map',...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
+  if(!['map','mylist',...LIST_VIEWS,...GUIDE_VIEWS].includes(v))v='map';
   S.view=v;if(v!=='map')hidePeek();const top=v==='story'?'story':v==='levels'?'levels':GUIDE_VIEWS.includes(v)?'guides':v;
-  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('#nav a, #mlbtn').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#v-map').hidden=v!=='map';$('#v-page').hidden=v==='map';$('#chips').hidden=v!=='map';
   root.classList.remove('menu-open');
   if(v==='map'){S.m2.invalidate();S.m3&&S.m3.invalidate()}else{closeDetail();renderView();$('#v-page').scrollTop=0}
@@ -195,9 +210,13 @@ const LEDE={missions:"All 91 story missions in order across five chapters, with 
 const subLabel=(it)=>{if(it.cat==='vehicles'&&it.kind)return it.kind;const s=S.catById[it.cat].subs.find(x=>x.id===it.sub);return s?s.label:it.sub};
 function renderView(){
   const v=S.view,el=$('#v-page');if(!v||v==='map')return;
+  if(v==='mylist')return ML.render(el,{gid:'gta6',title:'GTA 6',cats:S.cats.filter(c=>c.id!=='landmarks'),items:S.items.filter(i=>i.cat!=='landmarks'),found:S.found,
+    toggle:setDone,open:openDetail,goMap,models:loadModels(),
+    reload:()=>{S.found=new Set(store.get('found',[]));ML.badge(S.found.size);S.items.forEach(i=>S.m2.setFound(i.id,S.found.has(i.id)));applyFilters()},
+    clear:()=>{[...S.found].forEach(id=>{S.found.delete(id);S.m2.setFound(id,false)});store.set('found',[]);try{localStorage.removeItem('la:gta6:foundAt')}catch(e){}ML.badge(0);applyFilters()}});
   if(GUIDE_VIEWS.includes(v))return renderGuide(v,el);
   const c=S.catById[v],cols=COLS[v];const all=S.items.filter(i=>i.cat===v);if(v==='missions')all.sort((a,b)=>(a.seq??0)-(b.seq??0));
-  const fq=(S.listQ&&S.listQ[v])||'',fs=(S.listS&&S.listS[v])||'';
+  const fq=(S.listQ&&S.listQ[v])||'',fs=(S.listS&&S.listS[v])||'',fd=(S.listD&&S.listD[v])||'';
   let extra='';
   if(v==='collectibles')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Sets and what 100% needs</h2><div class="tablewrap"><table><thead><tr><th>Set</th><th>Total</th><th>On the map</th><th>For 100%</th><th>Where to look</th></tr></thead><tbody>${S.idx.collectibleSets.filter(s=>s.count||s.reward).map(s=>`<tr style="cursor:default"><td><b>${esc(s.name)}</b><div class="sub-t">${esc(s.what||'')}</div></td><td class="mono">${s.count??'?'}</td><td class="mono">${s.pinned==null?'':s.pinned}${s.unlocated?`<div class="sub-t">${s.unlocated} not located yet</div>`:''}</td><td>${esc(s.reward||'')}</td><td>${esc(s.howToFind||'')}</td></tr>`).join('')}</tbody></table></div><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Pinned spots</h2>`;
   if(v==='vehicles'&&window.Vehicles)extra=window.Vehicles.extra(S);
@@ -205,26 +224,27 @@ function renderView(){
   if(v==='weapons')extra=`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">Base weapons</h2><div class="stats">${Object.entries(S.idx.baseWeapons).map(([k,a])=>`<div class="stat" style="max-width:340px"><span>${esc(k)}</span><div style="font-size:13px">${a.map(esc).join(', ')}</div></div>`).join('')}</div><p class="disclaimer">* sold only at Expanded Ammu-Nation stores.</p><h2 style="font:700 18px var(--font-display);margin:22px 0 8px">Unique weapons and stores</h2>`;
   el.innerHTML=`<div class="page"><h1>${esc(c.label)}</h1><p class="lede">${LEDE[v]}</p>
    <div class="stats">${c.subs.filter(s=>s.count).map(s=>`<div class="stat"><b>${s.count}</b><span>${esc(s.label)}</span></div>`).join('')}</div>${extra}
-   <div class="toolbar"><input id="lq" type="search" placeholder="Filter by name or area" value="${esc(fq)}" aria-label="Filter list"><select id="ls" aria-label="Type"><option value="">All types</option>${c.subs.filter(s=>s.count).map(s=>`<option value="${s.id}" ${fs===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</select><span class="disclaimer" id="lc"></span></div>
-   <div class="tablewrap"><table><thead><tr>${cols.map(([,l])=>`<th>${l}</th>`).join('')}<th>Found</th></tr></thead><tbody id="lb"></tbody></table></div>
+   <div class="toolbar"><input id="lq" type="search" placeholder="Filter by name or area" value="${esc(fq)}" aria-label="Filter list"><select id="ls" aria-label="Type"><option value="">All types</option>${c.subs.filter(s=>s.count).map(s=>`<option value="${s.id}" ${fs===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</select><select id="ld" aria-label="Show ticked or not"><option value="">Ticked and not</option><option value="left" ${fd==='left'?'selected':''}>Left to do</option><option value="done" ${fd==='done'?'selected':''}>${ML.word(v).on}</option></select><span class="disclaimer" id="lc"></span></div>
+   <div class="tablewrap"><table class="ml-table"><thead><tr><th class="ml-th">${ML.word(v).head}</th>${cols.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody id="lb"></tbody></table></div>
    <p class="disclaimer" style="margin-top:14px">${esc(S.idx.disclaimer)}</p></div>`;
-  const draw=()=>{const q=$('#lq').value.toLowerCase(),s=$('#ls').value;(S.listQ=S.listQ||{})[v]=q;(S.listS=S.listS||{})[v]=s;
-    const rows=all.filter(i=>(!s||i.sub===s)&&(!q||(i.name+' '+i.area+' '+(i.questline||'')+' '+(i.set||'')).toLowerCase().includes(q)));
+  const draw=()=>{const q=$('#lq').value.toLowerCase(),s=$('#ls').value,dd=$('#ld').value;(S.listQ=S.listQ||{})[v]=q;(S.listS=S.listS||{})[v]=s;(S.listD=S.listD||{})[v]=dd;
+    const rows=all.filter(i=>(!s||i.sub===s)&&(!dd||(dd==='done')===S.found.has(i.id))&&(!q||(i.name+' '+i.area+' '+(i.questline||'')+' '+(i.set||'')).toLowerCase().includes(q)));
     $('#lc').textContent=rows.length+' shown'+(rows.length>600?' (first 600 listed, filter to narrow)':'');
-    $('#lb').innerHTML=rows.slice(0,600).map(i=>`<tr data-id="${i.id}" tabindex="0"${i.final?' class="fin"':''}>${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>${i.final?'<span class="fin-badge">Last mission</span>':''}${i.cat==='missions'&&i.kind&&i.kind!=='main'?`<span class="x-badge">${esc({story:'Story step',objective:'Objective',optional:'Optional',unclear:'Disputed'}[i.kind])}</span>`:''}`:esc(i[k]??'')}</td>`).join('')}<td>${S.found.has(i.id)?'✓':''}</td></tr>`).join('')};
-  draw();$('#lq').oninput=draw;$('#ls').onchange=draw;
-  if(v==='vehicles'&&window.Vehicles)window.Vehicles.wire(el,S,{applyFilters,goMap,openDetail});
-  $('#lb').onclick=e=>{const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)};
-  $('#lb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
+    $('#lb').innerHTML=rows.slice(0,600).map(i=>`<tr data-id="${i.id}" tabindex="0"${i.final?' class="fin"':''}><td class="ml-td">${ML.tick(i.id,S.found.has(i.id),i.cat,i.name)}</td>${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>${i.final?'<span class="fin-badge">Last mission</span>':''}${i.cat==='missions'&&i.kind&&i.kind!=='main'?`<span class="x-badge">${esc({story:'Story step',objective:'Objective',optional:'Optional',unclear:'Disputed'}[i.kind])}</span>`:''}`:esc(i[k]??'')}</td>`).join('')}</tr>`).join('')};
+  draw();$('#lq').oninput=draw;$('#ls').onchange=draw;$('#ld').onchange=draw;
+  if(v==='vehicles'&&window.Vehicles)window.Vehicles.wire(el,S,{applyFilters,goMap,openDetail,setDone,slug});
+  $('#lb').onclick=e=>{const t=e.target.closest('[data-tick]');if(t){e.stopPropagation();setDone(t.dataset.tick,!S.found.has(t.dataset.tick));syncTicks(t.dataset.tick);return}const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)};
+  $('#lb').onkeydown=e=>{if(e.target.closest('[data-tick]'))return;if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
 }
 function renderGuide(v,el){
   const tabs=`<nav class="tabs" aria-label="Guides">${[["story","Story chapters"],["endings","Endings"],["levels","❤️ Hearts & profile"],["choices","Choices"],["killspare","Kill or spare"],["profile","Criminal profile"],["stealth","Stealth and heists"],["approach","Best way per mission"]].map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
-  if(v==='story')return window.Story.render(el,{tabs,byId:S.byId,found:S.found,open:openDetail,goMap});
+  if(v==='story')return window.Story.render(el,{tabs,byId:S.byId,found:S.found,open:openDetail,goMap,toggle:setDone,tick:ML.tick});
   if(v==='levels')return window.Levels.render(el,{tabs,guide:S.guides.find(x=>x.id==='levels'),sources:S.idx.sources,byId:S.byId,goMap});
   if(v==='killspare')return window.KillSpare.render(el,{game:'gta6',tabs,sub:'',byId:S.byId,goMap});
   if(v==='approach'){const ms=S.items.filter(i=>i.cat==='missions'&&i.order!=null).sort((a,b)=>a.order-b.order);let ch='';
     el.innerHTML=`<div class="page guide">${tabs}<h1>Best way to play each mission</h1><p class="lede">Our tips for each story mission, written for a Professional profile and the best ending. Choice notes come from the ending guides. Step-by-step walkthroughs for every mission aren't published yet, so the tips go by mission type.</p>
-     ${ms.map(m=>{const h=m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card"><h3>${m.order}. ${esc(m.name)}</h3><div class="meta">${esc(m.who||'')} · ${esc(m.area)} · ${esc(m.type)} mission</div><p style="margin:0">${esc(m.desc)}</p><p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}</div>`;return}
+     ${ms.map(m=>{const h=m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card ml-card"><div class="ml-cardtick">${ML.tick(m.id,S.found.has(m.id),'missions',m.name)}</div><h3>${m.order}. ${esc(m.name)}</h3><div class="meta">${esc(m.who||'')} · ${esc(m.area)} · ${esc(m.type)} mission</div><p style="margin:0">${esc(m.desc)}</p><p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}</div>`;
+    el.querySelector('.guide').onclick=e=>{const t=e.target.closest('[data-tick]');if(t){setDone(t.dataset.tick,!S.found.has(t.dataset.tick));syncTicks(t.dataset.tick)}};return}
   const g=S.guides.find(x=>x.id===v);
   const blk=b=>`<section><h2>${esc(b.h)}</h2>${b.p?`<p>${esc(b.p)}</p>`:''}${b.list?`<ul${b.hearts&&window.Hearts?' class="heart-list"':''}>${b.list.map((x,i)=>`<li>${b.hearts&&window.Hearts?window.Hearts.svg(b.hearts[i],x.split(' (')[0]):''}<span>${esc(x)}</span></li>`).join('')}</ul>`:''}${b.more==='levels'?`<p><a href="#levels">How to raise each level fastest</a></p>`:''}${b.steps?`<ol>${b.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${b.table?`<div class="tablewrap"><table><thead><tr>${b.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map(r=>`<tr style="cursor:default">${r.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}</section>`;
   el.innerHTML=`<div class="page guide">${tabs}<h1>${esc(g.title)}</h1><p class="lede">${esc(g.intro)}</p>${['endings','profile','choices'].includes(v)?`<p class="lv-link"><a class="btn primary" href="#levels">❤️ Heart levels and 🟨 profile tiers, with the fastest ways to raise hearts and get back to Professional</a></p>`:''}${g.blocks.map(blk).join('')}

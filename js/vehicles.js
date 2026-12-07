@@ -20,18 +20,22 @@ function extra(S){
   <h2 class="vh-h">Every vehicle model</h2><div id="vh-models"><p class="sub-t">Loading the model list…</p></div>
   <h2 class="vh-h">Pinned vehicles</h2>`;
 }
-async function drawModels(S){
+async function drawModels(S,h){
   const box=document.getElementById('vh-models');if(!box)return;
   try{models=models||await (await fetch('data/vehicle_models.json')).json()}catch(e){box.innerHTML='<p class="sub-t">The model list could not load.</p>';return}
   const M=models.models,groups=[...new Set(M.map(m=>m.group))];
   box.innerHTML=`<p class="sub-t" style="margin:0 0 10px">${M.length} models. ${esc(models.note)}</p>
-   <div class="toolbar"><input id="vmq" type="search" placeholder="Find a model, class or place" aria-label="Find a vehicle model"><select id="vmg" aria-label="Vehicle group"><option value="">All groups</option>${groups.map(g=>`<option value="${g}">${esc(MGROUP[g]||g)}</option>`).join('')}</select><span class="disclaimer" id="vmc"></span></div>
-   <div class="tablewrap vh-mwrap"><table><thead><tr><th>Model</th><th>Class</th><th>Where to get it</th><th>Price or value</th></tr></thead><tbody id="vmb"></tbody></table></div>`;
-  const draw=()=>{const q=document.getElementById('vmq').value.trim().toLowerCase(),g=document.getElementById('vmg').value;
-    const rows=M.filter(m=>(!g||m.group===g)&&(!q||(m.name+' '+m.class+' '+m.where+' '+m.area).toLowerCase().includes(q)));
+   <div class="toolbar"><input id="vmq" type="search" placeholder="Find a model, class or place" aria-label="Find a vehicle model">${h&&h.setDone?'<select id="vmd" aria-label="Show got or not"><option value="">Got and not</option><option value="left">Not got yet</option><option value="done">Got it</option></select>':''}<select id="vmg" aria-label="Vehicle group"><option value="">All groups</option>${groups.map(g=>`<option value="${g}">${esc(MGROUP[g]||g)}</option>`).join('')}</select><span class="disclaimer" id="vmc"></span></div>
+   <div class="tablewrap vh-mwrap"><table class="ml-table"><thead><tr>${h&&h.setDone?'<th class="ml-th">Got it</th>':''}<th>Model</th><th>Class</th><th>Where to get it</th><th>Price or value</th></tr></thead><tbody id="vmb"></tbody></table></div>`;
+  const mid=m=>'model:'+(h&&h.slug?h.slug(m.name):m.name);
+  const draw=()=>{const q=document.getElementById('vmq').value.trim().toLowerCase(),g=document.getElementById('vmg').value,dd=(document.getElementById('vmd')||{}).value||'';
+    const rows=M.filter(m=>(!g||m.group===g)&&(!dd||(dd==='done')===S.found.has(mid(m)))&&(!q||(m.name+' '+m.class+' '+m.where+' '+m.area).toLowerCase().includes(q)));
     document.getElementById('vmc').textContent=rows.length+' shown';
-    document.getElementById('vmb').innerHTML=rows.map(m=>`<tr style="cursor:default"><td><b>${esc(m.name)}</b></td><td>${esc(m.class)}</td><td>${m.where?esc(m.where):'<span class="vh-none">No spot published yet</span>'}</td><td>${esc(m.price)}</td></tr>`).join('')};
+    document.getElementById('vmb').innerHTML=rows.map(m=>`<tr style="cursor:default">${h&&h.setDone?`<td class="ml-td">${window.MyList.tick(mid(m),S.found.has(mid(m)),'models',m.name)}</td>`:''}<td><b>${esc(m.name)}</b></td><td>${esc(m.class)}</td><td>${m.where?esc(m.where):'<span class="vh-none">No spot published yet</span>'}</td><td>${esc(m.price)}</td></tr>`).join('')};
   draw();document.getElementById('vmq').oninput=draw;document.getElementById('vmg').onchange=draw;
+  const vd=document.getElementById('vmd');if(vd)vd.onchange=draw;
+  document.getElementById('vmb').onclick=e=>{const t=e.target.closest('[data-tick]');if(!t||!h||!h.setDone)return;const id=t.dataset.tick,on=!S.found.has(id);h.setDone(id,on);
+    const m=M.find(x=>mid(x)===id);const w=document.createElement('div');w.innerHTML=window.MyList.tick(id,on,'models',m?m.name:'');t.replaceWith(w.firstElementChild)};
 }
 function pill(S,h){
   let p=document.getElementById('vh-pill');
@@ -50,7 +54,7 @@ function clear(S,h){S.kindOnly=null;if(saved){S.enabled=new Set(saved);saved=nul
 function wire(el,S,h){
   el.querySelectorAll('.vh-show').forEach(b=>b.onclick=()=>showKind(S,h,b.dataset.kind,b.dataset.sub));
   el.querySelectorAll('.vh-jump a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('vg-'+a.dataset.g);t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
-  drawModels(S);
+  drawModels(S,h);
 }
 window.Vehicles={extra,wire,showKind,clear};
 })();

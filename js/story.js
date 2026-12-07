@@ -1,6 +1,7 @@
 // Deezi GTA Secret Mapz: "Story chapters" guide for GTA 6. Renders data/chapters.json: each chapter, what it covers,
 // who you play, every main mission in order (linked to its map pin), and the last mission of each chapter highlighted.
-// Used by app.js: window.Story.render(el, {tabs, byId, found, open(id), goMap(id), focus}).
+// Used by app.js: window.Story.render(el, {tabs, byId, found, open(id), goMap(id), focus, toggle(id,on), tick}).
+// Each mission has a My list tick (o.tick from js/mylist.js); ticking calls o.toggle.
 (function(){
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let DATA=null,LOADING=null;
@@ -24,7 +25,7 @@
       <span class="st-n" aria-hidden="true">${it.chn}</span>
       <div class="st-body">
         ${fin?`<div class="st-flag">${next?'Last mission of Chapter '+c.n+' · leads to Chapter '+next.n:'Final mission of the story'}</div>`:''}
-        <div class="st-row"><button class="st-name" data-open="${esc(it.id)}">${esc(it.name)}</button>${done?'<span class="st-tick" title="Marked as found">✓</span>':''}
+        <div class="st-row">${o.tick?o.tick(it.id,done,'missions',it.name):''}<button class="st-name" data-open="${esc(it.id)}">${esc(it.name)}</button>
           <span class="st-num">#${it.order} of 91</span></div>
         <div class="st-meta">${esc(meta)}${it.aka?` · also called ${esc(it.aka)}`:''}</div>
         ${it.pnr?`<div class="st-pnr"><b>Point of no return.</b> ${esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(it.pnr.replace(/^[^:]*point of no return:\s*/i,'')))}</div>`:''}
@@ -41,7 +42,7 @@
     const ex=c.extras||[];
     return `<section class="st-ch" id="ch-${c.n}">
       <header class="st-head"><div class="st-k">Chapter ${c.n}</div><h2>${esc(c.title)}</h2>
-        <div class="st-chips"><span>${ms.length} missions</span>${done?`<span>${done} marked found</span>`:''}<span>Ends with ${esc(fin?fin.name:'')}</span></div></header>
+        <div class="st-chips"><span>${ms.length} missions</span><span class="st-donec">${done} of ${ms.length} done</span><span>Ends with ${esc(fin?fin.name:'')}</span></div></header>
       <dl class="st-facts"><dt>Where</dt><dd>${esc(c.hub)}</dd><dt>Played as</dt><dd>${esc(c.who)}</dd></dl>
       <details class="st-sum"${o.sp?' open':''}><summary>What happens in this chapter <em>(spoilers)</em></summary><p>${esc(c.summary)}</p></details>
       <ol class="st-list">${ms.map(m=>mission(m,c,o,next)).join('')}</ol>
@@ -69,6 +70,10 @@
       el.querySelector('#stsp').onchange=e=>{const on=e.target.checked;setSp(on);page.classList.toggle('sp-on',on);el.querySelectorAll('.st-sum').forEach(x=>x.open=on)};
       page.onclick=ev=>{
         const j=ev.target.closest('[data-ch]');if(j){ev.preventDefault();const t=el.querySelector('#ch-'+j.dataset.ch);t&&t.scrollIntoView({block:'start',behavior:'smooth'});return}
+        const t=ev.target.closest('[data-tick]');if(t&&o.toggle){const id=t.dataset.tick,on=!o.found.has(id);o.toggle(id,on);
+          const it=o.byId[id];const w=document.createElement('div');w.innerHTML=o.tick(id,on,'missions',it?it.name:'');t.replaceWith(w.firstElementChild);
+          const li=el.querySelector('#st-'+CSS.escape(id));if(li)li.classList.toggle('st-done',on);
+          const ch=li&&li.closest('.st-ch');if(ch){const n=ch.querySelectorAll('.st-m').length,d=ch.querySelectorAll('.st-m.st-done').length;const c=ch.querySelector('.st-donec');if(c)c.textContent=d+' of '+n+' done'}return}
         const p=ev.target.closest('[data-pin]');if(p){o.goMap(p.dataset.pin);return}
         const b=ev.target.closest('[data-open]');if(b)o.open(b.dataset.open);
       };

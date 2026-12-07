@@ -36,18 +36,18 @@ async function boot(){
   renderNav();renderChips();renderDrawer();setStyle(store.get('la:mapstyle','neon'));
   S.m2=window.VecMap.create($('#map2d'),{world,items:S.items,cats:S.cats,onPick:id=>openDetail(id),isFound:id=>S.found.has(id)});
   S.m2.setLabels(S.labels);S.m2.map.on('moveend',near2d);
-  $('#loading').hidden=true;applyFilters();
+  $('#loading').hidden=true;applyFilters();ML.badge(S.found.size);
   addEventListener('hashchange',route);route();
 }
 const listCats=()=>S.cats.filter(c=>c.list!==false);
 function renderNav(){
   const g=S.cfg.guides||[];
-  $('#nav').innerHTML=`<a href="#map">Map</a>`+listCats().map(c=>`<a href="#${c.id}">${esc(c.nav||c.label)}</a>`).join('')+(g.length||S.cfg.approach||S.ksOn?`<a href="#guides">Guides</a>`:'');
+  $('#nav').innerHTML=`<a href="#map">Map</a><a href="#mylist">My list</a>`+listCats().map(c=>`<a href="#${c.id}">${esc(c.nav||c.label)}</a>`).join('')+(g.length||S.cfg.approach||S.ksOn?`<a href="#guides">Guides</a>`:'');
 }
 function renderChips(){
   const el=$('#chips');
   el.innerHTML=S.cats.map(c=>`<button class="chip" data-cat="${c.id}" style="--c:${c.color}" aria-pressed="false"><span class="ic">${ico(c.glyph,14)}</span>${esc(c.label)}<span class="n">${c.count.toLocaleString()}</span></button>`).join('')+
-   `<span class="vsep"></span><label class="switch"><input type="checkbox" id="sw-found">Hide found</label><label class="switch"><input type="checkbox" id="sw-labels">Area names</label>`;
+   `<span class="vsep"></span><label class="switch"><input type="checkbox" id="sw-found">Hide ticked</label><label class="switch"><input type="checkbox" id="sw-labels">Area names</label>`;
   el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=S.catById[b.dataset.cat];
     const ks=c.subs.map(s=>c.id+':'+s.id);const on=ks.some(k=>S.enabled.has(k));ks.forEach(k=>on?S.enabled.delete(k):S.enabled.add(k));applyFilters()});
   const hf=$('#sw-found'),lb=$('#sw-labels');hf.checked=S.hideFound;lb.checked=S.labels;
@@ -88,8 +88,15 @@ function applyFilters(){
   const vis=S.items.filter(isVisible),ids=vis.map(i=>i.id);S.vis=vis;
   S.m2&&S.m2.setVisible(ids);S.m3&&S.m3.setVisible(ids);
   const inScope=S.items.filter(i=>S.enabled.has(i.cat+':'+i.sub)),f=inScope.filter(i=>S.found.has(i.id)).length,n=inScope.length;
-  $('#progress').innerHTML=`<b>${f.toLocaleString()}</b> / ${n.toLocaleString()} found<div class="bar"><i style="width:${n?f/n*100:0}%"></i></div><small class="count">${ids.length.toLocaleString()} on the map</small>`;
+  $('#progress').innerHTML=`<b>${f.toLocaleString()}</b> / ${n.toLocaleString()} ticked off<div class="bar"><i style="width:${n?f/n*100:0}%"></i></div><small class="count">${ids.length.toLocaleString()} on the map · <a href="#mylist">My list</a></small>`;
 }
+// ---------- My list: tick something off (or untick it) from anywhere on the site
+const ML=window.MyList;
+function setDone(id,on){on?S.found.add(id):S.found.delete(id);store.set(K('found'),[...S.found]);ML.stamp(GID,id,on);
+  S.m2&&S.m2.setFound(id,on);applyFilters();ML.badge(S.found.size);
+  $$('#detail [data-done="'+CSS.escape(id)+'"], #peek [data-done="'+CSS.escape(id)+'"]').forEach(b=>doneBtn(b,id))}
+function doneBtn(b,id){const it=S.byId[id]||{cat:''},w=ML.word(it.cat),on=S.found.has(id);b.setAttribute('aria-pressed',on);b.innerHTML=ico('check',15)+' '+(on?w.on:w.off)}
+function syncTicks(id){const on=S.found.has(id),it=S.byId[id]||{cat:'',name:''};$$('#v-page [data-tick="'+CSS.escape(id)+'"]').forEach(b=>{const t=document.createElement('div');t.innerHTML=ML.tick(id,on,it.cat,it.name);b.replaceWith(t.firstElementChild)})}
 const hay=i=>(i.name+' '+i.area+' '+(i.desc||'')+' '+(i.who||'')+' '+(i.giver||'')+' '+(i.strand||'')+' '+(i.set||'')).toLowerCase();
 function search(q){
   const ul=$('#results');q=q.trim().toLowerCase();if(q.length<2){ul.innerHTML='';return}
@@ -126,12 +133,11 @@ function openDetail(id){
    ${it.approach?`<div class="box"><h4>Best approach (our tips)</h4><p>${esc(it.approach)}</p></div>`:''}
    ${it.choices?`<div class="box"><h4>Choices</h4><p>${esc(it.choices)}</p></div>`:''}
    <p class="prec">${precNote}</p>
-   <div class="actions"><button class="btn primary" id="dmap">${ico('pin',15)} Show on map</button><button class="btn" id="dfound" aria-pressed="${found}">${found?ico('check',15)+' Found':'Mark as found'}</button></div>
+   <div class="actions"><button class="btn primary" id="dmap">${ico('pin',15)} Show on map</button><button class="btn" id="dfound" data-done="${esc(id)}" aria-pressed="${found}"></button></div>
    <ul class="srcs">${(it.src||[]).map(k=>S.cfg.sources[k]).filter(Boolean).map(s=>`<li>Source: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></div>`;
   hidePeek();window.Closeup.figure($('#dpic'),picOpts(it,c,{approx:it.prec!=='spot'}));
   $('#dclose').onclick=closeDetail;$('#dmap').onclick=()=>goMap(id);
-  $('#dfound').onclick=e=>{const b=e.currentTarget,on=!S.found.has(id);on?S.found.add(id):S.found.delete(id);store.set(K('found'),[...S.found]);b.setAttribute('aria-pressed',on);b.innerHTML=on?ico('check',15)+' Found':'Mark as found';
-    S.m2.setFound(id,on);applyFilters();if(S.view!=='map')renderView()};
+  doneBtn($('#dfound'),id);$('#dfound').onclick=()=>{setDone(id,!S.found.has(id));if(S.view!=='map')syncTicks(id)};
   if(S.view==='map'){S.m2.select(it);S.m3&&S.m3.select(it)}
 }
 function closeDetail(){$('#detail').hidden=true;S.sel=null;S.m2&&S.m2.select(null);S.m3&&S.m3.select(null)}
@@ -144,8 +150,8 @@ function showPeek(it){
   p.style.setProperty('--c',c.color);p.hidden=false;
   p.innerHTML=`<div class="pk-pic"></div><div class="pk-body"><div class="pk-head"><span class="ic">${ico(c.glyph,16)}</span><div><h4>${esc(it.name)}</h4><div class="kicker">${esc(c.label)}${sub?' · '+esc(sub.label):''}</div></div><button class="exp" id="pkclose" aria-label="Close picture">${ico('close',16)}</button></div>
    <dl class="kv"><dt>Area</dt><dd>${esc(it.area)}</dd>${facts.map(([k,l])=>`<dt>${l}</dt><dd>${esc(it[k])}</dd>`).join('')}</dl>${it.desc?`<p class="pk-desc">${esc(it.desc)}</p>`:''}
-   <button class="btn primary" id="pkmore">Full details</button></div>`;
-  window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));
+   <div class="pk-acts"><button class="btn primary" id="pkmore">Full details</button><button class="btn" id="pkdone" data-done="${esc(it.id)}"></button></div></div>`;
+  window.Closeup.figure($('.pk-pic',p),picOpts(it,c,{compact:true}));doneBtn($('#pkdone'),it.id);$('#pkdone').onclick=()=>setDone(it.id,!S.found.has(it.id));
   $('#pkclose').onclick=()=>{S.peekDismiss=it.id;hidePeek()};$('#pkmore').onclick=()=>openDetail(it.id);
 }
 function hidePeek(){const p=$('#peek');if(!p)return;p.hidden=true;p.innerHTML='';S.peekId=null}
@@ -155,9 +161,9 @@ function near3d(x,y,d){if(S.mode!=='3d')return;const B=S.world.bounds,span=Math.
 const guideIds=()=>(S.cfg.guides||[]).map(g=>'g-'+g.id).concat(S.ksOn?['killspare']:[],S.cfg.approach?['approach']:[]);
 function route(){
   let v=location.hash.slice(1)||'map';if(v==='guides')v=guideIds()[0]||'map';
-  const lists=listCats().map(c=>c.id);if(!['map',...lists,...guideIds()].includes(v))v='map';
+  const lists=listCats().map(c=>c.id);if(!['map','mylist',...lists,...guideIds()].includes(v))v='map';
   S.view=v;if(v!=='map')hidePeek();const top=guideIds().includes(v)?'guides':v;
-  $$('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('#nav a, #mlbtn').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#v-map').hidden=v!=='map';$('#v-page').hidden=v==='map';$('#chips').hidden=v!=='map';root.classList.remove('menu-open');
   if(v==='map'){S.m2.invalidate();S.m3&&S.m3.invalidate()}else{closeDetail();renderView();$('#v-page').scrollTop=0}
 }
@@ -165,21 +171,24 @@ const subLabel=it=>{const s=S.catById[it.cat].subs.find(x=>x.id===it.sub);return
 const tbl=b=>`<div class="tablewrap"><table><thead><tr>${b.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr style="cursor:default">${r.map((x,i)=>`<td>${i?esc(x):'<b>'+esc(x)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 function renderView(){
   const v=S.view,el=$('#v-page');if(!v||v==='map')return;
+  if(v==='mylist')return ML.render(el,{gid:GID,title:S.meta.title,cats:S.cats,items:S.items,found:S.found,toggle:setDone,open:openDetail,goMap,
+    reload:()=>{S.found=new Set(store.get(K('found'),[]));ML.badge(S.found.size);S.items.forEach(i=>S.m2.setFound(i.id,S.found.has(i.id)));applyFilters()},
+    clear:()=>{[...S.found].forEach(id=>{S.found.delete(id);S.m2.setFound(id,false)});store.set(K('found'),[]);store.set('la:'+GID+':foundAt',{});ML.badge(0);applyFilters()}});
   if(guideIds().includes(v))return renderGuide(v,el);
   const c=S.catById[v],cols=c.cols||[["name","Name"],["sub","Type"],["area","Area"]];const all=S.items.filter(i=>i.cat===v).sort((a,b)=>(a.order??1e9)-(b.order??1e9));
-  const fq=(S.listQ&&S.listQ[v])||'',fs=(S.listS&&S.listS[v])||'';
+  const fq=(S.listQ&&S.listQ[v])||'',fs=(S.listS&&S.listS[v])||'',fd=(S.listD&&S.listD[v])||'';
   const extra=(c.tables||[]).map(t=>`<h2 style="font:700 18px var(--font-display);margin:18px 0 8px">${esc(t.h)}</h2>${t.p?`<p class="lede">${esc(t.p)}</p>`:''}${tbl(t)}`).join('')+((c.tables||[]).length?`<h2 style="font:700 18px var(--font-display);margin:22px 0 8px">On the map</h2>`:'');
   el.innerHTML=`<div class="page"><span class="gsub">${esc(S.meta.full)}</span><h1>${esc(c.label)}</h1><p class="lede">${esc(c.lede||'')}</p>
    <div class="stats">${c.subs.filter(s=>s.count).map(s=>`<div class="stat"><b>${s.count}</b><span>${esc(s.label)}</span></div>`).join('')}</div>${extra}
-   <div class="toolbar"><input id="lq" type="search" placeholder="Filter by name or area" value="${esc(fq)}" aria-label="Filter list"><select id="ls" aria-label="Type"><option value="">All types</option>${c.subs.filter(s=>s.count).map(s=>`<option value="${s.id}" ${fs===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</select><span class="disclaimer" id="lc"></span></div>
-   <div class="tablewrap"><table><thead><tr>${cols.map(([,l])=>`<th>${l}</th>`).join('')}<th>Found</th></tr></thead><tbody id="lb"></tbody></table></div>
+   <div class="toolbar"><input id="lq" type="search" placeholder="Filter by name or area" value="${esc(fq)}" aria-label="Filter list"><select id="ls" aria-label="Type"><option value="">All types</option>${c.subs.filter(s=>s.count).map(s=>`<option value="${s.id}" ${fs===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</select><select id="ld" aria-label="Show ticked or not"><option value="">Ticked and not</option><option value="left" ${fd==='left'?'selected':''}>Left to do</option><option value="done" ${fd==='done'?'selected':''}>${ML.word(v).on}</option></select><span class="disclaimer" id="lc"></span></div>
+   <div class="tablewrap"><table class="ml-table"><thead><tr><th class="ml-th">${ML.word(v).head}</th>${cols.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody id="lb"></tbody></table></div>
    <p class="disclaimer" style="margin-top:14px">${esc(S.cfg.disclaimer)}</p></div>`;
-  const draw=()=>{const q=$('#lq').value.toLowerCase(),s=$('#ls').value;(S.listQ=S.listQ||{})[v]=q;(S.listS=S.listS||{})[v]=s;
-    const rows=all.filter(i=>(!s||i.sub===s)&&(!q||hay(i).includes(q)));$('#lc').textContent=rows.length+' shown';
-    $('#lb').innerHTML=rows.map(i=>`<tr data-id="${i.id}" tabindex="0">${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>`:esc(i[k]??'')}</td>`).join('')}<td>${S.found.has(i.id)?'✓':''}</td></tr>`).join('')};
-  draw();$('#lq').oninput=draw;$('#ls').onchange=draw;
-  $('#lb').onclick=e=>{const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)};
-  $('#lb').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
+  const draw=()=>{const q=$('#lq').value.toLowerCase(),s=$('#ls').value,dd=$('#ld').value;(S.listQ=S.listQ||{})[v]=q;(S.listS=S.listS||{})[v]=s;(S.listD=S.listD||{})[v]=dd;
+    const rows=all.filter(i=>(!s||i.sub===s)&&(!dd||(dd==='done')===S.found.has(i.id))&&(!q||hay(i).includes(q)));$('#lc').textContent=rows.length+' shown';
+    $('#lb').innerHTML=rows.map(i=>`<tr data-id="${i.id}" tabindex="0"><td class="ml-td">${ML.tick(i.id,S.found.has(i.id),i.cat,i.name)}</td>${cols.map(([k])=>`<td>${k==='sub'?esc(subLabel(i)):k==='name'?`<b>${esc(i.name)}</b>`:esc(i[k]??'')}</td>`).join('')}</tr>`).join('')};
+  draw();$('#lq').oninput=draw;$('#ls').onchange=draw;$('#ld').onchange=draw;
+  $('#lb').onclick=e=>{const t=e.target.closest('[data-tick]');if(t){setDone(t.dataset.tick,!S.found.has(t.dataset.tick));syncTicks(t.dataset.tick);return}const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)};
+  $('#lb').onkeydown=e=>{if(e.target.closest('[data-tick]'))return;if(e.key==='Enter'){const tr=e.target.closest('tr');tr&&openDetail(tr.dataset.id)}};
 }
 function renderGuide(v,el){
   const gs=S.cfg.guides||[];
@@ -188,8 +197,9 @@ function renderGuide(v,el){
   if(v==='killspare')return window.KillSpare.render(el,{game:GID,tabs,sub:S.meta.full,byId:S.byId,goMap});
   if(v==='approach'){const A=S.cfg.approach;const ms=S.items.filter(i=>i.cat===A.cat&&i.approach).sort((a,b)=>a.order-b.order);let ch='';
     el.innerHTML=`<div class="page guide">${tabs}<span class="gsub">${esc(S.meta.full)}</span><h1>${esc(A.title)}</h1><p class="lede">${esc(A.lede)}</p>
-     ${ms.map(m=>{const h=m.chapter&&m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card"><h3>${m.order!=null?esc(m.num||m.order)+'. ':''}${esc(m.name)}</h3><div class="meta">${esc([m.who,m.area,m.giver&&'from '+m.giver].filter(Boolean).join(' · '))}</div>${m.desc?`<p style="margin:0">${esc(m.desc)}</p>`:''}<p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}
-     <p class="disclaimer">Tips are ours. Mission facts from: ${srcs(A.src)}.</p></div>`;return}
+     ${ms.map(m=>{const h=m.chapter&&m.chapter!==ch?`<h2 style="margin-top:26px">${esc(m.chapter)}</h2>`:'';ch=m.chapter;return h+`<article class="mission-card ml-card"><div class="ml-cardtick">${ML.tick(m.id,S.found.has(m.id),m.cat,m.name)}</div><h3>${m.order!=null?esc(m.num||m.order)+'. ':''}${esc(m.name)}</h3><div class="meta">${esc([m.who,m.area,m.giver&&'from '+m.giver].filter(Boolean).join(' · '))}</div>${m.desc?`<p style="margin:0">${esc(m.desc)}</p>`:''}<p style="margin:6px 0 0"><b>Approach:</b> ${esc(m.approach)}</p>${m.choices?`<div class="choice"><b>Choice:</b> ${esc(m.choices)}</div>`:''}</article>`}).join('')}
+     <p class="disclaimer">Tips are ours. Mission facts from: ${srcs(A.src)}.</p></div>`;
+    el.querySelector('.guide').onclick=e=>{const t=e.target.closest('[data-tick]');if(t){setDone(t.dataset.tick,!S.found.has(t.dataset.tick));syncTicks(t.dataset.tick)}};return}
   const g=gs.find(x=>'g-'+x.id===v);
   const blk=b=>`<section><h2>${esc(b.h)}</h2>${b.p?`<p>${esc(b.p)}</p>`:''}${b.list?`<ul>${b.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${b.steps?`<ol>${b.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${b.table?tbl(b.table):''}</section>`;
   el.innerHTML=`<div class="page guide">${tabs}<span class="gsub">${esc(S.meta.full)}</span><h1>${esc(g.title)}</h1><p class="lede">${esc(g.intro)}</p>${g.blocks.map(blk).join('')}
